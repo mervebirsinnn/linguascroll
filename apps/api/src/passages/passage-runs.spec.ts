@@ -105,3 +105,9 @@ describe("buildParagraphRuns — cümle çevirisi", () => {
     }
   });
 });
+
+it("sözlük biçimini yüzey metninden ayrı taşır", () => {
+  const info = new Map<string, RunWordInfo>([[CAT, { lemma: "cat", gloss: "kedi", saved: false, contextSentence: "Cats sleep." }]]);
+  const runs = buildParagraphRuns("Cats sleep.", [sp(0, 4, CAT, "Cats")], info);
+  expect(runs[0]).toMatchObject({ text: "Cats", word: { lemma: "cat", wordId: CAT, contextSentence: "Cats sleep." } });
+});

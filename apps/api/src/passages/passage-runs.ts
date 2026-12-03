@@ -8,8 +8,8 @@
  */
 export type RunSpan = { id: string; start: number; end: number; wordId: string; surface: string; contextSentence: string | null; contextSentenceTr?: string | null };
 /** `contextSentence`: kelimenin ilk geçişinin cümlesi (span'ın kendi cümlesi yoksa yedek). */
-export type RunWordInfo = { gloss: string; saved: boolean; contextSentence: string };
-export type PassageRun = { text: string; word?: { wordId: string; gloss: string; saved: boolean; spanId: string; contextSentence: string; contextSentenceTr?: string } };
+export type RunWordInfo = { lemma?: string; gloss: string; saved: boolean; contextSentence: string };
+export type PassageRun = { text: string; word?: { lemma?: string; wordId: string; gloss: string; saved: boolean; spanId: string; contextSentence: string; contextSentenceTr?: string } };
 
 export function buildParagraphRuns(paragraph: string, spans: readonly RunSpan[], words: ReadonlyMap<string, RunWordInfo>): PassageRun[] {
   if (paragraph.length === 0) {
@@ -41,6 +41,7 @@ export function buildParagraphRuns(paragraph: string, spans: readonly RunSpan[],
       text: span.surface,
       word: {
         wordId: span.wordId,
+        ...(info.lemma ? { lemma: info.lemma } : {}),
         gloss: info.gloss,
         saved: info.saved,
         spanId: span.id,

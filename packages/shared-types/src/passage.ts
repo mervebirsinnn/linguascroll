@@ -33,6 +33,8 @@ export type PassagesQuery = z.infer<typeof passagesQuerySchema>;
  * (istemci cümle bölmez).
  */
 export const passageWordRefSchema = z.object({
+  /** Sözlük biçimi; eski sunucu yanıtlarında olmayabilir. */
+  lemma: z.string().min(1).optional(),
   wordId: z.string().uuid(),
   gloss: z.string(),
   saved: z.boolean(),

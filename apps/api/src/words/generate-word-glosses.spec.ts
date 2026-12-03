@@ -16,8 +16,8 @@ const segments: GlossSegment[] = [
 
 describe("parseArgs", () => {
   it("--video-id yoksa undefined, varsa değeri döner", () => {
-    expect(parseArgs([])).toEqual({ videoId: undefined });
-    expect(parseArgs(["--video-id", "abc"])).toEqual({ videoId: "abc" });
+    expect(parseArgs([])).toEqual({ videoId: undefined, regenerate: false });
+    expect(parseArgs(["--video-id", "abc"])).toEqual({ videoId: "abc", regenerate: false });
   });
 
   it("bilinmeyen argümanda WordGlossError fırlatır", () => {
@@ -46,10 +46,10 @@ describe("parseGlossOutput", () => {
 
   it("sadece istenen (segment, kelime) çiftlerini kabul eder; uydurma kelime ve boş anlamı atar", () => {
     const result = parseGlossOutput(
-      { segments: [{ ordinal: 1, glosses: [{ word: "Went", gloss: " gitti " }, { word: "invented", gloss: "uydurma" }, { word: "go", gloss: "  " }] }, { ordinal: 99, glosses: [{ word: "go", gloss: "x" }] }] },
+      { segments: [{ ordinal: 1, glosses: [{ word: "Went", lemma: "go", gloss: " gitmek " }, { word: "invented", lemma: "invent", gloss: "uydurma" }, { word: "go", lemma: "go", gloss: "  " }] }, { ordinal: 99, glosses: [{ word: "go", lemma: "go", gloss: "x" }] }] },
       segmentWords,
     );
-    expect(result.glosses).toEqual([{ segmentId: segments[0]!.id, word: "went", gloss: "gitti" }]);
+    expect(result.glosses).toEqual([{ segmentId: segments[0]!.id, word: "went", lemma: "go", gloss: "gitmek" }]);
     expect(result.missingCount).toBe(4);
   });
 
@@ -67,12 +67,12 @@ describe("generateGlossesForVideo", () => {
     const client = new GoogleGenAI({ apiKey: "test" });
     const create = jest
       .spyOn(client.interactions, "create")
-      .mockResolvedValue(completed(JSON.stringify({ segments: [{ ordinal: 1, glosses: [{ word: "home", gloss: "ev" }] }] })));
+      .mockResolvedValue(completed(JSON.stringify({ segments: [{ ordinal: 1, glosses: [{ word: "home", lemma: "home", gloss: "ev" }] }] })));
 
     const result = await generateGlossesForVideo(segments, { client });
 
     expect(create).toHaveBeenCalledTimes(1);
-    expect(result.glosses).toEqual([{ segmentId: segments[0]!.id, word: "home", gloss: "ev" }]);
+    expect(result.glosses).toEqual([{ segmentId: segments[0]!.id, word: "home", lemma: "home", gloss: "ev" }]);
   });
 
   it("hiç kelime yoksa Gemini'yi ÇAĞIRMAZ", async () => {
@@ -87,4 +87,27 @@ describe("generateGlossesForVideo", () => {
     jest.spyOn(client.interactions, "create").mockRejectedValue(new Error("429 quota"));
     await expect(generateGlossesForVideo(segments, { client })).rejects.toThrow(WordGlossError);
   });
+});
+
+it("yeniden üretim açık ve tek videoya sınırlı olmalı", () => {
+  expect(parseArgs(["--video-id", "abc", "--regenerate"])).toEqual({ videoId: "abc", regenerate: true });
+  expect(() => parseArgs(["--regenerate"])).toThrow(WordGlossError);
+  expect(() => parseArgs(["--video-id"])).toThrow(WordGlossError);
+  expect(() => parseArgs(["--video-id", "--regenerate"])).toThrow(WordGlossError);
+});
+it("eksik sözlük başlığını eski çekimli biçim gibi kabul etmez", () => {
+  expect(() => parseGlossOutput({ segments: [{ ordinal: 1, glosses: [{ word: "went", gloss: "gitti" }] }] }, collectSegmentWords(segments))).toThrow(WordGlossError);
+});
+it("bağlama özgü eşsesliler farklı sözlük anlamlarını korur", () => {
+  const input = collectSegmentWords([
+    { id: segments[0]!.id, ordinal: 1, text: "I saw a bird." },
+    { id: segments[1]!.id, ordinal: 2, text: "Use the saw." },
+  ]);
+  const result = parseGlossOutput({ segments: [
+    { ordinal: 1, glosses: [{ word: "saw", lemma: "see", gloss: "görmek" }] },
+    { ordinal: 2, glosses: [{ word: "saw", lemma: "saw", gloss: "testere" }] },
+  ] }, input);
+  expect(result.glosses.map(({ word, lemma, gloss }) => ({ word, lemma, gloss }))).toEqual([
+    { word: "saw", lemma: "see", gloss: "görmek" }, { word: "saw", lemma: "saw", gloss: "testere" },
+  ]);
 });

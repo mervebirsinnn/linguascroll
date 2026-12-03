@@ -186,11 +186,11 @@ export function VideoFeedItem({
     }
   }
 
-  function handleGlossTap(word: string, gloss: string): void {
+  function handleGlossTap(word: string, gloss: string, lemma?: string): void {
     if (guiding) guide.act('word');
     wasPlayingBeforeOpenRef.current = isPlayingRef.current;
     player.pause();
-    setOpenGloss({ word, gloss, segmentId: activeSegment?.id, sentence: activeSegment?.text });
+    setOpenGloss({ word, gloss, lemma, segmentId: activeSegment?.id, sentence: activeSegment?.text });
   }
 
   function handleCloseGlossSheet(): void {

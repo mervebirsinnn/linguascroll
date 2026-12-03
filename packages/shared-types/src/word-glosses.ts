@@ -34,3 +34,10 @@ export function findWordTokens(text: string): WordToken[] {
   }
   return tokens;
 }
+
+/** Ayrı v2 endpoint: eski istemcilerin string anlam sözleşmesi değişmez. */
+export const dictionaryWordGlossesSchema = z.record(z.string().uuid(), z.record(z.string(), z.object({
+  lemma: z.string().trim().min(1),
+  gloss: z.string().min(1),
+})));
+export type DictionaryWordGlosses = z.infer<typeof dictionaryWordGlossesSchema>;

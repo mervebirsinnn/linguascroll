@@ -9,6 +9,7 @@ import {
   type RecordWordReviewRequest,
   type SavedWord,
   type VideoWordGlosses,
+  type DictionaryWordGlosses,
   type SaveWordRequest,
   type WordsProgress,
   type ClientPlatform,
@@ -68,6 +69,12 @@ export class WordsController {
    * Altyazı kelime anlamları (videonun tüm segment'leri tek yanıtta). `saved`/
    * `review` gibi sabit path'lerle çakışmaz: ":wordId/..." route'ları iki segment.
    */
+  // Eski Android string sözleşmesi korunur; yeni istemci sözlük başlığını ayrıca alır.
+  @Get("glosses-v2")
+  getVideoWordDictionary(@Query("videoId", new ParseUUIDPipe()) videoId: string): Promise<DictionaryWordGlosses> {
+    return this.wordGlossesService.getDictionaryForVideo(videoId);
+  }
+
   @Get("glosses")
   getVideoWordGlosses(@Query("videoId", new ParseUUIDPipe()) videoId: string): Promise<VideoWordGlosses> {
     return this.wordGlossesService.getForVideo(videoId);

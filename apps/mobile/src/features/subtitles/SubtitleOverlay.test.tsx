@@ -35,7 +35,7 @@ describe("SubtitleOverlay — tıklanabilir kelimeler", () => {
 
     await fireEvent.press(result.getByText("went"), { stopPropagation: jest.fn() });
 
-    expect(onPressGloss).toHaveBeenCalledWith("went", "gitti");
+    expect(onPressGloss).toHaveBeenCalledWith("went", "gitti", undefined);
     expect(onPress).not.toHaveBeenCalled();
   });
 
@@ -77,4 +77,21 @@ describe("SubtitleOverlay — tıklanabilir kelimeler", () => {
     );
     expect(result.toJSON()).toBeNull();
   });
+});
+
+it("v2 lemma pencereye taşınır, altyazıda yüzey biçimi değişmez", async () => {
+  const onPressGloss = jest.fn();
+  const result = await render(<SubtitleOverlay segment={segment} onPress={jest.fn()} vocabulary={[]} onPressWord={jest.fn()} glosses={{ went: { lemma: "go", gloss: "gitmek" } }} onPressGloss={onPressGloss} />);
+  await fireEvent.press(result.getByText("went"), { stopPropagation: jest.fn() });
+  expect(onPressGloss).toHaveBeenCalledWith("went", "gitmek", "go");
+  expect(result.queryByText("go")).toBeNull();
+});
+it("çekimli curated kelime v2 varken doğru sözlük ve kayıt yolunu kullanır", async () => {
+  const onPressGloss = jest.fn();
+  const onPressWord = jest.fn();
+  const oldWord = { ...vocabularyItem, word: { ...vocabularyItem.word, lemma: "went", gloss: "gitti" } };
+  const result = await render(<SubtitleOverlay segment={segment} onPress={jest.fn()} vocabulary={[oldWord]} onPressWord={onPressWord} glosses={{ went: { lemma: "go", gloss: "gitmek" } }} onPressGloss={onPressGloss} />);
+  await fireEvent.press(result.getByText("went"), { stopPropagation: jest.fn() });
+  expect(onPressGloss).toHaveBeenCalledWith("went", "gitmek", "go");
+  expect(onPressWord).not.toHaveBeenCalled();
 });

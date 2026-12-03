@@ -21,6 +21,8 @@ export const segmentWordGlossesTable = pgTable(
       .references(() => videoTranscriptSegmentsTable.id, { onDelete: "cascade" }),
     word: text("word").notNull(),
     gloss: text("gloss").notNull(),
+    // Eski satırlar yüzey biçimine düşer; sözlük biçimi offline bağlamla üretilir.
+    lemma: text("lemma"),
   },
   (table) => [primaryKey({ columns: [table.segmentId, table.word] })],
 );

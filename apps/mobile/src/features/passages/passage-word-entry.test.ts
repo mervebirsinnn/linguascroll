@@ -53,3 +53,8 @@ describe("toWordSheetEntry — cümle çevirisi", () => {
     expect(toWordSheetEntry(passage.id, base)).not.toHaveProperty("sentenceTr");
   });
 });
+
+it("çekimli yüzey yerine sözlük biçimini gösterir, kayıt kimliklerini ve kaynak cümleyi korur", () => {
+  const entry = toWordSheetEntry(uuid(1), { text: "went", word: { lemma: "go", wordId: uuid(700), gloss: "gitmek", saved: false, spanId: uuid(701), contextSentence: "She went home." } });
+  expect(entry).toMatchObject({ displayText: "go", gloss: "gitmek", wordId: uuid(700), spanId: uuid(701), sentence: "She went home." });
+});

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { VideoWordGlosses } from "@linguascroll/shared-types";
+import type { LoadedWordGlosses } from "./api/fetch-word-glosses";
 import { fetchWordGlosses } from "./api/fetch-word-glosses";
 import { createWordGlossesCache } from "./word-glosses-cache";
 
@@ -10,8 +10,8 @@ const wordGlossesCache = createWordGlossesCache(fetchWordGlosses);
  * kelimeler sadece tıklanabilir görünmez, altyazı/vocabulary akışı etkilenmez
  * (bu özellik bir artı — yüklenemezse hata ekranı çıkmaz).
  */
-export function useWordGlosses(videoId: string, enabled: boolean): VideoWordGlosses | undefined {
-  const [loaded, setLoaded] = useState<{videoId: string; value: VideoWordGlosses} | null>(null);
+export function useWordGlosses(videoId: string, enabled: boolean): LoadedWordGlosses | undefined {
+  const [loaded, setLoaded] = useState<{videoId: string; value: LoadedWordGlosses} | null>(null);
   const glosses = loaded?.videoId === videoId ? loaded.value : wordGlossesCache.getCached(videoId);
 
   useEffect(() => {
