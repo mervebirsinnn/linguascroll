@@ -33,11 +33,12 @@ export class WordsRepository {
         .from(videoTranscriptSegmentsTable).innerJoin(videosTable, eq(videosTable.id, videoTranscriptSegmentsTable.videoId))
         .where(eq(videoTranscriptSegmentsTable.id, segmentId)).for("update", { of: videoTranscriptSegmentsTable });
       if (!segment) return null;
-      const [entry] = await tx.select({ gloss: segmentWordGlossesTable.gloss }).from(segmentWordGlossesTable)
+      const [entry] = await tx.select({ gloss: segmentWordGlossesTable.gloss, lemma: segmentWordGlossesTable.lemma }).from(segmentWordGlossesTable)
         .where(and(eq(segmentWordGlossesTable.segmentId, segmentId), eq(segmentWordGlossesTable.word, lemma)));
       if (!entry) return null;
-      const [existing] = await tx.select().from(wordsTable).where(and(eq(wordsTable.language, segment.language), eq(wordsTable.lemma, lemma), eq(wordsTable.gloss, entry.gloss))).orderBy(wordsTable.id).limit(1);
-      const word = existing ?? (await tx.insert(wordsTable).values({ language: segment.language, lemma, gloss: entry.gloss }).returning())[0]!;
+      const dictionaryLemma = entry.lemma ?? lemma;
+      const [existing] = await tx.select().from(wordsTable).where(and(eq(wordsTable.language, segment.language), eq(wordsTable.lemma, dictionaryLemma), eq(wordsTable.gloss, entry.gloss))).orderBy(wordsTable.id).limit(1);
+      const word = existing ?? (await tx.insert(wordsTable).values({ language: segment.language, lemma: dictionaryLemma, gloss: entry.gloss }).returning())[0]!;
       const inserted = await tx.insert(userSavedWordsTable).values({ userId, wordId: word.id, sourceSegmentId: segmentId }).onConflictDoNothing().returning({ wordId: userSavedWordsTable.wordId });
       return { word: toWord(word), created: inserted.length === 1 };
     });

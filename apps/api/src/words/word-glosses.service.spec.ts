@@ -40,3 +40,21 @@ describe("WordGlossesService", () => {
     expect(findForVideo).toHaveBeenCalledTimes(2);
   });
 });
+
+it("v2 sözlük başlığını korur ve TTL sonunda tekrar okur", async () => {
+  const dictionary = { [SEGMENT_ID]: { went: { lemma: "go", gloss: "gitmek" } } };
+  const findDictionaryForVideo = jest.fn().mockResolvedValue(dictionary);
+  const service = new WordGlossesService({ findDictionaryForVideo } as unknown as SegmentWordGlossesRepository);
+  expect(await service.getDictionaryForVideo("v1", 1000)).toEqual(dictionary);
+  await service.getDictionaryForVideo("v1", 1001);
+  expect(findDictionaryForVideo).toHaveBeenCalledTimes(1);
+  await service.getDictionaryForVideo("v1", 1000 + WORD_GLOSSES_CACHE_TTL_MS);
+  expect(findDictionaryForVideo).toHaveBeenCalledTimes(2);
+});
+it("v2 boş sonuç sonraki üretimi gizlemez", async () => {
+  const findDictionaryForVideo = jest.fn().mockResolvedValue({});
+  const service = new WordGlossesService({ findDictionaryForVideo } as unknown as SegmentWordGlossesRepository);
+  await service.getDictionaryForVideo("v1", 0);
+  await service.getDictionaryForVideo("v1", 1);
+  expect(findDictionaryForVideo).toHaveBeenCalledTimes(2);
+});

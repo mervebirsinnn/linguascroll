@@ -1,6 +1,6 @@
 import "dotenv/config";
 import type { GoogleGenAI } from "@google/genai";
-import { findWordTokens } from "@linguascroll/shared-types";
+import { findWordTokens, normalizeGlossWord } from "@linguascroll/shared-types";
 import { asc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
@@ -28,16 +28,21 @@ export class WordGlossError extends Error {}
 export type GlossSegment = { id: string; ordinal: number; text: string };
 export type SegmentWords = GlossSegment & { words: string[] };
 
-export function parseArgs(argv: readonly string[]): { videoId: string | undefined } {
+export function parseArgs(argv: readonly string[]): { videoId: string | undefined; regenerate: boolean } {
   let videoId: string | undefined;
+  let regenerate = false;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--video-id") {
       videoId = argv[++i];
+      if (!videoId || videoId.startsWith("--")) throw new WordGlossError("--video-id değeri gerekli");
+    } else if (argv[i] === "--regenerate") {
+      regenerate = true;
     } else {
       throw new WordGlossError(`Bilinmeyen argüman: "${argv[i]}". Kullanım: [--video-id <uuid>] (verilmezse anlamı olmayan TÜM videolar işlenir).`);
     }
   }
-  return { videoId };
+  if (regenerate && !videoId) throw new WordGlossError("--regenerate yalnız --video-id ile kullanılabilir");
+  return { videoId, regenerate };
 }
 
 export function collectSegmentWords(segments: readonly GlossSegment[]): SegmentWords[] {
@@ -51,7 +56,7 @@ const glossOutputSchema = z.object({
   segments: z.array(
     z.object({
       ordinal: z.number().int(),
-      glosses: z.array(z.object({ word: z.string(), gloss: z.string() })),
+      glosses: z.array(z.object({ word: z.string(), lemma: z.string().trim().min(1).max(80), gloss: z.string() })),
     }),
   ),
 });
@@ -69,8 +74,8 @@ const OUTPUT_JSON_SCHEMA: Record<string, unknown> = {
             type: "array",
             items: {
               type: "object",
-              properties: { word: { type: "string" }, gloss: { type: "string" } },
-              required: ["word", "gloss"],
+              properties: { word: { type: "string" }, lemma: { type: "string" }, gloss: { type: "string" } },
+              required: ["word", "lemma", "gloss"],
               additionalProperties: false,
             },
           },
@@ -88,9 +93,12 @@ const SYSTEM_PROMPT = `You are a bilingual English-Turkish dictionary for Lingua
 
 You will be given numbered English subtitle lines. Under each line is the exact list of words to define. For EVERY listed word of EVERY line, give its short TURKISH meaning AS USED IN THAT SPECIFIC LINE (1-4 words; comma-separated Turkish synonyms are fine). Rules:
 - The gloss is the meaning in context, not the most common dictionary sense. "bank" in "river bank" is "kıyı", not "banka".
-- For a word that is part of a phrasal verb or idiom in that line, give the short Turkish meaning that the word carries in that phrase (e.g. "up" in "pile up" -> "yığılmak").
+- For a word used as part of a phrasal verb or idiom, lemma must be the complete dictionary phrase and gloss its contextual meaning (word="up" in "pile up": lemma="pile up", gloss="yığılmak"). Never pair a fragment headword with the meaning of the full phrase.
 - Function words (the, a, to, is...) get a short, plain gloss as well (e.g. "the" -> "belirli tanımlık", "to" -> "-e/-mek için").
-- Inflected forms: give the meaning of the form as it appears (e.g. "went" -> "gitti").
+- Return lemma as the English dictionary headword, resolved from the full sentence; retain word EXACTLY as the supplied lookup key.
+- Give the TURKISH dictionary form of the contextual meaning: verbs in infinitive (-mek/-mak), ordinary nouns singular. Example word="went", lemma="go", gloss="gitmek"; word="children", lemma="child", gloss="çocuk".
+- Resolve ambiguity from context: "saw" may be see (görmek) or saw (testere); do not mechanically strip suffixes or translate a different sense.
+- Preserve genuine fixed phrases and lexical forms. Function words and contractions need a meaningful contextual dictionary explanation, not invented stems.
 - NEVER write an English definition or leave a word out. Return the word EXACTLY as listed (same lowercase spelling).
 - Natural Turkish only, no word-for-word calques.`;
 
@@ -122,11 +130,11 @@ export function parseGlossOutput(rawJson: unknown, segments: readonly SegmentWor
       continue;
     }
     const allowedWords = new Set(segment.words);
-    for (const { word, gloss } of outputSegment.glosses) {
-      const normalizedWord = word.trim().toLowerCase();
+    for (const { word, lemma, gloss } of outputSegment.glosses) {
+      const normalizedWord = normalizeGlossWord(word.trim());
       const trimmedGloss = gloss.trim();
       if (allowedWords.has(normalizedWord) && trimmedGloss) {
-        accepted.set(`${segment.id}\u0000${normalizedWord}`, { segmentId: segment.id, word: normalizedWord, gloss: trimmedGloss });
+        accepted.set(`${segment.id}\u0000${normalizedWord}`, { segmentId: segment.id, word: normalizedWord, lemma: normalizeGlossWord(lemma.trim()), gloss: trimmedGloss });
       }
     }
   }
@@ -184,7 +192,7 @@ function requireEnv(key: string): string {
 }
 
 async function main(): Promise<void> {
-  const { videoId } = parseArgs(process.argv.slice(2));
+  const { videoId, regenerate } = parseArgs(process.argv.slice(2));
   const pool = new Pool({ connectionString: requireEnv("DATABASE_URL") });
   const db = drizzle(pool);
   const repository = new SegmentWordGlossesRepository(db);
@@ -202,7 +210,7 @@ async function main(): Promise<void> {
     let skipped = 0;
     const failed: string[] = [];
     for (const video of videos) {
-      if (await repository.hasAnyForVideo(video.id)) {
+      if (!regenerate && await repository.hasAnyForVideo(video.id)) {
         skipped++;
         continue;
       }
@@ -213,7 +221,9 @@ async function main(): Promise<void> {
           .where(eq(videoTranscriptSegmentsTable.videoId, video.id))
           .orderBy(asc(videoTranscriptSegmentsTable.ordinal));
         const { glosses, missingCount } = await generateGlossesForVideo(segments);
-        await repository.insertMany(glosses);
+        // Eksik model yanıtıyla mevcut sözlüğün bir bölümünü değiştirmeyiz.
+        if (regenerate && missingCount > 0) throw new WordGlossError("Yeniden üretimde eksik kelimeler var; mevcut veriler korunuyor.");
+        await repository.insertMany(glosses, regenerate);
         generated++;
         console.error(`[ok] ${video.muxAssetId}: ${glosses.length} anlam${missingCount > 0 ? `, ${missingCount} kelime eksik kaldı` : ""}`);
       } catch (error) {

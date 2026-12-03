@@ -28,6 +28,8 @@ export { wordsProgressSchema, type WordsProgress } from "./words-progress";
 export {
   videoWordGlossesSchema,
   type VideoWordGlosses,
+  dictionaryWordGlossesSchema,
+  type DictionaryWordGlosses,
   normalizeGlossWord,
   findWordTokens,
   type WordToken,

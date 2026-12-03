@@ -123,3 +123,24 @@ describe("buildSubtitleSpans — gloss (anlamı bilinen her kelime)", () => {
     expect(buildSubtitleSpans("Hello world", [], {})).toEqual([{ text: "Hello world", word: null }]);
   });
 });
+
+it("sözlük biçimi yüzey metnini değiştirmez; yalnız kelime penceresine taşınır", () => {
+  expect(buildSubtitleSpans("She went home.", [], { went: { lemma: "go", gloss: "gitmek" } })).toEqual([
+    { text: "She ", word: null },
+    { text: "went", word: null, lemma: "go", gloss: "gitmek" },
+    { text: " home.", word: null },
+  ]);
+});
+it("v2 sözlük kaydı eski çekimli vocabulary kaydından önceliklidir", () => {
+  const oldWord = makeItem("old", "went", "gitti");
+  expect(buildSubtitleSpans("Went home.", [oldWord], { went: { lemma: "go", gloss: "gitmek" } })[0])
+    .toEqual({ text: "Went", word: null, lemma: "go", gloss: "gitmek" });
+  expect(buildSubtitleSpans("went home.", [oldWord], { went: "gitti" })[0].word).toBe(oldWord);
+});
+
+it("v2 kelime verileri kürate çok kelimeli ifadeyi parçalamaz", () => {
+  const phrase = makeItem("phrase", "pile up", "birikmek");
+  const spans = buildSubtitleSpans("They pile up.", [phrase], { pile: { lemma: "pile", gloss: "yığın" }, up: { lemma: "up", gloss: "yukarı" } });
+  expect(spans.find(span => span.word)?.word).toBe(phrase);
+  expect(spans.some(span => span.gloss)).toBe(false);
+});

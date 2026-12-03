@@ -1,3 +1,4 @@
+import type { DictionaryWordGlosses } from "@linguascroll/shared-types";
 import { findWordTokens, type VideoVocabularyItem } from "@linguascroll/shared-types";
 
 /**
@@ -25,7 +26,7 @@ export type VocabularyMatch = {
  * `gloss` SADECE kürate vocabulary dışında kalan, anlamı offline üretilmiş
  * (bkz. api words/generate-word-glosses.ts) tıklanabilir kelimelerde dolu.
  */
-export type SubtitleSpan = { text: string; word: VideoVocabularyItem | null; gloss?: string };
+export type SubtitleSpan = { text: string; word: VideoVocabularyItem | null; gloss?: string; lemma?: string };
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -80,7 +81,7 @@ export function findVocabularyMatches(text: string, vocabulary: readonly VideoVo
  * kelimeler tıklanabilir `gloss` span'ları olacak şekilde böler. Anlamı OLMAYAN
  * kelime ve noktalama düz kalır (tıklanamaz) — kullanıcıyı boş bir sheet'ten korur.
  */
-function splitPlainSegment(text: string, glosses: Readonly<Record<string, string>>): SubtitleSpan[] {
+function splitPlainSegment(text: string, glosses: Readonly<Record<string, string | DictionaryWordGlosses[string][string]>>): SubtitleSpan[] {
   const spans: SubtitleSpan[] = [];
   let cursor = 0;
   for (const token of findWordTokens(text)) {
@@ -91,7 +92,7 @@ function splitPlainSegment(text: string, glosses: Readonly<Record<string, string
     if (token.start > cursor) {
       spans.push({ text: text.slice(cursor, token.start), word: null });
     }
-    spans.push({ text: token.text, word: null, gloss });
+    spans.push({ text: token.text, word: null, ...(typeof gloss === "string" ? { gloss } : gloss) });
     cursor = token.end;
   }
   if (cursor < text.length) {
@@ -104,13 +105,13 @@ function splitPlainSegment(text: string, glosses: Readonly<Record<string, string
  * `SubtitleOverlay`'in render edeceği düz/vocabulary/gloss parçalarının sırası —
  * metnin TAMAMINI, sırayla, boşluksuz kapsar. `glosses` (bu segment'in
  * `kelime -> anlam` haritası) verilmezse davranış Chunk 14'teki ile BİREBİR aynı.
- * Kürate vocabulary eşleşmeleri önceliklidir: bir phrase'in içindeki kelimeler
+ * Kürate phrase eşleşmeleri korunur; tek kelimede v2 sözlük verisi önceliklidir. Phrase içindeki kelimeler
  * ayrıca gloss span'ı OLMAZ.
  */
 export function buildSubtitleSpans(
   text: string,
   vocabulary: readonly VideoVocabularyItem[],
-  glosses?: Readonly<Record<string, string>>,
+  glosses?: Readonly<Record<string, string | DictionaryWordGlosses[string][string]>>,
 ): SubtitleSpan[] {
   const matches = findVocabularyMatches(text, vocabulary);
   const spans: SubtitleSpan[] = [];
@@ -128,7 +129,15 @@ export function buildSubtitleSpans(
     if (match.start > cursor) {
       pushPlain(text.slice(cursor, match.start));
     }
-    spans.push({ text: text.slice(match.start, match.end), word: match.word });
+    const surface = text.slice(match.start, match.end);
+    const tokens = findWordTokens(surface);
+    const token = tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === surface.length ? tokens[0] : undefined;
+    const dictionary = token ? glosses?.[token.normalized] : undefined;
+    // Eski vocabulary kaydı çekimli olabilir. Doğrulanmış v2 sözlük verisi varsa
+    // aynı yüzey kelimeyi gloss kayıt yoluna göndeririz; kelime kimliği uydurmayız.
+    spans.push(dictionary && typeof dictionary !== "string"
+      ? { text: surface, word: null, ...dictionary }
+      : { text: surface, word: match.word });
     cursor = match.end;
   }
   if (cursor < text.length) {

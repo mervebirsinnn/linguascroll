@@ -1,3 +1,4 @@
+import type { DictionaryWordGlosses } from "@linguascroll/shared-types";
 import { Pressable, StyleSheet, Text } from "react-native";
 import type {
   TranscriptSegment,
@@ -27,8 +28,8 @@ type SubtitleOverlayProps = {
    * Bu segment'in `kelime -> anlam` haritası (offline üretilmiş, bkz. use-word-glosses.ts).
    * undefined/boşsa kelimeler tıklanabilir olmaz — Chunk 14 davranışı aynen kalır.
    */
-  glosses?: Readonly<Record<string, string>>;
-  onPressGloss: (word: string, gloss: string) => void;
+  glosses?: Readonly<Record<string, string | DictionaryWordGlosses[string][string]>>;
+  onPressGloss: (word: string, gloss: string, lemma?: string) => void;
 };
 
 /**
@@ -74,7 +75,7 @@ export function SubtitleOverlay({
             <Text
               key={index}
               style={styles.glossWord}
-              onPress={(event) => { event.stopPropagation(); onPressGloss(span.text, span.gloss!); }}
+              onPress={(event) => { event.stopPropagation(); onPressGloss(span.text, span.gloss!, span.lemma); }}
             >
               {span.text}
             </Text>

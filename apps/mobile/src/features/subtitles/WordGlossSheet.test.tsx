@@ -18,3 +18,17 @@ it("hazırlanmış anlam anında görünür; yalnızca Kaydet eylemi API çağı
   await fireEvent.press(screen.getByText("Kelimelerine eklendi ✓"));
   expect(saveGloss).toHaveBeenCalledTimes(1);
 });
+
+it("başlık lemma olur; kayıtta yüzey biçimi korunur, sunucunun sözlük biçimi esas alınır", async () => {
+  jest.mocked(saveGloss).mockClear().mockResolvedValue({ saved: true, word: { id: "00000000-0000-4000-8000-000000000001", language: "en", lemma: "go", gloss: "gitmek" } });
+  await render(<WordGlossSheet entry={{ word: "went", gloss: "gitti", segmentId: "segment", sentence: "She went home." }} onClose={jest.fn()} />);
+  expect(screen.getByText("went")).toBeTruthy();
+  expect(screen.getByText("gitti")).toBeTruthy();
+  await fireEvent.press(screen.getByText("Kelimelerime kaydet"));
+  await screen.findByText("Kelimelerine eklendi ✓");
+  expect(saveGloss).toHaveBeenCalledWith("segment", "went");
+  expect(screen.getByText("go")).toBeTruthy();
+  expect(screen.getByText("gitmek")).toBeTruthy();
+  expect(screen.queryByText("gitti")).toBeNull();
+  expect(screen.getByText("She went home.")).toBeTruthy();
+});

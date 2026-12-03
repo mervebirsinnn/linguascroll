@@ -1,11 +1,11 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { videoWordGlossesSchema, type VideoWordGlosses } from "@linguascroll/shared-types";
-import { eq } from "drizzle-orm";
+import { dictionaryWordGlossesSchema, videoWordGlossesSchema, type DictionaryWordGlosses, type VideoWordGlosses } from "@linguascroll/shared-types";
+import { eq, sql } from "drizzle-orm";
 import { DRIZZLE_DB, type Database } from "../database/database.module";
 import { videoTranscriptSegmentsTable } from "../videos/transcript-segments.schema";
 import { segmentWordGlossesTable } from "./segment-word-glosses.schema";
 
-export type SegmentWordGlossInput = { segmentId: string; word: string; gloss: string };
+export type SegmentWordGlossInput = { segmentId: string; word: string; gloss: string; lemma?: string | null };
 
 @Injectable()
 export class SegmentWordGlossesRepository {
@@ -30,6 +30,25 @@ export class SegmentWordGlossesRepository {
     return videoWordGlossesSchema.parse(bySegment);
   }
 
+  async findDictionaryForVideo(videoId: string): Promise<DictionaryWordGlosses> {
+    const rows = await this.db.select({
+      segmentId: segmentWordGlossesTable.segmentId,
+      word: segmentWordGlossesTable.word,
+      lemma: segmentWordGlossesTable.lemma,
+      gloss: segmentWordGlossesTable.gloss,
+    }).from(segmentWordGlossesTable)
+      .innerJoin(videoTranscriptSegmentsTable, eq(videoTranscriptSegmentsTable.id, segmentWordGlossesTable.segmentId))
+      .where(eq(videoTranscriptSegmentsTable.videoId, videoId));
+    const bySegment: DictionaryWordGlosses = {};
+    for (const row of rows) {
+      // Eski satırların yüzey/gloss çifti doğrulanmış sözlük verisi değildir; v2'ye taşınırsa kürate kelimeyi geçersiz kılabilir.
+      const lemma = row.lemma?.trim();
+      if (!lemma) continue;
+      (bySegment[row.segmentId] ??= {})[row.word] = { lemma, gloss: row.gloss };
+    }
+    return dictionaryWordGlossesSchema.parse(bySegment);
+  }
+
   /** Üretim CLI'ı için: videonun herhangi bir kelime anlamı var mı (idempotency kontrolü). */
   async hasAnyForVideo(videoId: string): Promise<boolean> {
     const rows = await this.db
@@ -42,10 +61,19 @@ export class SegmentWordGlossesRepository {
   }
 
   /** Tek INSERT (batch) — aynı (segment, kelime) tekrar gelirse sessizce atlanır. */
-  async insertMany(glosses: readonly SegmentWordGlossInput[]): Promise<void> {
+  async insertMany(glosses: readonly SegmentWordGlossInput[], regenerate = false): Promise<void> {
     if (glosses.length === 0) {
       return;
     }
-    await this.db.insert(segmentWordGlossesTable).values([...glosses]).onConflictDoNothing();
+    const insert = this.db.insert(segmentWordGlossesTable).values([...glosses]);
+    // Yalnız açık yeniden üretim isteği mevcut anlamları değiştirir; tek batch atomiktir.
+    if (regenerate) {
+      await insert.onConflictDoUpdate({
+        target: [segmentWordGlossesTable.segmentId, segmentWordGlossesTable.word],
+        set: { lemma: sql`excluded.lemma`, gloss: sql`excluded.gloss` },
+      });
+    } else {
+      await insert.onConflictDoNothing();
+    }
   }
 }

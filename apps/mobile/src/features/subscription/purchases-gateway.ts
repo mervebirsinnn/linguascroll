@@ -209,23 +209,24 @@ export function restoreAndCheck(expectedUserId?: string): Promise<boolean> {
 }
 
 /**
- * 2026-10-28 — "Aboneliği yönet / iptal et". Play politikası gereği uygulama aboneliği kendisi
- * iptal etmez; kullanıcı Google Play'in abonelik sayfasına yönlendirilir (iptal Google Play onay adımlarıyla yapılır, uygun deneme süresi içinde iptal edilirse ücret alınmaz). Önce RevenueCat'in bu kullanıcı
- * için verdiği yönetim URL'i (doğrudan ilgili aboneliğe gider), yoksa genel Play sayfası.
- * Paket adı app.json'daki android.package ile aynı (bkz. 2026-10-27 paket kararı).
+ * iOS'ta StoreKit yönetim sayfası uygulama içinde açılır; TestFlight sandbox aboneliği
+ * üretim App Store hesabının URL sayfasında görünmeyebilir. Native hata UI'a iletilir;
+ * yanlış hesaba götürebilecek üretim URL'ine sessizce dönülmez.
+ * Android'de önce RevenueCat yönetim URL'i, yoksa genel Google Play sayfası kullanılır.
  */
 const PLAY_SUBSCRIPTIONS_URL = "https://play.google.com/store/account/subscriptions?package=app.looplish.mobile";
-/** 2026-11-20 — iOS yayını: managementURL yoksa Apple'ın genel abonelik yönetimi sayfası (iOS'ta abonelik ayarlarını açar). */
-const APP_STORE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions";
 
 export async function openSubscriptionManagement(): Promise<void> {
-  const fallback = Platform.OS === "ios" ? APP_STORE_SUBSCRIPTIONS_URL : PLAY_SUBSCRIPTIONS_URL;
-  let url = fallback;
+  if (Platform.OS === "ios") {
+    await Purchases.showManageSubscriptions();
+    return;
+  }
+  let url = PLAY_SUBSCRIPTIONS_URL;
   if (configured) {
     try {
-      url = (await Purchases.getCustomerInfo()).managementURL ?? fallback;
+      url = (await Purchases.getCustomerInfo()).managementURL ?? PLAY_SUBSCRIPTIONS_URL;
     } catch {
-      // Ağ hatasında da kullanıcı iptal yolunu kaybetmemeli: mağazanın genel abonelik sayfası açılır.
+      // Ağ hatasında da kullanıcı iptal yolunu kaybetmemeli: Google Play sayfası açılır.
     }
   }
   await Linking.openURL(url);

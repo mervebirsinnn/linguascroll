@@ -1,3 +1,5 @@
+import { usersTable } from "../users/users.schema";
+import { WordsRepository } from "./words-repository";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { Pool } from "pg";
 import { createTestDatabaseConnection, truncateTestTables } from "../videos/test-database";
@@ -82,4 +84,30 @@ describe("SegmentWordGlossesRepository (integration, gerçek Postgres)", () => {
   it("insertMany boş listeyle sorgu atmadan döner", async () => {
     await expect(repository.insertMany([])).resolves.toBeUndefined();
   });
+  it("v2 doğrulanmamış eski satırı dışlar, açık yeniden üretim sözlük başlığını ekler ve v1 string kalır", async () => {
+    const { videoId, segmentIds } = await createVideoWithSegments(1);
+    const segmentId = segmentIds[0]!;
+    await repository.insertMany([{ segmentId, word: "went", gloss: "gitti" }]);
+    expect(await repository.findDictionaryForVideo(videoId)).toEqual({});
+    await repository.insertMany([{ segmentId, word: "went", lemma: "go", gloss: "gitmek" }], true);
+    expect(await repository.findDictionaryForVideo(videoId)).toEqual({ [segmentId]: { went: { lemma: "go", gloss: "gitmek" } } });
+    expect(await repository.findForVideo(videoId)).toEqual({ [segmentId]: { went: "gitmek" } });
+  });
+
+  it("kayıt istemci yüzeyiyle aranır ama yetkili sözlük başlığıyla kaydedilir; legacy çalışır", async () => {
+    const { segmentIds } = await createVideoWithSegments(1);
+    const segmentId = segmentIds[0]!;
+    const [user] = await db.insert(usersTable).values({}).returning();
+    if (!user) throw new Error("Kullanıcı eklenemedi");
+    await repository.insertMany([
+      { segmentId, word: "went", lemma: "go", gloss: "gitmek" },
+      { segmentId, word: "home", gloss: "ev" },
+    ]);
+    const words = new WordsRepository(db);
+    expect(await words.saveSegmentGloss(user.id, segmentId, "went")).toMatchObject({ created: true, word: { lemma: "go", gloss: "gitmek" } });
+    expect(await words.saveSegmentGloss(user.id, segmentId, "went")).toMatchObject({ created: false, word: { lemma: "go" } });
+    expect(await words.saveSegmentGloss(user.id, segmentId, "home")).toMatchObject({ word: { lemma: "home", gloss: "ev" } });
+    expect(await words.saveSegmentGloss(user.id, segmentId, "invented")).toBeNull();
+  });
+
 });

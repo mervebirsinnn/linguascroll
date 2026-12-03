@@ -15,6 +15,7 @@ const mockPurchases = {
   restorePurchases: jest.fn(),
   invalidateCustomerInfoCache: jest.fn(),
   getCustomerInfo: jest.fn(),
+  showManageSubscriptions: jest.fn(),
   checkTrialOrIntroductoryPriceEligibility: jest.fn(),
   INTRO_ELIGIBILITY_STATUS: { INTRO_ELIGIBILITY_STATUS_UNKNOWN: 0, INTRO_ELIGIBILITY_STATUS_INELIGIBLE: 1, INTRO_ELIGIBILITY_STATUS_ELIGIBLE: 2, INTRO_ELIGIBILITY_STATUS_NO_INTRO_OFFER_EXISTS: 3 },
   PURCHASES_ERROR_CODE: { PURCHASE_CANCELLED_ERROR: "1", PAYMENT_PENDING_ERROR: "20", PRODUCT_ALREADY_PURCHASED_ERROR: "6" },
@@ -346,30 +347,46 @@ describe("iOS (App Store)", () => {
 });
 
 describe("openSubscriptionManagement", () => {
-  it("RevenueCat managementURL'i varsa onu açar", async () => {
+  it("Android'de RevenueCat managementURL'i varsa onu açar", async () => {
     const gateway = loadGateway();
     await gateway.initializePurchases("user-1");
     mockPurchases.getCustomerInfo.mockResolvedValueOnce({ managementURL: "https://example.test/manage" });
     await gateway.openSubscriptionManagement();
     expect(mockOpenURL).toHaveBeenCalledWith("https://example.test/manage");
+    expect(mockPurchases.showManageSubscriptions).not.toHaveBeenCalled();
   });
 
-  it("Android'de managementURL yoksa Google Play abonelik sayfası", async () => {
+  it.each(["missing-url", "network-error", "unconfigured"])("Android'de %s durumunda Google Play sayfasını açar", async (scenario) => {
     const gateway = loadGateway();
-    await gateway.initializePurchases("user-1");
-    mockPurchases.getCustomerInfo.mockResolvedValueOnce({ managementURL: null });
+    if (scenario !== "unconfigured") {
+      await gateway.initializePurchases("user-1");
+      if (scenario === "network-error") mockPurchases.getCustomerInfo.mockRejectedValueOnce(new Error("ağ"));
+      else mockPurchases.getCustomerInfo.mockResolvedValueOnce({ managementURL: null });
+    }
     await gateway.openSubscriptionManagement();
     expect(mockOpenURL).toHaveBeenCalledWith("https://play.google.com/store/account/subscriptions?package=app.looplish.mobile");
+    expect(mockPurchases.showManageSubscriptions).not.toHaveBeenCalled();
   });
 
-  it("iOS'ta managementURL yoksa ya da sorgu hata verirse Apple abonelik sayfası", async () => {
+  it("iOS'ta sandbox uyumlu native abonelik sayfasını açar, URL sorgulamaz", async () => {
     mockConfig.os = "ios";
     const gateway = loadGateway();
     await gateway.initializePurchases("user-1");
-    mockPurchases.getCustomerInfo.mockResolvedValueOnce({ managementURL: null }).mockRejectedValueOnce(new Error("ağ"));
+    mockPurchases.showManageSubscriptions.mockResolvedValueOnce(undefined);
     await gateway.openSubscriptionManagement();
-    await gateway.openSubscriptionManagement();
-    expect(mockOpenURL).toHaveBeenNthCalledWith(1, "https://apps.apple.com/account/subscriptions");
-    expect(mockOpenURL).toHaveBeenNthCalledWith(2, "https://apps.apple.com/account/subscriptions");
+    expect(mockPurchases.showManageSubscriptions).toHaveBeenCalledTimes(1);
+    expect(mockPurchases.getCustomerInfo).not.toHaveBeenCalled();
+    expect(mockOpenURL).not.toHaveBeenCalled();
+  });
+
+  it("iOS native sayfası açılamazsa hatayı UI'a taşır, üretim App Store URL'ine dönmez", async () => {
+    mockConfig.os = "ios";
+    const gateway = loadGateway();
+    await gateway.initializePurchases("user-1");
+    const nativeError = new Error("StoreKit presentation failed");
+    mockPurchases.showManageSubscriptions.mockRejectedValueOnce(nativeError);
+    await expect(gateway.openSubscriptionManagement()).rejects.toBe(nativeError);
+    expect(mockPurchases.getCustomerInfo).not.toHaveBeenCalled();
+    expect(mockOpenURL).not.toHaveBeenCalled();
   });
 });
