@@ -117,8 +117,8 @@ describe("iOS yayını — 2026-11-20", () => {
     await render(<AccountScreen userId="linked" account={{ ...account, provider: "apple", onDeleteAccount: jest.fn().mockResolvedValue(true) }} onBack={jest.fn()} onSignOut={jest.fn()} />);
     expect(screen.getByText("Plan, yenileme ve iptal işlemleri App Store'da.")).toBeTruthy();
     await fireEvent.press(screen.getByText("Aboneliği yönet"));
-    expect(screen.getByText("App Store'da yönet / iptal et")).toBeTruthy();
-    expect(screen.getByText(/Plan değişikliği ve iptal App Store'da tamamlanır/)).toBeTruthy();
+    expect(mockSubscription.mock.results[0]!.value.manage).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("App Store'da yönet / iptal et")).toBeNull();
     expect(JSON.stringify(screen.toJSON())).not.toContain("Google Play");
 
     await fireEvent.press(screen.getByText("Hesabımı sil"));

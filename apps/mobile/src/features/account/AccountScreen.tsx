@@ -33,6 +33,12 @@ export function AccountScreen({ userId, account, onBack, onSignOut, level = null
     return () => handler.remove();
   }, [onBack]);
 
+  function openManagement() {
+    // iOS presents its own StoreKit sheet; do not stack it over a React Native Modal.
+    if (STORE_NAME === "App Store") { void subscription.manage(); }
+    else setManagementOpen(true);
+  }
+
   function confirmSignOut() {
     Alert.alert("Çıkış yapılsın mı?", "Kelimelerine ve hesabına yeniden giriş yaparak ulaşabilirsin. Çıkış yapmak aboneliğini iptal etmez.", [
       { text: "Vazgeç", style: "cancel" },
@@ -48,7 +54,7 @@ export function AccountScreen({ userId, account, onBack, onSignOut, level = null
     // Silme öncesi yeniden doğrulama, oturumun sağlayıcısıyla yapılır; mağaza adı da platformun mağazası.
     Alert.alert("Hesabın silinsin mi?", `Kaydettiğin kelimeler, ilerlemen ve izleme geçmişin silinir. Bu işlem geri alınamaz. ${STORE_NAME} aboneliğin otomatik iptal olmaz; önce Aboneliği yönet bölümünden iptal edebilirsin. Devam edersen ${providerName} hesabını yeniden doğrulayacağız.`, [
       { text: "Vazgeç", style: "cancel" },
-      { text: "Aboneliği yönet", onPress: () => setManagementOpen(true) },
+      { text: "Aboneliği yönet", onPress: openManagement },
       { text: "Hesabımı sil", style: "destructive", onPress: () => {
         setDeleting(true); setDeleteNotice(null);
         account.onDeleteAccount?.().catch(() => setDeleteNotice("Hesap silme tamamlanamadı. Aynı hesabınla tekrar deneyebilir veya destek isteyebilirsin.")).finally(() => setDeleting(false));
@@ -114,7 +120,7 @@ export function AccountScreen({ userId, account, onBack, onSignOut, level = null
 
         {!account.isAnonymous && (
           <View style={styles.group}>
-            <AccountRow title="Aboneliği yönet" detail={`Plan, yenileme ve iptal işlemleri ${inStore(STORE_NAME)}.`} onPress={() => setManagementOpen(true)} disabled={busy} busy={subscription.action === "managing"} />
+            <AccountRow title="Aboneliği yönet" detail={`Plan, yenileme ve iptal işlemleri ${inStore(STORE_NAME)}.`} onPress={openManagement} disabled={busy} busy={subscription.action === "managing"} />
             <AccountRow title="Satın alımları geri yükle" detail="Daha önce aldığın aboneliği kontrol et." onPress={subscription.restore} disabled={busy} busy={subscription.action === "restoring"} />
             <AccountRow title="Abonelik durumunu yenile" detail="Son ödeme veya plan değişikliğini kontrol et." onPress={subscription.refresh} disabled={busy} busy={subscription.action === "refreshing"} last />
           </View>

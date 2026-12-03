@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
 import * as Sentry from "@sentry/react-native";
 import type { SubscriptionOverview } from "@linguascroll/shared-types";
 import { publishAccessVerified } from "../subscription/access-events";
@@ -51,6 +51,12 @@ export function useAccountSubscription(userId: string, isAnonymous: boolean) {
         await initializePurchases(userId);
         if (generation.current !== request) return;
         await openSubscriptionManagement();
+        if (generation.current !== request) return;
+        // iOS yerel sayfası kapanınca AppState değişmeyebilir; sunucu durumu yine doğrulanır.
+        if (Platform.OS === "ios") {
+          returnedFromStore.current = false;
+          pendingStoreRefresh.current = true;
+        }
       } else {
         if (nextAction === "restoring") {
           if (!(await initializePurchases(userId))) throw new Error("Satın alma bu build'de kullanılamıyor.");
@@ -67,8 +73,8 @@ export function useAccountSubscription(userId: string, isAnonymous: boolean) {
       Sentry.captureException(error);
       if (generation.current !== request) return;
       if (nextAction !== "managing") setStatus("unknown");
-      // 2026-11-20 — iOS yayını: yönetim sayfası açılamazsa iOS'ta doğru yol Ayarlar'daki Apple abonelikleri; Android metni aynı.
-      setNotice(nextAction === "managing" ? (STORE_NAME === "App Store" ? "App Store açılamadı. Ayarlar › Apple Hesabı › Abonelikler bölümünden devam edebilirsin." : "Google Play açılamadı. Play Store'daki Abonelikler bölümünden devam edebilirsin.") : "Abonelik doğrulanamadı. Bağlantını kontrol edip tekrar dene.");
+      // Yönetim sayfasının kapanması iptal kanıtı değildir; hatada kullanıcı yeniden deneyebilir.
+      setNotice(nextAction === "managing" ? (STORE_NAME === "App Store" ? "Abonelik yönetimi açılamadı. Lütfen tekrar dene." : "Google Play açılamadı. Play Store'daki Abonelikler bölümünden devam edebilirsin.") : "Abonelik doğrulanamadı. Bağlantını kontrol edip tekrar dene.");
     } finally {
       if (generation.current === request) {
         locked.current = false; setAction("idle");
