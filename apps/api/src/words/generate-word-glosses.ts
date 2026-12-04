@@ -134,9 +134,14 @@ function isSuffixAllomorphs(gloss: string): boolean {
 function isSingleDictionaryGloss(word: string, lemma: string, gloss: string): boolean {
   if (gloss.includes(",") || /\s+veya\s+/iu.test(gloss)) return false;
   if (gloss.includes("/") && !(GRAMMATICAL_SUFFIX_WORDS.has(word) && isSuffixAllomorphs(gloss))) return false;
+  // Karşılaştırma eki ve modal mastar tek sözlük anlamıdır; genel '-di/-miş' izni vermez.
+  const narrowGrammarGloss = (word === "than" && lemma === "than" && gloss === "-den") ||
+    (word === "can" && lemma === "can" && gloss === "-ebilmek");
+  // Perfect/do-support yardımcı kullanımında 'sahip olmak/yapmak' yanlış anlam olur.
+  const auxiliaryExplanation = (lemma === "have" || lemma === "do") && gloss === "yardımcı fiil";
   // Yardımcı fiilin çekimi kartta yine Türkçe mastar biçimiyle görünür; '-di'/'idi' anlam değildir.
-  if (AUXILIARY_VERB_LEMMAS.has(lemma) && !/(?:mak|mek)$/u.test(gloss)) return false;
-  if (/^-[\p{L}]+$/u.test(gloss) && !GRAMMATICAL_SUFFIX_WORDS.has(word)) return false;
+  if (AUXILIARY_VERB_LEMMAS.has(lemma) && !/(?:mak|mek)$/u.test(gloss) && !auxiliaryExplanation) return false;
+  if (/^-[\p{L}]+$/u.test(gloss) && !GRAMMATICAL_SUFFIX_WORDS.has(word) && !narrowGrammarGloss) return false;
   return true;
 }
 

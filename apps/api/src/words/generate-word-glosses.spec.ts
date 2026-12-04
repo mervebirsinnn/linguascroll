@@ -76,6 +76,26 @@ describe("parseGlossOutput", () => {
     ]);
     expect(result.missingCount).toBe(input[0]!.words.length - 2);
   });
+
+  it("yalnız doğrulanmış karşılaştırma, modal ve yardımcı fiil açıklamalarını kabul eder", () => {
+    const input = collectSegmentWords([
+      { id: segments[0]!.id, ordinal: 1, text: "She has done more than I can do." },
+      { id: segments[1]!.id, ordinal: 2, text: "Do they know?" },
+    ]);
+    const result = parseGlossOutput({ segments: [{ ordinal: 1, glosses: [
+      { word: "has", lemma: "have", gloss: "yardımcı fiil" },
+      { word: "than", lemma: "than", gloss: "-den" },
+      { word: "can", lemma: "can", gloss: "-ebilmek" },
+      { word: "do", lemma: "do", gloss: "yapmak" },
+      { word: "done", lemma: "do", gloss: "-miş" },
+    ] }, { ordinal: 2, glosses: [{ word: "do", lemma: "do", gloss: "yardımcı fiil" }] }] }, input);
+    expect(result.glosses.map(({ word, gloss }) => ({ word, gloss }))).toEqual([
+      { word: "has", gloss: "yardımcı fiil" }, { word: "than", gloss: "-den" },
+      { word: "can", gloss: "-ebilmek" }, { word: "do", gloss: "yapmak" },
+      { word: "do", gloss: "yardımcı fiil" },
+    ]);
+    expect(result.missingCount).toBe(input[0]!.words.length + input[1]!.words.length - 5);
+  });
 });
 
 describe("generateGlossesForVideo", () => {
