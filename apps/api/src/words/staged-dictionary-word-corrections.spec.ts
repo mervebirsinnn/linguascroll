@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { assertCandidateSources, readReviewedCorrections, stageDictionaryWordCorrections } from "./staged-dictionary-word-corrections";
+import { assertCandidateSources, readReviewedCorrections, stageDictionaryWordCorrections, type DictionaryProgress } from "./staged-dictionary-word-corrections";
 const row = { wordId: "00000000-0000-4000-8000-000000000001", language: "en" as const, lemma: "went", gloss: "gitti", sentences: ["She went home."] };
 it("sözlük biçimini eski değerler ve aynı kimlikle incelemeye hazırlar", async () => {
   const result = await stageDictionaryWordCorrections([row], async () => ({ lemma: "go", gloss: "gitmek" }));
@@ -39,4 +39,38 @@ it("incelemeden sonra yeni video veya kayıt bağlamı eklenirse uygulamayı red
   expect(() => assertCandidateSources(reviewed, [row])).not.toThrow();
   expect(() => assertCandidateSources(reviewed, [{ ...row, sentences: [...row.sentences, "He went away."] }])).toThrow("Kaynak bağlamları");
   expect(() => assertCandidateSources(reviewed, [{ ...row, savedWithoutSourceCount: 1 }])).toThrow("Kaynak bağlamları");
+});
+it("kesilen üretim aynı kaynakta tamamlanır; işlenen aday tekrar Gemini'ye gönderilmez", async () => {
+  const second = { ...row, wordId: "00000000-0000-4000-8000-000000000002", lemma: "children", gloss: "çocuklar", sentences: ["The children played."] };
+  let saved: DictionaryProgress | undefined;
+  await expect(stageDictionaryWordCorrections([row, second], async () => ({ lemma: "go", gloss: "gitmek" }), {
+    onProgress: progress => { saved = progress; throw new Error("kesinti"); },
+  })).rejects.toThrow("kesinti");
+  expect(saved?.processed).toBe(1);
+  const resolve = jest.fn().mockResolvedValue({ lemma: "child", gloss: "çocuk" });
+  const resumed = await stageDictionaryWordCorrections([row, second], resolve, { previous: saved });
+  expect(resolve).toHaveBeenCalledTimes(1);
+  expect(resumed.corrections.map(item => item.lemma)).toEqual(["go", "child"]);
+});
+it("devam dosyasını farklı kaynak adaylarında kullanmayı reddeder", async () => {
+  let saved: DictionaryProgress | undefined;
+  await stageDictionaryWordCorrections([row], async () => ({ lemma: "go", gloss: "gitmek" }), { onProgress: progress => { saved = progress; } });
+  await expect(stageDictionaryWordCorrections([{ ...row, sentences: ["He went away."] }], jest.fn(), { previous: saved }))
+    .rejects.toThrow("kaynak kapsamı değişti");
+});
+it("geçici Gemini hatasından sonra ilk başarısız adaydan geri sarar ve düzeltme sırasını korur", async () => {
+  const second = { ...row, wordId: "00000000-0000-4000-8000-000000000002", lemma: "children", gloss: "çocuklar", sentences: ["The children played."] };
+  let saved: DictionaryProgress | undefined;
+  const initial = await stageDictionaryWordCorrections([row, second], async word => {
+    if (word === "went") throw new Error("429");
+    return { lemma: "child", gloss: "çocuk" };
+  }, { onProgress: progress => { saved = progress; } });
+  expect(initial.skipped[0]?.reason).toBe("generation-or-validation-failed");
+  expect(initial.corrections.map(item => item.lemma)).toEqual(["child"]);
+  const resolve = jest.fn(async word => word === "went" ? { lemma: "go", gloss: "gitmek" } : { lemma: "child", gloss: "çocuk" });
+  const resumed = await stageDictionaryWordCorrections([row, second], resolve, { previous: saved });
+  expect(resolve).toHaveBeenCalledTimes(2);
+  expect(resumed.skipped).toEqual([]);
+  expect(resumed.corrections.map(item => item.lemma)).toEqual(["go", "child"]);
+  expect(resumed.sourceChecks.map(item => item.wordId)).toEqual([row.wordId, second.wordId]);
 });

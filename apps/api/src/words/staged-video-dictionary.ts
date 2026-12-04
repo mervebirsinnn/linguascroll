@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { Pool, type PoolClient } from "pg";
 import { z } from "zod";
 import { generateGlossesForVideo } from "./generate-word-glosses";
@@ -33,17 +33,24 @@ export async function stageVideo(source: DictionarySource): Promise<VideoDiction
   }
 }
 
-export async function stageAllVideos(client: PoolClient, previous?: DictionaryRun): Promise<DictionaryRun> {
-  const ids = await client.query("SELECT id FROM videos ORDER BY id");
+export async function stageAllVideos(pool: Pool, previous?: DictionaryRun,
+  onProgress?: (run: DictionaryRun) => void, generate = stageVideo): Promise<DictionaryRun> {
+  const ids = await pool.query("SELECT id FROM videos ORDER BY id");
   const cached = new Map(previous?.videos.map(video => [video.videoId, video]));
   const videos: VideoDictionaryArtifact[] = [];
+  const createdAt = new Date().toISOString();
   for (const raw of ids.rows) {
     const id = idRow.parse(raw).id;
-    const source = await readVideoSource(client, id);
+    // Gemini çağrısı dakikalar sürebilir. Neon bağlantısını çağrı boyunca elde tutmak
+    // idle timeout ile kopma ve tüm koşunun kaybı demekti; her kaynak okuması kısa sürer.
+    const client = await pool.connect();
+    let source: DictionarySource;
+    try { source = await readVideoSource(client, id); } finally { client.release(); }
     const prior = cached.get(id);
-    videos.push(prior?.status === "complete" && prior.sourceHash === sourceHash(source) ? validateCompleteVideo(prior) : await stageVideo(source));
+    videos.push(prior?.status === "complete" && prior.sourceHash === sourceHash(source) ? validateCompleteVideo(prior) : await generate(source));
+    onProgress?.({ schemaVersion: 1, createdAt, videos: [...videos] });
   }
-  return { schemaVersion: 1, createdAt: new Date().toISOString(), videos };
+  return { schemaVersion: 1, createdAt, videos };
 }
 
 /** Bütün video kapsamı ve kaynak guard'ları aynı transaction içinde doğrulanır. */
@@ -95,18 +102,29 @@ async function main(): Promise<void> {
   const backup = flag("--backup");
   if (mode === "apply" && !backup) throw new Error("--backup gerekli");
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL gerekli");
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  const client = await pool.connect();
+  const pool = new Pool({ connectionString: process.env.DATABASE_URL, idleTimeoutMillis: 1_000 });
+  // Boşta bekleyen bağlantı Neon tarafından kapanırsa Pool bu olayı dışarı verir.
+  // Sonraki sorgu yeni bağlantı açar; yalnız sözlük üretimi etkilenmez.
+  pool.on("error", (error) => console.warn(`Boştaki DB bağlantısı kapandı: ${error.message}`));
   try {
     if (mode === "generate") {
       const prior = flag("--resume");
-      const previous = prior ? validateRun(JSON.parse(readFileSync(prior, "utf8"))) : undefined;
-      const staged = await stageAllVideos(client, previous);
+      if (existsSync(file)) throw new Error("Çıktı dosyası zaten var");
+      const checkpoint = `${file}.partial`;
+      const previous = prior || existsSync(checkpoint) ? validateRun(JSON.parse(readFileSync(prior ?? checkpoint, "utf8"))) : undefined;
+      const staged = await stageAllVideos(pool, previous, (progress) => {
+        // Aynı dosyayı her video sonrası atomik değiştiririz; yarım JSON incelemeye açılmaz.
+        writeFileSync(`${checkpoint}.tmp`, JSON.stringify(progress, null, 2) + "\n");
+        renameSync(`${checkpoint}.tmp`, checkpoint);
+      });
       writeFileSync(file, JSON.stringify(staged, null, 2) + "\n", { flag: "wx" });
       console.log(`Video: ${staged.videos.length}; başarısız: ${staged.videos.filter(v => v.status === "failed").length}; SHA256: ${digest(readFileSync(file, "utf8"))}. DB değiştirilmedi.`);
     } else if (run && backup) {
-      console.log(JSON.stringify(await applyReviewedVideos(client, run, backup)));
+      const client = await pool.connect();
+      try {
+        console.log(JSON.stringify(await applyReviewedVideos(client, run, backup)));
+      } finally { client.release(); }
     }
-  } finally { client.release(); await pool.end(); }
+  } finally { await pool.end(); }
 }
 if (require.main === module) void main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : "İşlem başarısız"); process.exitCode = 1; });
