@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { Pool, type PoolClient } from "pg";
 import { z } from "zod";
 import { createDefaultClient, DEFAULT_MODEL } from "../content-enrichment/enrichment-llm-client";
@@ -16,6 +16,10 @@ const proposalSchema = z.object({ lemma: z.string().trim().min(1).max(80), gloss
 export type DictionaryProposal = z.infer<typeof proposalSchema>;
 export type DictionaryResolver = (word: string, gloss: string, sentence: string) => Promise<unknown>;
 const sourceCheckSchema = z.object({ wordId: z.string().uuid(), hash: z.string().regex(/^[a-f0-9]{64}$/) }).strict();
+const skippedSchema = z.object({ wordId: z.string().uuid(), reason: z.string() }).strict();
+const progressSchema = z.object({ schemaVersion: z.literal(1), sourceHash: z.string().regex(/^[a-f0-9]{64}$/), processed: z.number().int().min(0),
+  corrections: dictionaryCorrectionsSchema, sourceChecks: z.array(sourceCheckSchema), skipped: z.array(skippedSchema) }).strict();
+export type DictionaryProgress = z.infer<typeof progressSchema>;
 function candidateHash(row: DictionaryCandidate): string {
   return createHash("sha256").update(JSON.stringify({
     wordId: row.wordId, lemma: row.lemma, gloss: row.gloss,
@@ -27,21 +31,42 @@ function candidateHash(row: DictionaryCandidate): string {
 
 /** Üretim yalnız gözden geçirilecek aday çıkarır. Farklı bağlamlar aynı sözlük karşılığında birleşmezse satır atlanır;
  * tek wordId'nin bütün geçmişini bir cümlenin anlamına sessizce taşımayız. ID ve eski değerler CAS uygulaması için korunur. */
-export async function stageDictionaryWordCorrections(candidates: readonly DictionaryCandidate[], resolve: DictionaryResolver) {
-  const corrections: DictionaryCorrection[] = [];
-  const sourceChecks: z.infer<typeof sourceCheckSchema>[] = [];
-  const skipped: { wordId: string; reason: string }[] = [];
+export async function stageDictionaryWordCorrections(candidates: readonly DictionaryCandidate[], resolve: DictionaryResolver,
+  options: { previous?: DictionaryProgress; onProgress?: (progress: DictionaryProgress) => void } = {}) {
+  const rows = z.array(dictionaryCandidateSchema).parse(candidates);
+  const sourceHash = createHash("sha256").update(JSON.stringify(rows.map(candidateHash))).digest("hex");
+  const prior = options.previous ? progressSchema.parse(options.previous) : undefined;
+  if (prior && (prior.sourceHash !== sourceHash || prior.processed > rows.length)) throw new Error("Devam dosyasının kaynak kapsamı değişti");
+  if (prior) {
+    const processed = new Map(rows.slice(0, prior.processed).map(row => [row.wordId, row]));
+    if (prior.corrections.length !== prior.sourceChecks.length ||
+        prior.corrections.some((item, i) => { const original = processed.get(item.wordId); return !original ||
+          original.lemma !== item.expectedLemma || original.gloss !== item.expectedGloss ||
+          prior.sourceChecks[i]?.wordId !== item.wordId || prior.sourceChecks[i]?.hash !== candidateHash(original); }) ||
+        prior.skipped.some(item => !processed.has(item.wordId))) throw new Error("Devam dosyasının işlenmiş kayıtları geçersiz");
+  }
+  // Geçici kota/ağ/şema hataları kalıcı karar değildir. İlk başarısız adaydan geri sararak
+  // sonraki sonuçların ve sourceChecks sırasının da aynı kaynak sırasıyla yeniden kurulmasını sağla.
+  const failedIds = new Set(prior?.skipped.filter(item => item.reason === "generation-or-validation-failed").map(item => item.wordId));
+  const firstFailed = rows.findIndex(row => failedIds.has(row.wordId));
+  const resumeAt = firstFailed >= 0 ? firstFailed : (prior?.processed ?? 0);
+  const retainedIds = new Set(rows.slice(0, resumeAt).map(row => row.wordId));
+  const corrections: DictionaryCorrection[] = (prior?.corrections ?? []).filter(item => retainedIds.has(item.wordId));
+  const sourceChecks: z.infer<typeof sourceCheckSchema>[] = (prior?.sourceChecks ?? []).filter(item => retainedIds.has(item.wordId));
+  const skipped: { wordId: string; reason: string }[] = (prior?.skipped ?? []).filter(item => retainedIds.has(item.wordId));
   const seen = new Set<string>();
-  for (const raw of candidates) {
-    const row = dictionaryCandidateSchema.parse(raw);
+  for (const [index, row] of rows.entries()) {
     if (seen.has(row.wordId)) throw new Error("Tekrarlı wordId");
     seen.add(row.wordId);
+    if (index < resumeAt) continue;
+    const saveProgress = () => options.onProgress?.({ schemaVersion: 1, sourceHash, processed: index + 1,
+      corrections: dictionaryCorrectionsSchema.parse(corrections), sourceChecks: [...sourceChecks], skipped: [...skipped] });
     // Bir wordId başka video veya kayıtta kullanılıyorsa eksik bağlamı tahminle doldurmayız.
     if (row.unmatchedVideoCount || row.savedWithoutSourceCount) {
-      skipped.push({ wordId: row.wordId, reason: "unresolved-contexts" }); continue;
+      skipped.push({ wordId: row.wordId, reason: "unresolved-contexts" }); saveProgress(); continue;
     }
     const sentences = [...new Set(row.sentences)];
-    if (!sentences.length) { skipped.push({ wordId: row.wordId, reason: "missing-context" }); continue; }
+    if (!sentences.length) { skipped.push({ wordId: row.wordId, reason: "missing-context" }); saveProgress(); continue; }
     try {
       const proposals: DictionaryProposal[] = [];
       for (const sentence of sentences) proposals.push(proposalSchema.parse(await resolve(row.lemma, row.gloss, sentence)));
@@ -54,6 +79,7 @@ export async function stageDictionaryWordCorrections(candidates: readonly Dictio
         ...first, reviewNote: `${sentences.length} bağlamdan üretilmiş aday; insan incelemesi gerekli.` });
       sourceChecks.push({ wordId: row.wordId, hash: candidateHash(row) });
     } catch { skipped.push({ wordId: row.wordId, reason: "generation-or-validation-failed" }); }
+    finally { saveProgress(); }
   }
   return { corrections: dictionaryCorrectionsSchema.parse(corrections), sourceChecks, skipped };
 }
@@ -160,15 +186,25 @@ async function main(): Promise<void> {
   await import("dotenv/config");
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL gerekli");
   const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+  let poolClosed = false;
   try {
     if (mode === "generate") {
       const candidates = await readDictionaryCandidates(pool);
-      const result = await stageDictionaryWordCorrections(candidates, createDictionaryResolver());
+      // Uzun Gemini üretimi sırasında Neon bağlantısı boşta kalıp kopabilir; sorgudan sonra havuzu kapat.
+      await pool.end();
+      poolClosed = true;
+      const partial = `${file}.partial`;
+      const previous = existsSync(partial) ? progressSchema.parse(JSON.parse(readFileSync(partial, "utf8"))) : undefined;
+      const result = await stageDictionaryWordCorrections(candidates, createDictionaryResolver(), { previous, onProgress: progress => {
+        const temp = `${partial}.tmp`;
+        writeFileSync(temp, JSON.stringify(progress) + "\n");
+        renameSync(temp, partial);
+      } });
       writeFileSync(file, JSON.stringify(result, null, 2) + "\n", { flag: "wx" });
       console.log(`İncelenen kelime: ${candidates.length}; düzeltme adayı: ${result.corrections.length}; atlanan: ${result.skipped.length}; değişiklik gerekmeyen: ${candidates.length - result.corrections.length - result.skipped.length}. Uygulanmadı; dosyayı inceleyin.`);
     } else if (corrections && backup) {
       console.log(JSON.stringify(await applyReviewedCorrections(pool, corrections, backup)));
     }
-  } finally { await pool.end(); }
+  } finally { if (!poolClosed) await pool.end(); }
 }
 if (require.main === module) void main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : "Düzeltme başarısız"); process.exitCode = 1; });
