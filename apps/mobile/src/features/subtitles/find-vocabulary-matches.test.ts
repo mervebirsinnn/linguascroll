@@ -137,6 +137,22 @@ it("v2 sözlük kaydı eski çekimli vocabulary kaydından önceliklidir", () =>
     .toEqual({ text: "Went", word: null, lemma: "go", gloss: "gitmek" });
   expect(buildSubtitleSpans("went home.", [oldWord], { went: "gitti" })[0].word).toBe(oldWord);
 });
+it("v2 ve kürate sözlük başlığı aynıysa kürate wordId ve anlam korunur", () => {
+  const curated = makeItem("saved", "travel", "seyahat");
+  expect(buildSubtitleSpans("Travel often.", [curated], { travel: { lemma: "travel", gloss: "seyahat etmek" } })[0])
+    .toEqual({ text: "Travel", word: curated });
+});
+
+it("lemma'sı doğrulanmamış eski v2 anlamı düz kelimede tıklanır, kürate kaydı geçersiz kılmaz", () => {
+  expect(buildSubtitleSpans("She went home.", [], { went: { lemma: null, gloss: "gitti" } })).toEqual([
+    { text: "She ", word: null },
+    { text: "went", word: null, gloss: "gitti" },
+    { text: " home.", word: null },
+  ]);
+  const curated = makeItem("old", "went", "gitti");
+  expect(buildSubtitleSpans("went home.", [curated], { went: { lemma: null, gloss: "gitti" } })[0])
+    .toEqual({ text: "went", word: curated });
+});
 
 it("v2 kelime verileri kürate çok kelimeli ifadeyi parçalamaz", () => {
   const phrase = makeItem("phrase", "pile up", "birikmek");
