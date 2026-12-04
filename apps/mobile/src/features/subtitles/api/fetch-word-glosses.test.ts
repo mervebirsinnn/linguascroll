@@ -8,8 +8,20 @@ afterAll(() => { global.fetch = originalFetch; });
 it("v2 sözlük biçimini ve anlamı yükler", async () => {
   const dictionary = { [segment]: { went: { lemma: "go", gloss: "gitmek" } } };
   mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => dictionary });
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
   expect(await fetchWordGlosses("video")).toEqual(dictionary);
-  expect(mockFetch).toHaveBeenCalledWith("https://api.example.test/words/glosses-v2?videoId=video");
+  expect(mockFetch).toHaveBeenNthCalledWith(1, "https://api.example.test/words/glosses-v2?videoId=video");
+});
+it("v2 eski kayıt için lemma null olduğunda anlamı korur", async () => {
+  const dictionary = { [segment]: { went: { lemma: null, gloss: "gitti" } } };
+  mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => dictionary });
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
+  expect(await fetchWordGlosses("video")).toEqual(dictionary);
+});
+it("v2 boş dönse de v1'deki eski anlamları tıklama için korur", async () => {
+  mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({}) });
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
+  expect(await fetchWordGlosses("video")).toEqual({ [segment]: { went: "gitti" } });
 });
 it("eski API 404 döndürürse lemma uydurmadan eski anlamları yükler", async () => {
   mockFetch.mockResolvedValueOnce({ ok: false, status: 404 });

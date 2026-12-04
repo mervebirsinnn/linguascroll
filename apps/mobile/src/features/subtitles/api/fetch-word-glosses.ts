@@ -2,15 +2,30 @@ import { dictionaryWordGlossesSchema, videoWordGlossesSchema, type DictionaryWor
 import { API_BASE_URL } from "../../../shared/api-base-url";
 
 /** Eski API'de lemma uydurulmaz; yalnız yüzey biçimi/anlam gösterilir. */
-export type LoadedWordGlosses = DictionaryWordGlosses | VideoWordGlosses;
+export type LoadedWordGlosses = Record<string, Record<string, string | DictionaryWordGlosses[string][string]>>;
 export async function fetchWordGlosses(videoId: string): Promise<LoadedWordGlosses> {
   const query = `videoId=${encodeURIComponent(videoId)}`;
-  const response = await fetch(`${API_BASE_URL}/words/glosses-v2?${query}`);
-  if (response.status === 404) {
+  async function fetchLegacy(): Promise<VideoWordGlosses> {
     const legacy = await fetch(`${API_BASE_URL}/words/glosses?${query}`);
     if (!legacy.ok) throw new Error(`Kelime anlamları alınamadı: ${legacy.status} ${legacy.statusText}`);
     return videoWordGlossesSchema.parse(await legacy.json());
   }
+  const response = await fetch(`${API_BASE_URL}/words/glosses-v2?${query}`);
+  if (response.status === 404) {
+    return fetchLegacy();
+  }
   if (!response.ok) throw new Error(`Kelime anlamları alınamadı: ${response.status} ${response.statusText}`);
-  return dictionaryWordGlossesSchema.parse(await response.json());
+  const dictionary = dictionaryWordGlossesSchema.parse(await response.json());
+  // v2 ilk yayınında eski lemma:null satırları dışlanmıştı. v1'deki bütün eski
+  // anlamları taşır, doğrulanmış v2 başlıkları varsa yalnız onlar üstüne yazılır.
+  try {
+    const legacy = await fetchLegacy();
+    const merged: LoadedWordGlosses = { ...legacy };
+    for (const [segmentId, words] of Object.entries(dictionary)) {
+      merged[segmentId] = { ...merged[segmentId], ...words };
+    }
+    return merged;
+  } catch {
+    return dictionary;
+  }
 }

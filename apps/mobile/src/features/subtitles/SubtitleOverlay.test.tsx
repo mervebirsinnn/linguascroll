@@ -86,6 +86,12 @@ it("v2 lemma pencereye taşınır, altyazıda yüzey biçimi değişmez", async 
   expect(onPressGloss).toHaveBeenCalledWith("went", "gitmek", "go");
   expect(result.queryByText("go")).toBeNull();
 });
+it("eski v2 anlamı kelimeyi tıklanabilir tutar ama sözlük başlığı uydurmaz", async () => {
+  const onPressGloss = jest.fn();
+  const result = await render(<SubtitleOverlay segment={segment} onPress={jest.fn()} vocabulary={[]} onPressWord={jest.fn()} glosses={{ went: { lemma: null, gloss: "gitti" } }} onPressGloss={onPressGloss} />);
+  await fireEvent.press(result.getByText("went"), { stopPropagation: jest.fn() });
+  expect(onPressGloss).toHaveBeenCalledWith("went", "gitti", undefined);
+});
 it("çekimli curated kelime v2 varken doğru sözlük ve kayıt yolunu kullanır", async () => {
   const onPressGloss = jest.fn();
   const onPressWord = jest.fn();

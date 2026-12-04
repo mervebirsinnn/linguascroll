@@ -1,5 +1,5 @@
 import type { DictionaryWordGlosses } from "@linguascroll/shared-types";
-import { findWordTokens, type VideoVocabularyItem } from "@linguascroll/shared-types";
+import { findWordTokens, normalizeGlossWord, type VideoVocabularyItem } from "@linguascroll/shared-types";
 
 /**
  * Chunk 14 — word-tap. React/expo'dan BAĞIMSIZ, saf fonksiyon — `find-active-segment.ts`'in
@@ -30,6 +30,11 @@ export type SubtitleSpan = { text: string; word: VideoVocabularyItem | null; glo
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function glossDetails(value: string | DictionaryWordGlosses[string][string]): { gloss: string; lemma?: string } {
+  if (typeof value === "string") return { gloss: value };
+  return value.lemma === null ? { gloss: value.gloss } : { lemma: value.lemma, gloss: value.gloss };
 }
 
 /**
@@ -92,7 +97,7 @@ function splitPlainSegment(text: string, glosses: Readonly<Record<string, string
     if (token.start > cursor) {
       spans.push({ text: text.slice(cursor, token.start), word: null });
     }
-    spans.push({ text: token.text, word: null, ...(typeof gloss === "string" ? { gloss } : gloss) });
+    spans.push({ text: token.text, word: null, ...glossDetails(gloss) });
     cursor = token.end;
   }
   if (cursor < text.length) {
@@ -133,10 +138,11 @@ export function buildSubtitleSpans(
     const tokens = findWordTokens(surface);
     const token = tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === surface.length ? tokens[0] : undefined;
     const dictionary = token ? glosses?.[token.normalized] : undefined;
-    // Eski vocabulary kaydı çekimli olabilir. Doğrulanmış v2 sözlük verisi varsa
-    // aynı yüzey kelimeyi gloss kayıt yoluna göndeririz; kelime kimliği uydurmayız.
-    spans.push(dictionary && typeof dictionary !== "string"
-      ? { text: surface, word: null, ...dictionary }
+    // Kürate başlık zaten sözlük biçimindeyse mevcut wordId/anlam korunur.
+    // Yalnız eski çekimli başlık farklıysa doğrulanmış v2 bilgisi gloss yoluna gider.
+    spans.push(dictionary && typeof dictionary !== "string" && dictionary.lemma !== null &&
+      normalizeGlossWord(dictionary.lemma) !== normalizeGlossWord(match.word.word.lemma.trim())
+      ? { text: surface, word: null, lemma: dictionary.lemma, gloss: dictionary.gloss }
       : { text: surface, word: match.word });
     cursor = match.end;
   }
