@@ -26,7 +26,7 @@ export type VocabularyMatch = {
  * `gloss` SADECE kürate vocabulary dışında kalan, anlamı offline üretilmiş
  * (bkz. api words/generate-word-glosses.ts) tıklanabilir kelimelerde dolu.
  */
-export type SubtitleSpan = { text: string; word: VideoVocabularyItem | null; gloss?: string; lemma?: string };
+export type SubtitleSpan = { text: string; word: VideoVocabularyItem | null; gloss?: string; lemma?: string; sourceWord?: string };
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -106,6 +106,44 @@ function splitPlainSegment(text: string, glosses: Readonly<Record<string, string
   return spans;
 }
 
+type SpanMatch = ({ kind: "vocabulary" } & VocabularyMatch) | {
+  kind: "phrase"; start: number; end: number; lemma: string; gloss: string; sourceWord: string;
+};
+const OBJECT_PRONOUNS = new Set(["me", "you", "him", "her", "it", "us", "them"]);
+
+/** Kalıp, altyazının TAMAMINDA bulunur; aradaki kürate bir kelime onu bölmemeli.
+ * Ayrılabilen iki parçalı fiilde yalnız tek nesne zamiri araya girebilir. */
+function findGlossPhraseMatches(text: string, glosses: Readonly<Record<string, string | DictionaryWordGlosses[string][string]>>): SpanMatch[] {
+  const tokens = findWordTokens(text);
+  const matches: SpanMatch[] = [];
+  for (let index = 0; index < tokens.length; index++) {
+    const head = tokens[index];
+    const value = glosses[head.normalized];
+    if (!value || typeof value === "string" || !value.lemma?.includes(" ")) continue;
+    const tail = findWordTokens(value.lemma).slice(1).map((token) => token.normalized);
+    if (!tail.length) continue;
+    const starts = tail.length === 1 ? [index + 1, index + 2, index + 3, index + 4, index + 5] : [index + 1];
+    for (const tailStart of starts) {
+      const endIndex = tailStart + tail.length - 1;
+      if (endIndex >= tokens.length || !tail.every((part, offset) => tokens[tailStart + offset].normalized === part)) continue;
+      if (tailStart > index + 1) {
+        const tailValue = glosses[tokens[tailStart].normalized];
+        const samePhrase = tailValue && typeof tailValue !== "string" &&
+          tailValue.lemma === value.lemma && tailValue.gloss === value.gloss;
+        // Tek zamirli ayrılmada baş kelimenin doğrulanmış kaydı yeterli.
+        // İsim öbeği uzadıkça sondaki parçadan aynı sözlük kaydını da isteriz.
+        if (!samePhrase && !(tailStart === index + 2 && OBJECT_PRONOUNS.has(tokens[index + 1].normalized))) continue;
+      }
+      if (tokens.slice(index + 1, endIndex + 1).some((token, offset) =>
+        !/^\s+$/.test(text.slice(tokens[index + offset].end, token.start)))) continue;
+      matches.push({ kind: "phrase", start: head.start, end: tokens[endIndex].end,
+        lemma: value.lemma, gloss: value.gloss, sourceWord: head.normalized });
+      break;
+    }
+  }
+  return matches;
+}
+
 /**
  * `SubtitleOverlay`'in render edeceği düz/vocabulary/gloss parçalarının sırası —
  * metnin TAMAMINI, sırayla, boşluksuz kapsar. `glosses` (bu segment'in
@@ -118,7 +156,19 @@ export function buildSubtitleSpans(
   vocabulary: readonly VideoVocabularyItem[],
   glosses?: Readonly<Record<string, string | DictionaryWordGlosses[string][string]>>,
 ): SubtitleSpan[] {
-  const matches = findVocabularyMatches(text, vocabulary);
+  const candidates: SpanMatch[] = [
+    ...findVocabularyMatches(text, vocabulary).map((match): SpanMatch => ({ ...match, kind: "vocabulary" })),
+    ...(glosses ? findGlossPhraseMatches(text, glosses) : []),
+  ];
+  // Aynı alanı kaplayan kürate kaydın wordId'si korunur; daha uzun doğrulanmış
+  // kalıp ise içindeki tekil kürate kelimelerin önüne geçer.
+  candidates.sort((a, b) => (b.end - b.start) - (a.end - a.start) ||
+    (a.kind === "vocabulary" ? -1 : 1) - (b.kind === "vocabulary" ? -1 : 1) || a.start - b.start);
+  const accepted: SpanMatch[] = [];
+  for (const candidate of candidates) {
+    if (!accepted.some((existing) => candidate.start < existing.end && candidate.end > existing.start)) accepted.push(candidate);
+  }
+  const matches = accepted.sort((a, b) => a.start - b.start);
   const spans: SubtitleSpan[] = [];
   let cursor = 0;
 
@@ -135,6 +185,11 @@ export function buildSubtitleSpans(
       pushPlain(text.slice(cursor, match.start));
     }
     const surface = text.slice(match.start, match.end);
+    if (match.kind === "phrase") {
+      spans.push({ text: surface, word: null, lemma: match.lemma, gloss: match.gloss, sourceWord: match.sourceWord });
+      cursor = match.end;
+      continue;
+    }
     const tokens = findWordTokens(surface);
     const token = tokens.length === 1 && tokens[0].start === 0 && tokens[0].end === surface.length ? tokens[0] : undefined;
     const dictionary = token ? glosses?.[token.normalized] : undefined;

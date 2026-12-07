@@ -101,3 +101,12 @@ it("çekimli curated kelime v2 varken doğru sözlük ve kayıt yolunu kullanır
   expect(onPressGloss).toHaveBeenCalledWith("went", "gitmek", "go");
   expect(onPressWord).not.toHaveBeenCalled();
 });
+
+it("kalıbın tamamına dokununca kayıt için altyazıdaki ilk kelime anahtarını gönderir", async () => {
+  const onPressGloss = jest.fn();
+  const phraseSegment = { ...segment, text: "She gave it up." };
+  const result = await render(<SubtitleOverlay segment={phraseSegment} onPress={jest.fn()} vocabulary={[]}
+    onPressWord={jest.fn()} glosses={{ gave: { lemma: "give up", gloss: "vazgeçmek" } }} onPressGloss={onPressGloss} />);
+  await fireEvent.press(result.getByText("gave it up"), { stopPropagation: jest.fn() });
+  expect(onPressGloss).toHaveBeenCalledWith("gave", "vazgeçmek", "give up");
+});
