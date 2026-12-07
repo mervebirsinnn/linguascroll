@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { eq } from "drizzle-orm";
@@ -69,6 +69,30 @@ describe("Doğrulanmış sözlük satırlarını yazma (gerçek Postgres)", () =
     expect(existsSync(backup)).toBe(false);
     const current = await db.select().from(segmentWordGlossesTable).where(eq(segmentWordGlossesTable.segmentId, segmentId));
     expect(current.map((r) => r.word).sort()).toEqual(["home", "went"]);
+  });
+
+  it("var olan bir yedek dosyasını ezmez, silmez ve veritabanına dokunmaz", async () => {
+    const { segmentId, rows } = await fixture();
+    const plan = await withClient((client) => dryRunVerified(client, rows));
+    const backup = backupPath();
+    writeFileSync(backup, "eski yedek");
+    await expect(withClient((client) => applyVerified(client, rows, { reviewedPlanSha256: verifiedPlanHash(plan), backup })))
+      .rejects.toThrow();
+    expect(readFileSync(backup, "utf8")).toBe("eski yedek");
+    const current = await db.select().from(segmentWordGlossesTable).where(eq(segmentWordGlossesTable.segmentId, segmentId));
+    expect(current.map((r) => `${r.word}:${r.gloss}`).sort()).toEqual(["home:ev", "went:gitti"]);
+  });
+
+  it("incelenen satırlardan biri uygulanamazsa (bilinmeyen segment) hiçbir şey yazılmaz", async () => {
+    const { segmentId, rows } = await fixture();
+    const bad: VerifiedRow[] = [...rows, { segmentId: "00000000-0000-4000-8000-00000000dead", word: "she", lemma: "she", gloss: "o",
+      action: "insert", expectedLemma: null, expectedGloss: null }];
+    const plan = await withClient((client) => dryRunVerified(client, bad));
+    const backup = backupPath();
+    await expect(withClient((client) => applyVerified(client, bad, { reviewedPlanSha256: verifiedPlanHash(plan), backup })))
+      .rejects.toThrow("uygulanamaz");
+    expect(existsSync(backup)).toBe(false);
+    expect(await db.select().from(segmentWordGlossesTable).where(eq(segmentWordGlossesTable.segmentId, segmentId))).toHaveLength(2);
   });
 
   it("yanlış plan özetiyle yazmayı reddeder", async () => {

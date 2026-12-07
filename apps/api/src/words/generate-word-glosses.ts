@@ -172,7 +172,7 @@ const IRREGULAR_PHRASE_HEADS: Readonly<Record<string, readonly string[]>> = {
 
 /** Kalıp başının çekimi doğrulanamıyorsa ilgisiz fiile anlam yazmayız. */
 function isPhraseHeadForm(surface: string, head: string): boolean {
-  if (surface === head || IRREGULAR_PHRASE_HEADS[head]?.includes(surface)) return true;
+  if (surface === head || (Object.hasOwn(IRREGULAR_PHRASE_HEADS, head) && IRREGULAR_PHRASE_HEADS[head]!.includes(surface))) return true;
   if (!/^[a-z]+$/.test(head)) return false;
   const dropE = head.endsWith("e") ? head.slice(0, -1) : head;
   const consonantY = /[^aeiou]y$/.test(head);
@@ -193,6 +193,8 @@ const INFLECTION_FRAGMENTS = new Set([
 const OBLIQUE_PRONOUN_GLOSSES = new Set(["seni", "sana", "onu", "ona", "beni", "bana", "bizi", "bize",
   "sizi", "size", "onları", "onlara"]);
 const SUBJECT_PRONOUN_LEMMAS = new Set(["i", "you", "he", "she", "it", "we", "they", "me", "him", "us", "them"]);
+/** Sözlük biçimi Türkçede doğal olarak -mamak/-memek ile biten fiiller (olumsuzluk değil). */
+const NATURALLY_NEGATIVE_LEMMAS = new Set(["dislike", "disagree", "disapprove", "fail"]);
 /** Gözden geçirmede yanlış bulunan, bağlamdan bağımsız olarak hatalı belirli eşleşmeler. */
 const KNOWN_WRONG_SENSES: Readonly<Record<string, readonly string[]>> = { anyway: ["nasıl olsa"] };
 
@@ -208,18 +210,23 @@ export function repairGloss(gloss: string): string {
  * anlamsal onay DEĞİLDİR; yalnız gözden geçirmede gerçekten görülen hata sınıflarını
  * eler. Kural bir satırı yanlışlıkla atarsa maliyeti yeniden üretimdir, yanlış veri yazmak değil.
  */
-export function knownGlossError(word: string, lemma: string, gloss: string): string | undefined {
+export function knownGlossError(word: string, lemma: string, rawGloss: string): string | undefined {
+  // Büyük/küçük harf ve Türkçe I/İ farkı kuralları atlatmamalı ("Seni", "-DİR").
+  const gloss = rawGloss.toLocaleLowerCase("tr");
   if (INFLECTION_FRAGMENTS.has(gloss)) return "inflection-fragment";
-  if (/\bkip\b/iu.test(gloss)) return "grammar-description";
+  // JS \b ASCII'dir; Türkçe harfler sözcük sınırı sayılmaz, bu yüzden boşluk/noktalama sınırı kullanılır.
+  if (/(?:^|[\s,;/(])kip(?:$|[\s,;/)])/u.test(gloss)) return "grammar-description";
   if (/\(|\)/u.test(gloss)) return "parenthetical-note";
   if (lemma === "have" && gloss === "olmak") return "auxiliary-have-as-olmak";
   // Olumsuz mastar yalnız lemma da olumsuzsa doğrudur; "didn't" → do → "yapmamak" değildir.
-  if (/(?:ma|me)(?:mak|mek)$/u.test(gloss) && !/\b(?:not|never|no)\b/u.test(lemma)) return "negated-infinitive";
+  if (/(?:ma|me)(?:mak|mek)$/u.test(gloss) && !/\b(?:not|never|no)\b/u.test(lemma) &&
+    !NATURALLY_NEGATIVE_LEMMAS.has(lemma)) return "negated-infinitive";
   if (SUBJECT_PRONOUN_LEMMAS.has(lemma) && OBLIQUE_PRONOUN_GLOSSES.has(gloss)) return "case-inflected-pronoun";
   // -ing biçimi fiil kökünün sözlük başlığına bağlıyken anlam isim-fiil (-ma/-me) olamaz.
   if (word.endsWith("ing") && word !== lemma && /^[a-z]+$/u.test(lemma) && isPhraseHeadForm(word, lemma) &&
     /(?:ma|me)$/u.test(gloss)) return "verbal-noun-for-verb";
-  if (KNOWN_WRONG_SENSES[word]?.includes(gloss)) return "known-wrong-sense";
+  // "constructor" gibi prototip adları sözlükte yoksa Object.prototype'a düşmesin diye hasOwn.
+  if (Object.hasOwn(KNOWN_WRONG_SENSES, word) && KNOWN_WRONG_SENSES[word]!.includes(gloss)) return "known-wrong-sense";
   return undefined;
 }
 
@@ -270,7 +277,7 @@ function isSuffixAllomorphs(gloss: string): boolean {
 
 /** Virgül ve eğik çizgi çoğu girdide birden fazla anlamı gizler. Yalnız edatlarda
  * aynı Türkçe ekin ses uyumlu biçimlerini ("-den/-dan") tek gramer açıklaması sayarız. */
-function isSingleDictionaryGloss(word: string, lemma: string, gloss: string): boolean {
+export function isSingleDictionaryGloss(word: string, lemma: string, gloss: string): boolean {
   if (gloss.includes(",") || /\s+veya\s+/iu.test(gloss)) return false;
   if (gloss.includes("/") && !(GRAMMATICAL_SUFFIX_WORDS.has(word) && isSuffixAllomorphs(gloss))) return false;
   // Karşılaştırma eki ve modal mastar tek sözlük anlamıdır; genel '-di/-miş' izni vermez.
@@ -300,7 +307,7 @@ export function parseGlossOutput(rawJson: unknown, segments: readonly SegmentWor
   const claimsByKey = new Map<string, string>();
   for (const outputSegment of parsed.data.segments) for (const claim of outputSegment.glosses) {
     const key = `${outputSegment.ordinal}\u0000${normalizeGlossWord(claim.word.trim())}`;
-    const value = `${normalizeGlossWord(claim.lemma.trim())}\u0000${claim.gloss.trim()}`;
+    const value = `${normalizeGlossWord(claim.lemma.trim())}\u0000${repairGloss(claim.gloss.trim())}`;
     const previous = claimsByKey.get(key);
     if (previous !== undefined && previous !== value) throw new WordGlossError(`Çelişkili model anlamı: ${outputSegment.ordinal}:${claim.word}`);
     claimsByKey.set(key, value);

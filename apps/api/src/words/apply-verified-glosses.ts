@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { normalizeGlossWord } from "@linguascroll/shared-types";
 import { Pool, type PoolClient } from "pg";
 import { z } from "zod";
+import { isSingleDictionaryGloss, knownGlossError } from "./generate-word-glosses";
 
 /**
  * Yalnız DOĞRULANMIŞ satırları yazan araç: `gloss-review-pipeline`ın `verified` kararı verdiği
@@ -26,6 +28,15 @@ export const verifiedRowsSchema = z.array(verifiedRowSchema).superRefine((rows, 
   const keys = new Set<string>();
   for (const row of rows) {
     const key = `${row.segmentId}\0${row.word}`;
+    // Apply yalnız dosya özetine güvenmesin: elle düzenlenip yeniden özetlenmiş dosya da aynı kuralları geçmeli.
+    if (normalizeGlossWord(row.word) !== row.word) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `word normalize değil: ${row.word}` });
+    }
+    if (!isSingleDictionaryGloss(row.word, row.lemma, row.gloss)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: `Tek sözlük anlamı değil: ${row.word} → ${row.gloss}` });
+    }
+    const lint = knownGlossError(row.word, row.lemma, row.gloss);
+    if (lint) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `Bilinen sözlük hatası (${lint}): ${row.word}` });
     if (keys.has(key)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: `Tekrarlı satır: ${row.segmentId}/${row.word}` });
     keys.add(key);
     if (row.action === "update" && (row.expectedGloss === null)) {
@@ -52,7 +63,11 @@ export function planVerifiedRows(rows: readonly VerifiedRow[], live: readonly Li
     if (!knownSegments.has(row.segmentId)) { skip("unknown-segment"); continue; }
     const current = liveByKey.get(`${row.segmentId}\0${row.word}`);
     if (row.action === "insert") {
-      if (current) { skip("already-exists"); continue; }
+      if (current) {
+        // Aynı değer zaten yazılmışsa (kısmi tekrar çalıştırma) hata değil, değişmemiş satırdır.
+        if (current.lemma === row.lemma && current.gloss === row.gloss) plan.unchanged.push(row); else skip("already-exists");
+        continue;
+      }
       plan.inserts.push(row);
     } else {
       if (!current) { skip("live-missing"); continue; }
@@ -90,7 +105,10 @@ export async function applyVerified(client: PoolClient, rows: readonly VerifiedR
   options: { reviewedPlanSha256: string; backup: string }): Promise<{ inserted: number; updated: number; unchanged: number }> {
   if (!/^[a-f0-9]{64}$/.test(options.reviewedPlanSha256)) throw new Error("İncelenen plan SHA256 değeri geçersiz");
   await client.query("BEGIN");
+  let backupWritten = false;
   try {
+    // Uzun bir işlemin arkasında sonsuza dek beklemek, ardındaki yazıcıları da bloklar.
+    await client.query("SET LOCAL lock_timeout = '5s'");
     await client.query("LOCK TABLE video_transcript_segments, segment_word_glosses IN SHARE ROW EXCLUSIVE MODE");
     const { live, segments } = await readLive(client, rows);
     const plan = planVerifiedRows(rows, live, segments);
@@ -101,6 +119,7 @@ export async function applyVerified(client: PoolClient, rows: readonly VerifiedR
     writeFileSync(options.backup, JSON.stringify({ createdAt: new Date().toISOString(),
       beforeUpdated: live.filter((row) => touched.has(`${row.segmentId}\0${row.word}`)),
       insertedKeys: plan.inserts.map((row) => ({ segmentId: row.segmentId, word: row.word })), plan }, null, 2) + "\n", { flag: "wx" });
+    backupWritten = true;
     for (const row of plan.inserts) {
       await client.query("INSERT INTO segment_word_glosses (segment_id, word, lemma, gloss) VALUES ($1,$2,$3,$4)",
         [row.segmentId, row.word, row.lemma, row.gloss]);
@@ -113,12 +132,24 @@ export async function applyVerified(client: PoolClient, rows: readonly VerifiedR
     }
     await client.query("COMMIT");
     return { inserted: plan.inserts.length, updated: plan.updates.length, unchanged: plan.unchanged.length };
-  } catch (error) { await client.query("ROLLBACK"); throw error; }
+  } catch (error) {
+    // ROLLBACK da başarısız olabilir (kopan bağlantı); asıl hatayı maskelememeli.
+    try { await client.query("ROLLBACK"); } catch { /* bağlantı zaten kopmuş */ }
+    // Hiçbir şey commit edilmedi: gerçekleşmemiş plana ait yedek bir sonraki denemeyi EEXIST ile engellemesin.
+    if (backupWritten) { try { unlinkSync(options.backup); } catch { /* dosya zaten yok */ } }
+    throw error;
+  }
 }
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
-  const flag = (name: string) => { const index = args.indexOf(name); return index < 0 ? undefined : args[index + 1]; };
+  const flag = (name: string) => {
+    const index = args.indexOf(name);
+    if (index < 0) return undefined;
+    const value = args[index + 1];
+    if (value === undefined || value.startsWith("--")) throw new Error(`${name} değeri gerekli`);
+    return value;
+  };
   const file = flag("--file");
   if (!file) throw new Error("--file gerekli");
   const text = readFileSync(file, "utf8");
@@ -138,7 +169,11 @@ async function main(): Promise<void> {
       } else {
         const plan = await dryRunVerified(client, rows);
         console.log(JSON.stringify({ mode: "dry-run", planSha256: verifiedPlanHash(plan), inserts: plan.inserts.length,
-          updates: plan.updates.length, unchanged: plan.unchanged.length, skipped: plan.skipped }, null, 2));
+          updates: plan.updates.length, unchanged: plan.unchanged.length, skipped: plan.skipped,
+          // Özet yalnız sayıyı değil, eski → yeni değerleri de onaylamalı: incelenebilir ayrıntı.
+          updateDetails: plan.updates.map(({ segmentId, word, expectedLemma, expectedGloss, lemma, gloss }) =>
+            ({ segmentId, word, from: [expectedLemma, expectedGloss], to: [lemma, gloss] })),
+          insertDetails: plan.inserts.map(({ segmentId, word, lemma, gloss }) => ({ segmentId, word, lemma, gloss })) }, null, 2));
       }
     } finally { client.release(); }
   } finally { await pool.end(); }

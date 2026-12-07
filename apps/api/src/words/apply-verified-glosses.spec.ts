@@ -6,6 +6,12 @@ const row = (over: Partial<VerifiedRow>): VerifiedRow => ({ segmentId: A, word: 
   action: "update", expectedLemma: "go", expectedGloss: "gitti", ...over });
 
 describe("verifiedRowsSchema", () => {
+  it("elle düzenlenmiş dosyada bilinen hatayı ve normalize olmayan kelimeyi reddeder", () => {
+    expect(() => verifiedRowsSchema.parse([row({ gloss: "yapmak, binmek" })])).toThrow("Tek sözlük anlamı değil");
+    expect(() => verifiedRowsSchema.parse([row({ lemma: "be", word: "was", gloss: "-di" })])).toThrow("Bilinen sözlük hatası");
+    expect(() => verifiedRowsSchema.parse([row({ word: "Went" })])).toThrow("word normalize değil");
+  });
+
   it("tekrarlı anahtarı ve tutarsız insert/update alanlarını reddeder", () => {
     expect(() => verifiedRowsSchema.parse([row({}), row({})])).toThrow("Tekrarlı satır");
     expect(() => verifiedRowsSchema.parse([row({ expectedGloss: null })])).toThrow("update için expectedGloss gerekli");
@@ -32,6 +38,12 @@ describe("planVerifiedRows", () => {
     const same = planVerifiedRows([row({})], [{ segmentId: A, word: "went", lemma: "go", gloss: "gitmek" }], segments);
     expect(same.unchanged).toHaveLength(1);
     expect(same.skipped).toEqual([]);
+  });
+
+  it("insert edilecek satır canlıda aynı değerle varsa değişmemiş sayılır, farklıysa atlanır", () => {
+    const insert = row({ action: "insert", expectedLemma: null, expectedGloss: null });
+    expect(planVerifiedRows([insert], [{ segmentId: A, word: "went", lemma: "go", gloss: "gitmek" }], segments).unchanged).toHaveLength(1);
+    expect(planVerifiedRows([insert], [{ segmentId: A, word: "went", lemma: "go", gloss: "x" }], segments).skipped[0]!.reason).toBe("already-exists");
   });
 
   it("var olan satıra insert, olmayan satıra update ve bilinmeyen segment atlanır", () => {

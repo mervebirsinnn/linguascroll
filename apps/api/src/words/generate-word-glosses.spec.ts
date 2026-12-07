@@ -350,3 +350,37 @@ describe("generateGlossesForSegmentWords", () => {
     expect(create).not.toHaveBeenCalled();
   });
 });
+
+describe("gözden geçirme düzeltmeleri", () => {
+  it("prototip adlı kelime (constructor, toString) doğrulayıcıyı çökertmez", () => {
+    expect(knownGlossError("constructor", "constructor", "yapıcı")).toBeUndefined();
+    expect(knownGlossError("tostring", "toString", "metin")).toBeUndefined();
+    const input = collectSegmentWords([{ id: segments[0]!.id, ordinal: 1, text: "The constructor was built." }]);
+    const result = parseGlossOutput({ segments: [{ ordinal: 1, glosses: [
+      { word: "constructor", lemma: "constructor", gloss: "yapıcı" },
+      { word: "built", lemma: "constructor", gloss: "yapıcı" },
+    ] }] }, input);
+    expect(result.glosses.map((g) => g.word)).toEqual(["constructor"]);
+  });
+
+  it("büyük harf ve Türkçe İ farkı kuralları atlatmaz", () => {
+    expect(knownGlossError("you", "you", "Seni")).toBe("case-inflected-pronoun");
+    expect(knownGlossError("was", "be", "-DİR")).toBe("inflection-fragment");
+    expect(knownGlossError("would", "would", "-ecekli Kip")).toBe("grammar-description");
+  });
+
+  it("sözlük biçimi doğal olarak -memek/-mamak ile biten fiilleri reddetmez", () => {
+    expect(knownGlossError("dislike", "dislike", "sevmemek")).toBeUndefined();
+    expect(knownGlossError("failed", "fail", "başaramamak")).toBeUndefined();
+    expect(knownGlossError("didn't", "do", "yapmamak")).toBe("negated-infinitive");
+  });
+
+  it("aynı kelimeye gelen iki yanıt onarılmış anlamda eşitse çelişki sayılmaz", () => {
+    const input = collectSegmentWords([{ id: segments[0]!.id, ordinal: 1, text: "A library." }]);
+    const result = parseGlossOutput({ segments: [{ ordinal: 1, glosses: [
+      { word: "library", lemma: "library", gloss: "kütüphane (yazılım)" },
+      { word: "library", lemma: "library", gloss: "kütüphane (kod)" },
+    ] }] }, input);
+    expect(result.glosses.map((g) => g.gloss)).toEqual(["kütüphane"]);
+  });
+});
