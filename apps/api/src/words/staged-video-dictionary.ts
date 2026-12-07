@@ -25,7 +25,8 @@ export async function stageVideo(source: DictionarySource): Promise<VideoDiction
   const base = { schemaVersion: 1 as const, ...source, sourceHash: sourceHash(source), requestedCount: requestedKeys(source).size };
   try {
     if (source.language !== "en") throw new Error("English dışı video");
-    const generated = await generateGlossesForVideo(source.segments);
+    const generated = await generateGlossesForVideo(source.segments, { priorGlosses: source.before });
+    if (generated.missingCount > 0) throw new Error(`İncelenecek eksik sözlük biçimleri: ${generated.missingWords?.join(", ") ?? generated.missingCount}`);
     return validateCompleteVideo({ ...base, status: "complete", after: generated.glosses });
   } catch (error) {
     return { ...base, status: "failed", generatedCount: 0, missingCount: base.requestedCount,

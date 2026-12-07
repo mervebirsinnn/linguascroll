@@ -1,10 +1,37 @@
 import * as fs from "node:fs";
 import { applyReviewedVideos, stageAllVideos, stageVideo } from "./staged-video-dictionary";
+import * as glossGenerator from "./generate-word-glosses";
 import { sourceHash } from "./staged-video-dictionary-model";
 
 jest.mock("node:fs", () => ({ ...jest.requireActual("node:fs"), writeFileSync: jest.fn() }));
 
 describe("staged video dictionary", () => {
+  it("yeniden üretimde eski anlamı bağlam ipucu olarak iletir", async () => {
+    const segmentId = "00000000-0000-4000-8000-000000000011";
+    const before = [{ segmentId, word: "went", lemma: null, gloss: "gitti" }];
+    const generator = jest.spyOn(glossGenerator, "generateGlossesForVideo").mockResolvedValue({
+      glosses: [{ segmentId, word: "i", lemma: "i", gloss: "ben" },
+        { segmentId, word: "went", lemma: "go", gloss: "gitmek" }], missingCount: 0,
+    });
+    try {
+      const result = await stageVideo({ videoId: "00000000-0000-4000-8000-000000000001", language: "en",
+        segments: [{ id: segmentId, ordinal: 1, text: "I went." }], before });
+      expect(generator).toHaveBeenCalledWith([{ id: segmentId, ordinal: 1, text: "I went." }], { priorGlosses: before });
+      expect(result.status).toBe("complete");
+    } finally { generator.mockRestore(); }
+  });
+  it("doğrulanamayan sözlük biçimini inceleme listesiyle başarısız artifact yapar", async () => {
+    const segmentId = "00000000-0000-4000-8000-000000000012";
+    const generator = jest.spyOn(glossGenerator, "generateGlossesForVideo").mockResolvedValue({
+      glosses: [], missingCount: 1, missingWords: ["1:up"],
+    });
+    try {
+      const result = await stageVideo({ videoId: "00000000-0000-4000-8000-000000000001", language: "en",
+        segments: [{ id: segmentId, ordinal: 1, text: "She gave up." }], before: [] });
+      expect(result.status).toBe("failed");
+      if (result.status === "failed") expect(result.error).toContain("1:up");
+    } finally { generator.mockRestore(); }
+  });
   it("boş transkripti eksiksiz artifact olarak üretir", async () => {
     const result = await stageVideo({
       videoId: "00000000-0000-4000-8000-000000000001", language: "en", segments: [], before: [],

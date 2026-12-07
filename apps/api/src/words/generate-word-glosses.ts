@@ -93,29 +93,125 @@ const SYSTEM_PROMPT = `You are a bilingual English-Turkish dictionary for Lingua
 
 You will be given numbered English subtitle lines. Under each line is the exact list of words to define. For EVERY listed word of EVERY line, choose ONE short TURKISH dictionary meaning AS USED IN THAT SPECIFIC LINE (1-4 words). Rules:
 - The gloss is the meaning in context, not the most common dictionary sense. "bank" in "river bank" is "kıyı", not "banka".
-- Choose the single sense supported by the sentence. Do not list alternatives, comma-separated synonyms, or slash-separated meanings. In "I took a flight", word="took", lemma="take", gloss="binmek"; do not write "yapmak, binmek".
-- For a word used as part of a phrasal verb or idiom, lemma must be the complete dictionary phrase and gloss its contextual meaning (word="up" in "pile up": lemma="pile up", gloss="yığılmak"). Never pair a fragment headword with the meaning of the full phrase.
+- Choose the single sense supported by the sentence. Do not list alternatives, comma-separated synonyms, or slash-separated meanings. In "I took a flight", word="took", lemma="take a flight", gloss="uçağa binmek"; do not write "yapmak, binmek".
+- For EVERY listed word that belongs to a phrasal verb or fixed expression, use the SAME complete dictionary phrase as lemma and its contextual dictionary meaning as gloss. In "gave up" or "gave it up", BOTH "gave" and "up" have lemma="give up", gloss="vazgeçmek". Never pair a fragment headword with the meaning of the full phrase.
 - Function words (the, a, to, is...) get a short, plain dictionary explanation as well (e.g. "the" -> "belirli tanımlık", "to" -> "yönelme edatı"). For auxiliary/copular forms of be (is, was, were), lemma="be" and gloss="olmak"; never use conjugated Turkish fragments such as "-dir", "idi", or "-di" as a dictionary gloss.
 - Return lemma as the English dictionary headword, resolved from the full sentence; retain word EXACTLY as the supplied lookup key.
 - Give the TURKISH dictionary form of the contextual meaning: verbs in infinitive (-mek/-mak), ordinary nouns singular. Do not translate the tense or person of the surface form. Example word="went", lemma="go", gloss="gitmek"; word="children", lemma="child", gloss="çocuk".
 - Resolve ambiguity from context: "saw" may be see (görmek) or saw (testere); do not mechanically strip suffixes or translate a different sense.
+- If an OLD TURKISH GLOSS is supplied, use it only to disambiguate the sense in this sentence. It may be inflected or inaccurate. Produce a new dictionary-form gloss; never copy an inflected old translation such as "gitti" for go.
 - Preserve genuine fixed phrases and lexical forms. Function words and contractions need a meaningful contextual dictionary explanation, not invented stems.
 - NEVER write an English definition or leave a word out. Return the word EXACTLY as listed (same lowercase spelling).
 - Natural Turkish only, no word-for-word calques.`;
 
-export function buildGlossPrompt(segments: readonly SegmentWords[]): string {
+export type PriorGloss = { segmentId: string; word: string; gloss: string };
+
+export function buildGlossPrompt(segments: readonly SegmentWords[], priorGlosses: readonly PriorGloss[] = []): string {
+  const old = new Map(priorGlosses.map((row) => [`${row.segmentId}\u0000${row.word}`, row.gloss]));
   return segments
     .filter((segment) => segment.words.length > 0)
-    .map((segment) => `${segment.ordinal}. ${segment.text}\n   words: ${segment.words.join(", ")}`)
+    .map((segment) => `${segment.ordinal}. ${segment.text}\n   words: ${segment.words.join(", ")}` +
+      (segment.words.some((word) => old.has(`${segment.id}\u0000${word}`))
+        ? `\n   old Turkish glosses (sense hints only): ${segment.words.filter((word) => old.has(`${segment.id}\u0000${word}`))
+          .map((word) => `${JSON.stringify(word)}: ${JSON.stringify(old.get(`${segment.id}\u0000${word}`))}`).join(", ")}` : ""))
     .join("\n\n");
 }
 
-export type ParsedGlosses = { glosses: SegmentWordGlossInput[]; missingCount: number };
+export type ParsedGlosses = { glosses: SegmentWordGlossInput[]; missingCount: number; missingWords?: string[] };
 
 const GRAMMATICAL_SUFFIX_WORDS = new Set(["to", "from", "by", "in", "on", "at", "of", "for", "with", "as"]);
 const AUXILIARY_VERB_LEMMAS = new Set(["be", "have", "do"]);
 const TWO_WAY_HARMONY = new Set(["a", "e"]);
 const FOUR_WAY_HARMONY = new Set(["ı", "i", "u", "ü"]);
+const SEPARABLE_OBJECT_PRONOUNS = new Set(["it", "him", "her", "them", "me", "us", "you"]);
+const OBJECT_DETERMINERS = new Set(["the", "a", "an", "this", "that", "my", "your", "his", "her", "its", "our", "their"]);
+const IRREGULAR_PHRASE_HEADS: Readonly<Record<string, readonly string[]>> = {
+  be: ["am", "is", "are", "was", "were", "been", "being", "i'm", "you're", "he's", "she's", "it's", "we're", "they're", "isn't", "aren't", "wasn't", "weren't"],
+  break: ["broke", "broken"], bring: ["brought"], buy: ["bought"],
+  come: ["came"], do: ["does", "did", "done", "don't", "doesn't", "didn't"], eat: ["ate", "eaten"],
+  fall: ["fell", "fallen"], feel: ["felt"], find: ["found"],
+  get: ["got", "gotten"], give: ["gave", "given"], go: ["went", "gone"],
+  have: ["has", "had", "haven't", "hasn't", "hadn't", "i've", "you've", "he's", "she's", "it's", "we've", "they've"], hear: ["heard"], hold: ["held"], keep: ["kept"],
+  know: ["knew", "known"], leave: ["left"], make: ["made"],
+  meet: ["met"], pay: ["paid"], put: ["put"], read: ["read"],
+  run: ["ran"], say: ["said"], see: ["saw", "seen"],
+  send: ["sent"], sit: ["sat"], speak: ["spoke", "spoken"],
+  stand: ["stood"], take: ["took", "taken"], tell: ["told"],
+  think: ["thought"], throw: ["threw", "thrown"], wake: ["woke", "woken"], write: ["wrote", "written"],
+  child: ["children"], foot: ["feet"], goose: ["geese"], man: ["men"],
+  mouse: ["mice"], ox: ["oxen"], person: ["people"], tooth: ["teeth"], woman: ["women"],
+  arise: ["arose", "arisen"], become: ["became"], begin: ["began", "begun"],
+  bend: ["bent"], bet: ["bet"], bite: ["bit", "bitten"], bleed: ["bled"],
+  blow: ["blew", "blown"], build: ["built"], burn: ["burnt"], catch: ["caught"],
+  choose: ["chose", "chosen"], cling: ["clung"], cost: ["cost"],
+  creep: ["crept"], cut: ["cut"], deal: ["dealt"], dig: ["dug"],
+  draw: ["drew", "drawn"], dream: ["dreamt"], drink: ["drank", "drunk"],
+  drive: ["drove", "driven"], feed: ["fed"], fight: ["fought"],
+  flee: ["fled"], fling: ["flung"], fly: ["flew", "flown"], forbid: ["forbade", "forbidden"],
+  forget: ["forgot", "forgotten"], forgive: ["forgave", "forgiven"], freeze: ["froze", "frozen"],
+  grow: ["grew", "grown"], hang: ["hung"], hide: ["hid", "hidden"], hit: ["hit"],
+  hurt: ["hurt"], lay: ["laid"], lead: ["led"], lend: ["lent"], let: ["let"],
+  lie: ["lay", "lain"], light: ["lit"], lose: ["lost"], mean: ["meant"],
+  ride: ["rode", "ridden"], ring: ["rang", "rung"], rise: ["rose", "risen"],
+  seek: ["sought"], sell: ["sold"], set: ["set"], shake: ["shook", "shaken"],
+  shine: ["shone"], shoot: ["shot"], show: ["shown"], shut: ["shut"],
+  sing: ["sang", "sung"], sink: ["sank", "sunk"], sleep: ["slept"],
+  slide: ["slid"], smell: ["smelt"], spend: ["spent"], spill: ["spilt"],
+  spin: ["spun"], split: ["split"], spread: ["spread"], spring: ["sprang", "sprung"],
+  steal: ["stole", "stolen"], stick: ["stuck"], sting: ["stung"], strike: ["struck"],
+  swear: ["swore", "sworn"], sweep: ["swept"], swim: ["swam", "swum"],
+  swing: ["swung"], teach: ["taught"], tear: ["tore", "torn"],
+  understand: ["understood"], wear: ["wore", "worn"], win: ["won"], withdraw: ["withdrew", "withdrawn"],
+  can: ["could", "can't", "cannot"], may: ["might"], must: ["must"], will: ["would", "won't", "i'll", "you'll", "he'll", "she'll", "we'll", "they'll"],
+  good: ["better", "best"], bad: ["worse", "worst"], far: ["farther", "farthest", "further", "furthest"],
+};
+
+/** Kalıp başının çekimi doğrulanamıyorsa ilgisiz fiile anlam yazmayız. */
+function isPhraseHeadForm(surface: string, head: string): boolean {
+  if (surface === head || IRREGULAR_PHRASE_HEADS[head]?.includes(surface)) return true;
+  if (!/^[a-z]+$/.test(head)) return false;
+  const dropE = head.endsWith("e") ? head.slice(0, -1) : head;
+  const consonantY = /[^aeiou]y$/.test(head);
+  const doubled = /[^aeiou][aeiou][^aeiou]$/.test(head) && !/[wxy]$/.test(head)
+    ? head + head.at(-1) : head;
+  return [head + "s", head + "es", head + "ed", head + "ing", dropE + "ing",
+    head.endsWith("e") ? head + "d" : "", doubled + "ed", doubled + "ing",
+    consonantY ? head.slice(0, -1) + "ies" : "",
+    consonantY ? head.slice(0, -1) + "ied" : ""].includes(surface);
+}
+
+type GlossClaim = { word: string; lemma: string; gloss: string };
+
+function phraseMatchesLine(phrase: readonly string[], text: string, word: string,
+  gloss: string, claims: readonly GlossClaim[]): boolean {
+  if (phrase.length === 1) return isPhraseHeadForm(word, phrase[0]!);
+  const tokens = findWordTokens(text);
+  const line = tokens.map((token) => token.normalized);
+  const tail = phrase.slice(1);
+  for (let headIndex = 0; headIndex < line.length; headIndex++) {
+    if (!isPhraseHeadForm(line[headIndex]!, phrase[0]!)) continue;
+    // Araya tek zamir veya kısa belirteç+isim nesnesi girebilir. Uzun serbest
+    // aralık başka fiilin edatını yanlış kalıba bağlayabilir.
+    const maxGap = phrase.length === 2 ? 3 : 1;
+    for (let tailIndex = headIndex + 1; tailIndex <= Math.min(headIndex + maxGap, line.length - tail.length); tailIndex++) {
+      if (tailIndex === headIndex + 2 && !SEPARABLE_OBJECT_PRONOUNS.has(line[headIndex + 1]!)) continue;
+      if (tailIndex === headIndex + 3) {
+        if (!OBJECT_DETERMINERS.has(line[headIndex + 1]!) || !/^[a-z]+$/.test(line[headIndex + 2]!)) continue;
+        // İki parçanın aynı bağlamsal anlamda olduğuna dair modelin iki ayrı
+        // satırda da eşleşen başlık/anlam vermesi gerekir.
+        const confirms = (surface: string) => claims.some((claim) =>
+          normalizeGlossWord(claim.word.trim()) === surface &&
+          normalizeGlossWord(claim.lemma.trim()) === phrase.join(" ") && claim.gloss.trim() === gloss);
+        if (!confirms(line[headIndex]!) || !confirms(line[tailIndex]!)) continue;
+      }
+      // Noktalama, aynı kalıp içinde olmayan iki cümle parçasını birleştiremez.
+      const between = text.slice(tokens[headIndex]!.end, tokens[tailIndex + tail.length - 1]!.start);
+      if (/^[\p{L}'’\s]*$/u.test(between) && tail.every((part, offset) => line[tailIndex + offset] === part) &&
+        (word === line[headIndex] || tail.includes(word))) return true;
+    }
+  }
+  return false;
+}
 
 function sameHarmonyClass(left: string, right: string): boolean {
   return (TWO_WAY_HARMONY.has(left) && TWO_WAY_HARMONY.has(right)) ||
@@ -136,7 +232,7 @@ function isSingleDictionaryGloss(word: string, lemma: string, gloss: string): bo
   if (gloss.includes("/") && !(GRAMMATICAL_SUFFIX_WORDS.has(word) && isSuffixAllomorphs(gloss))) return false;
   // Karşılaştırma eki ve modal mastar tek sözlük anlamıdır; genel '-di/-miş' izni vermez.
   const narrowGrammarGloss = (word === "than" && lemma === "than" && gloss === "-den") ||
-    (word === "can" && lemma === "can" && gloss === "-ebilmek");
+    ((word === "can" || word === "could") && lemma === "can" && gloss === "-ebilmek");
   // Perfect/do-support yardımcı kullanımında 'sahip olmak/yapmak' yanlış anlam olur.
   const auxiliaryExplanation = (lemma === "have" || lemma === "do") && gloss === "yardımcı fiil";
   // Yardımcı fiilin çekimi kartta yine Türkçe mastar biçimiyle görünür; '-di'/'idi' anlam değildir.
@@ -156,6 +252,17 @@ export function parseGlossOutput(rawJson: unknown, segments: readonly SegmentWor
     throw new WordGlossError(`LLM çıktısı beklenen şekilde değil:\n${parsed.error.issues.map((issue) => `  - ${issue.path.join(".")}: ${issue.message}`).join("\n")}`);
   }
 
+  // Aynı altyazı anahtarına iki farklı model yanıtı gelirse sonuncusunu seçmek
+  // kalıbın bir parçasını sessizce başka anlama çevirebilir; tüm yanıt incelenir.
+  const claimsByKey = new Map<string, string>();
+  for (const outputSegment of parsed.data.segments) for (const claim of outputSegment.glosses) {
+    const key = `${outputSegment.ordinal}\u0000${normalizeGlossWord(claim.word.trim())}`;
+    const value = `${normalizeGlossWord(claim.lemma.trim())}\u0000${claim.gloss.trim()}`;
+    const previous = claimsByKey.get(key);
+    if (previous !== undefined && previous !== value) throw new WordGlossError(`Çelişkili model anlamı: ${outputSegment.ordinal}:${claim.word}`);
+    claimsByKey.set(key, value);
+  }
+
   const segmentByOrdinal = new Map(segments.map((segment) => [segment.ordinal, segment]));
   const accepted = new Map<string, SegmentWordGlossInput>();
   for (const outputSegment of parsed.data.segments) {
@@ -168,19 +275,25 @@ export function parseGlossOutput(rawJson: unknown, segments: readonly SegmentWor
       const normalizedWord = normalizeGlossWord(word.trim());
       const trimmedGloss = gloss.trim();
       const normalizedLemma = normalizeGlossWord(lemma.trim());
-      if (allowedWords.has(normalizedWord) && trimmedGloss && isSingleDictionaryGloss(normalizedWord, normalizedLemma, trimmedGloss)) {
+      const phraseWords = findWordTokens(normalizedLemma).map((token) => token.normalized);
+      // İngilizce kök ve çekimli yüzey eşleşmeli; ayrılabilen kalıplarda nesne araya girebilir.
+      const phraseInLine = phraseMatchesLine(phraseWords, segment.text, normalizedWord, trimmedGloss, outputSegment.glosses);
+      if (allowedWords.has(normalizedWord) && trimmedGloss && phraseInLine &&
+        isSingleDictionaryGloss(normalizedWord, normalizedLemma, trimmedGloss)) {
         accepted.set(`${segment.id}\u0000${normalizedWord}`, { segmentId: segment.id, word: normalizedWord, lemma: normalizedLemma, gloss: trimmedGloss });
       }
     }
   }
 
-  const requestedCount = segments.reduce((sum, segment) => sum + segment.words.length, 0);
-  return { glosses: [...accepted.values()], missingCount: requestedCount - accepted.size };
+  const missingWords = segments.flatMap((segment) => segment.words.filter((word) => !accepted.has(`${segment.id}\u0000${word}`))
+    .map((word) => `${segment.ordinal}:${word}`));
+  return { glosses: [...accepted.values()], missingCount: missingWords.length,
+    ...(missingWords.length ? { missingWords } : {}) };
 }
 
 export async function generateGlossesForVideo(
   segments: readonly GlossSegment[],
-  options: { client?: GoogleGenAI; model?: string } = {},
+  options: { client?: GoogleGenAI; model?: string; priorGlosses?: readonly PriorGloss[] } = {},
 ): Promise<ParsedGlosses> {
   const segmentWords = collectSegmentWords(segments);
   if (segmentWords.every((segment) => segment.words.length === 0)) {
@@ -194,7 +307,7 @@ export async function generateGlossesForVideo(
   try {
     const interaction = await client.interactions.create({
       model,
-      input: buildGlossPrompt(segmentWords),
+      input: buildGlossPrompt(segmentWords, options.priorGlosses),
       system_instruction: SYSTEM_PROMPT,
       response_format: { type: "text", mime_type: "application/json", schema: OUTPUT_JSON_SCHEMA },
     });
@@ -255,9 +368,11 @@ async function main(): Promise<void> {
           .from(videoTranscriptSegmentsTable)
           .where(eq(videoTranscriptSegmentsTable.videoId, video.id))
           .orderBy(asc(videoTranscriptSegmentsTable.ordinal));
-        const { glosses, missingCount } = await generateGlossesForVideo(segments);
-        // Eksik model yanıtıyla mevcut sözlüğün bir bölümünü değiştirmeyiz.
-        if (regenerate && missingCount > 0) throw new WordGlossError("Yeniden üretimde eksik kelimeler var; mevcut veriler korunuyor.");
+        const response = await generateGlossesForVideo(segments);
+        const { glosses, missingCount } = response;
+        // İlk üretimde de kısmi sözlük yazılırsa sonraki koşu videoyu tamamlanmış
+        // sayar. Eksik yanıtı tümüyle reddedip güvenli yeniden denemeye bırakırız.
+        if (missingCount > 0) throw new WordGlossError(`Eksik kelime anlamları var; video sözlüğü yazılmadı. İncelenecekler: ${response.missingWords?.join(", ") ?? missingCount}`);
         await repository.insertMany(glosses, regenerate);
         generated++;
         console.error(`[ok] ${video.muxAssetId}: ${glosses.length} anlam${missingCount > 0 ? `, ${missingCount} kelime eksik kaldı` : ""}`);
