@@ -102,6 +102,10 @@ You will be given numbered English subtitle lines. Under each line is the exact 
 - If an OLD TURKISH GLOSS is supplied, use it only to disambiguate the sense in this sentence. It may be inflected or inaccurate. Produce a new dictionary-form gloss; never copy an inflected old translation such as "gitti" for go.
 - Preserve genuine fixed phrases and lexical forms. Function words and contractions need a meaningful contextual dictionary explanation, not invented stems.
 - NEVER write an English definition or leave a word out. Return the word EXACTLY as listed (same lowercase spelling).
+- Write the gloss as plain words only: no parentheses, notes or grammar labels (never "kip", "ek", "(yazılım)").
+- Pronouns use the nominative dictionary form (you -> "sen", not "seni"). Auxiliary "have"/"do" is "yardımcı fiil"; never "olmak" for have. Negative contractions (didn't, isn't) keep the positive dictionary verb of their lemma; do not write a negated infinitive such as "yapmamak".
+- A "-ing" word that belongs to a verb gets the verb's infinitive (skipping -> "atlamak"), not a verbal noun ("atlama").
+- Pick the sense of the whole sentence: "followed my dreams" is "hayal", not "rüya"; "anyway" is "yine de".
 - Natural Turkish only, no word-for-word calques.`;
 
 export type PriorGloss = { segmentId: string; word: string; gloss: string };
@@ -180,6 +184,45 @@ function isPhraseHeadForm(surface: string, head: string): boolean {
     consonantY ? head.slice(0, -1) + "ied" : ""].includes(surface);
 }
 
+/** Çekim parçaları (-di, -miş, -dir...) işlev sözcüğünde bile tek başına sözlük anlamı sayılmaz. */
+const INFLECTION_FRAGMENTS = new Set([
+  "-di", "-dı", "-du", "-dü", "-ti", "-tı", "-tu", "-tü",
+  "-miş", "-mış", "-muş", "-müş", "-dir", "-dır", "-dur", "-dür",
+  "-idi", "-ydi", "-ydı", "-ydu", "-ydü", "idi",
+]);
+const OBLIQUE_PRONOUN_GLOSSES = new Set(["seni", "sana", "onu", "ona", "beni", "bana", "bizi", "bize",
+  "sizi", "size", "onları", "onlara"]);
+const SUBJECT_PRONOUN_LEMMAS = new Set(["i", "you", "he", "she", "it", "we", "they", "me", "him", "us", "them"]);
+/** Gözden geçirmede yanlış bulunan, bağlamdan bağımsız olarak hatalı belirli eşleşmeler. */
+const KNOWN_WRONG_SENSES: Readonly<Record<string, readonly string[]>> = { anyway: ["nasıl olsa"] };
+
+/** Anlamın sonundaki "(yazılım)", "(tamlayan)" gibi açıklama notu kartta ve kayıtlarda
+ * sözlük anlamı değildir; yalnız son parantezli notu atarız, anlamın kendisine dokunmayız. */
+export function repairGloss(gloss: string): string {
+  const stripped = gloss.replace(/\s*\([^()]*\)\s*$/u, "").trim();
+  return stripped || gloss;
+}
+
+/**
+ * Şekil doğrulamasından geçse bile sözlük ilkesini bozduğu bilinen çıktılar. Bu kurallar
+ * anlamsal onay DEĞİLDİR; yalnız gözden geçirmede gerçekten görülen hata sınıflarını
+ * eler. Kural bir satırı yanlışlıkla atarsa maliyeti yeniden üretimdir, yanlış veri yazmak değil.
+ */
+export function knownGlossError(word: string, lemma: string, gloss: string): string | undefined {
+  if (INFLECTION_FRAGMENTS.has(gloss)) return "inflection-fragment";
+  if (/\bkip\b/iu.test(gloss)) return "grammar-description";
+  if (/\(|\)/u.test(gloss)) return "parenthetical-note";
+  if (lemma === "have" && gloss === "olmak") return "auxiliary-have-as-olmak";
+  // Olumsuz mastar yalnız lemma da olumsuzsa doğrudur; "didn't" → do → "yapmamak" değildir.
+  if (/(?:ma|me)(?:mak|mek)$/u.test(gloss) && !/\b(?:not|never|no)\b/u.test(lemma)) return "negated-infinitive";
+  if (SUBJECT_PRONOUN_LEMMAS.has(lemma) && OBLIQUE_PRONOUN_GLOSSES.has(gloss)) return "case-inflected-pronoun";
+  // -ing biçimi fiil kökünün sözlük başlığına bağlıyken anlam isim-fiil (-ma/-me) olamaz.
+  if (word.endsWith("ing") && word !== lemma && /^[a-z]+$/u.test(lemma) && isPhraseHeadForm(word, lemma) &&
+    /(?:ma|me)$/u.test(gloss)) return "verbal-noun-for-verb";
+  if (KNOWN_WRONG_SENSES[word]?.includes(gloss)) return "known-wrong-sense";
+  return undefined;
+}
+
 type GlossClaim = { word: string; lemma: string; gloss: string };
 
 function phraseMatchesLine(phrase: readonly string[], text: string, word: string,
@@ -201,7 +244,7 @@ function phraseMatchesLine(phrase: readonly string[], text: string, word: string
         // satırda da eşleşen başlık/anlam vermesi gerekir.
         const confirms = (surface: string) => claims.some((claim) =>
           normalizeGlossWord(claim.word.trim()) === surface &&
-          normalizeGlossWord(claim.lemma.trim()) === phrase.join(" ") && claim.gloss.trim() === gloss);
+          normalizeGlossWord(claim.lemma.trim()) === phrase.join(" ") && repairGloss(claim.gloss.trim()) === gloss);
         if (!confirms(line[headIndex]!) || !confirms(line[tailIndex]!)) continue;
       }
       // Noktalama, aynı kalıp içinde olmayan iki cümle parçasını birleştiremez.
@@ -273,13 +316,14 @@ export function parseGlossOutput(rawJson: unknown, segments: readonly SegmentWor
     const allowedWords = new Set(segment.words);
     for (const { word, lemma, gloss } of outputSegment.glosses) {
       const normalizedWord = normalizeGlossWord(word.trim());
-      const trimmedGloss = gloss.trim();
+      const trimmedGloss = repairGloss(gloss.trim());
       const normalizedLemma = normalizeGlossWord(lemma.trim());
       const phraseWords = findWordTokens(normalizedLemma).map((token) => token.normalized);
       // İngilizce kök ve çekimli yüzey eşleşmeli; ayrılabilen kalıplarda nesne araya girebilir.
       const phraseInLine = phraseMatchesLine(phraseWords, segment.text, normalizedWord, trimmedGloss, outputSegment.glosses);
       if (allowedWords.has(normalizedWord) && trimmedGloss && phraseInLine &&
-        isSingleDictionaryGloss(normalizedWord, normalizedLemma, trimmedGloss)) {
+        isSingleDictionaryGloss(normalizedWord, normalizedLemma, trimmedGloss) &&
+        !knownGlossError(normalizedWord, normalizedLemma, trimmedGloss)) {
         accepted.set(`${segment.id}\u0000${normalizedWord}`, { segmentId: segment.id, word: normalizedWord, lemma: normalizedLemma, gloss: trimmedGloss });
       }
     }
@@ -295,7 +339,18 @@ export async function generateGlossesForVideo(
   segments: readonly GlossSegment[],
   options: { client?: GoogleGenAI; model?: string; priorGlosses?: readonly PriorGloss[] } = {},
 ): Promise<ParsedGlosses> {
-  const segmentWords = collectSegmentWords(segments);
+  return generateGlossesForSegmentWords(collectSegmentWords(segments), options);
+}
+
+/**
+ * Tek Gemini çağrısı: yalnız verilen (segment, kelime) kümesi istenir ve yalnız o küme
+ * kabul edilir. Toplu üretimde ordinal'ler çağrı içinde benzersiz olmalıdır (çağıran atar);
+ * bu sayede zaten doğrulanmış kelimeler yeniden üretilmez ve çağrı başına maliyet sabit kalır.
+ */
+export async function generateGlossesForSegmentWords(
+  segmentWords: readonly SegmentWords[],
+  options: { client?: GoogleGenAI; model?: string; priorGlosses?: readonly PriorGloss[] } = {},
+): Promise<ParsedGlosses> {
   if (segmentWords.every((segment) => segment.words.length === 0)) {
     return { glosses: [], missingCount: 0 };
   }

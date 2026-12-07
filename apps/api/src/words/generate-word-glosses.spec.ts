@@ -2,11 +2,15 @@ import { GoogleGenAI } from "@google/genai";
 import {
   buildGlossPrompt,
   collectSegmentWords,
+  generateGlossesForSegmentWords,
   generateGlossesForVideo,
+  knownGlossError,
   parseArgs,
   parseGlossOutput,
+  repairGloss,
   WordGlossError,
   type GlossSegment,
+  type SegmentWords,
 } from "./generate-word-glosses";
 
 const segments: GlossSegment[] = [
@@ -274,4 +278,75 @@ it("iki sözcüklü nesnede kalıbı yalnız iki uç aynı anlamı doğrularsa k
     { word: "up", lemma: "give up", gloss: "vazgeçmek" },
     { word: "up", lemma: "up", gloss: "yukarı" },
   ] }] }, input)).toThrow("Çelişkili model anlamı");
+});
+
+describe("bilinen sözlük hataları", () => {
+  it("gözden geçirmede görülen hata sınıflarını açık kodla reddeder", () => {
+    expect(knownGlossError("was", "be", "-di")).toBe("inflection-fragment");
+    expect(knownGlossError("would", "would", "-ecekli kip")).toBe("grammar-description");
+    expect(knownGlossError("had", "have", "olmak")).toBe("auxiliary-have-as-olmak");
+    expect(knownGlossError("didn't", "do", "yapmamak")).toBe("negated-infinitive");
+    expect(knownGlossError("you", "you", "seni")).toBe("case-inflected-pronoun");
+    expect(knownGlossError("skipping", "skip", "atlama")).toBe("verbal-noun-for-verb");
+    expect(knownGlossError("anyway", "anyway", "nasıl olsa")).toBe("known-wrong-sense");
+  });
+
+  it("doğru sözlük biçimlerini ve olumsuz lemmayı reddetmez", () => {
+    expect(knownGlossError("went", "go", "gitmek")).toBeUndefined();
+    expect(knownGlossError("children", "child", "çocuk")).toBeUndefined();
+    expect(knownGlossError("gave", "give up", "vazgeçmek")).toBeUndefined();
+    expect(knownGlossError("skipping", "skip", "atlamak")).toBeUndefined();
+    expect(knownGlossError("living", "living", "geçim")).toBeUndefined();
+    expect(knownGlossError("has", "have", "yardımcı fiil")).toBeUndefined();
+    expect(knownGlossError("anyway", "anyway", "yine de")).toBeUndefined();
+    expect(knownGlossError("never", "never not", "hiç olmamak")).toBeUndefined();
+  });
+
+  it("yalnız sondaki parantezli notu atar, anlamı korur", () => {
+    expect(repairGloss("kütüphane (yazılım)")).toBe("kütüphane");
+    expect(repairGloss("-in (tamlayan)")).toBe("-in");
+    expect(repairGloss("(not)")).toBe("(not)");
+    expect(repairGloss("gitmek")).toBe("gitmek");
+  });
+
+  it("parseGlossOutput parantezi onarır, çekim parçası ve hatalı anlamı eler", () => {
+    const input = collectSegmentWords([{ id: segments[0]!.id, ordinal: 1, text: "I was skipping the library anyway." }]);
+    const result = parseGlossOutput({ segments: [{ ordinal: 1, glosses: [
+      { word: "library", lemma: "library", gloss: "kütüphane (yazılım)" },
+      { word: "was", lemma: "be", gloss: "-di" },
+      { word: "skipping", lemma: "skip", gloss: "atlama" },
+      { word: "anyway", lemma: "anyway", gloss: "nasıl olsa" },
+      { word: "the", lemma: "the", gloss: "belirli tanımlık" },
+    ] }] }, input);
+    expect(result.glosses.map(({ word, gloss }) => ({ word, gloss }))).toEqual([
+      { word: "library", gloss: "kütüphane" }, { word: "the", gloss: "belirli tanımlık" },
+    ]);
+    expect(result.missingWords).toEqual(expect.arrayContaining(["1:was", "1:skipping", "1:anyway"]));
+  });
+});
+
+describe("generateGlossesForSegmentWords", () => {
+  it("yalnız istenen kelime kümesini ister; kümenin dışındaki cevabı kabul etmez", async () => {
+    const client = new GoogleGenAI({ apiKey: "test" });
+    const create = jest.spyOn(client.interactions, "create").mockResolvedValue({
+      id: "t", status: "completed",
+      output_text: JSON.stringify({ segments: [{ ordinal: 1, glosses: [
+        { word: "went", lemma: "go", gloss: "gitmek" }, { word: "home", lemma: "home", gloss: "ev" }] }] }),
+    } as unknown as Awaited<ReturnType<GoogleGenAI["interactions"]["create"]>>);
+    const only: SegmentWords[] = [{ ...segments[0]!, words: ["went"] }];
+
+    const result = await generateGlossesForSegmentWords(only, { client });
+
+    expect(create).toHaveBeenCalledTimes(1);
+    expect(String(create.mock.calls[0]?.[0].input)).toMatch(/^ {3}words: went$/m);
+    expect(result.glosses).toEqual([{ segmentId: segments[0]!.id, word: "went", lemma: "go", gloss: "gitmek" }]);
+    expect(result.missingCount).toBe(0);
+  });
+
+  it("istenen kelime yoksa Gemini'yi çağırmaz", async () => {
+    const client = new GoogleGenAI({ apiKey: "test" });
+    const create = jest.spyOn(client.interactions, "create");
+    await generateGlossesForSegmentWords([{ ...segments[0]!, words: [] }], { client });
+    expect(create).not.toHaveBeenCalled();
+  });
 });
