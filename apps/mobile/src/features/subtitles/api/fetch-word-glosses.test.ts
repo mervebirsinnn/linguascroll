@@ -29,12 +29,24 @@ it("eski API 404 döndürürse lemma uydurmadan eski anlamları yükler", async 
   expect(await fetchWordGlosses("video")).toEqual({ [segment]: { went: "gitti" } });
   expect(mockFetch).toHaveBeenLastCalledWith("https://api.example.test/words/glosses?videoId=video");
 });
-it("sunucu hatasında eski endpoint ile hatayı gizlemez", async () => {
+it("v2 sunucu hatasında eski altyazı anlamlarını korur", async () => {
   mockFetch.mockResolvedValueOnce({ ok: false, status: 503, statusText: "Unavailable" });
-  await expect(fetchWordGlosses("video")).rejects.toThrow("503");
-  expect(mockFetch).toHaveBeenCalledTimes(1);
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
+  expect(await fetchWordGlosses("video")).toEqual({ [segment]: { went: "gitti" } });
+  expect(mockFetch).toHaveBeenCalledTimes(2);
 });
-it("bozuk v2 cevabını kabul etmez", async () => {
+it("v2 ağ hatasında eski altyazı anlamlarını korur", async () => {
+  mockFetch.mockRejectedValueOnce(new Error("network"));
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
+  expect(await fetchWordGlosses("video")).toEqual({ [segment]: { went: "gitti" } });
+});
+it("bozuk v2 cevabında eski API'ye düşer", async () => {
   mockFetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ [segment]: { went: { gloss: "gitti" } } }) });
-  await expect(fetchWordGlosses("video")).rejects.toThrow();
+  mockFetch.mockResolvedValueOnce({ ok: true, json: async () => ({ [segment]: { went: "gitti" } }) });
+  expect(await fetchWordGlosses("video")).toEqual({ [segment]: { went: "gitti" } });
+});
+it("iki API de başarısızsa hatayı gösterir", async () => {
+  mockFetch.mockResolvedValueOnce({ ok: false, status: 503, statusText: "Unavailable" });
+  mockFetch.mockResolvedValueOnce({ ok: false, status: 502, statusText: "Bad Gateway" });
+  await expect(fetchWordGlosses("video")).rejects.toThrow("502");
 });
