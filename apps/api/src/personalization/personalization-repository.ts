@@ -1,6 +1,6 @@
 import { Inject, Injectable } from "@nestjs/common";
 import { topicSchema, type Topic } from "@linguascroll/shared-types";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { and, eq, gte, lt, sql } from "drizzle-orm";
 import { DRIZZLE_DB, type Database } from "../database/database.module";
 import { videoWatchEventsTable } from "../videos/video-watch-events.schema";
 import { videosTable } from "../videos/videos.schema";
@@ -26,8 +26,12 @@ export class PersonalizationRepository {
    * "affinity = 0" anlamına AYNI ANDA gelir — bu ayrım ayrıca DB'ye persist
    * edilmiyor, çağıran taraf (PersonalizationService) map'te "anahtar var mı"
    * kontrolüyle türetiyor.
+   *
+   * `until` (opsiyonel): yalnızca `created_at < until` olaylar sayılır. Kesintisiz akışta bir oturumun
+   * BÜTÜN partileri aynı oturum-başı anlık görüntüsüyle sıralanır; oturum içinde izlenen video affinity'yi
+   * kaydırıp sonraki partinin sırasını değiştirmesin (tekrar/atlama olmasın). Verilmezse tüm geçmiş.
    */
-  async getTopicAffinity(userId: string): Promise<Map<Topic, number>> {
+  async getTopicAffinity(userId: string, until?: Date): Promise<Map<Topic, number>> {
     const rows = await this.db
       .select({
         topic: videosTable.topic,
@@ -35,7 +39,7 @@ export class PersonalizationRepository {
       })
       .from(videoWatchEventsTable)
       .innerJoin(videosTable, eq(videoWatchEventsTable.videoId, videosTable.id))
-      .where(eq(videoWatchEventsTable.userId, userId))
+      .where(and(eq(videoWatchEventsTable.userId, userId), until ? lt(videoWatchEventsTable.createdAt, until) : undefined))
       .groupBy(videosTable.topic);
 
     const affinityByTopic = new Map<Topic, number>();
@@ -54,12 +58,12 @@ export class PersonalizationRepository {
    * (loop artefaktı watchedMs > durationMs). Tek, toplu sorgu (GROUP BY video_id) — video başına sorgu yok;
    * mevcut `video_watch_events_user_id_idx` index'i kullanılır, yeni index/migration gerekmiyor.
    */
-  async getRecentlyWatchedVideoIds(userId: string, since: Date, minWatchRatio: number): Promise<Set<string>> {
+  async getRecentlyWatchedVideoIds(userId: string, since: Date, minWatchRatio: number, until?: Date): Promise<Set<string>> {
     const rows = await this.db
       .select({ videoId: videoWatchEventsTable.videoId })
       .from(videoWatchEventsTable)
       .innerJoin(videosTable, eq(videoWatchEventsTable.videoId, videosTable.id))
-      .where(and(eq(videoWatchEventsTable.userId, userId), gte(videoWatchEventsTable.createdAt, since)))
+      .where(and(eq(videoWatchEventsTable.userId, userId), gte(videoWatchEventsTable.createdAt, since), until ? lt(videoWatchEventsTable.createdAt, until) : undefined))
       .groupBy(videoWatchEventsTable.videoId)
       .having(sql`MAX(LEAST(${videoWatchEventsTable.watchedMs}::float / ${videosTable.durationMs}, 1)) >= ${minWatchRatio}`);
 

@@ -111,6 +111,11 @@ type ServiceOverrides = {
   realPersonalization?: boolean;
   /** 2026-11-15 — `realPersonalization` ile: repository'nin "yakın zamanda en az %50 izlendi" cevabı (izlenmeyenler önce). */
   recentlyWatchedIds?: string[];
+  /**
+   * 2026-12-09 — `realPersonalization` ile: zaman damgalı izleme günlüğü (video_watch_events'in bellek-içi karşılığı).
+   * Dizi test sırasında MUTATE edilebilir; sahte repository `since <= at < until` aralığını gerçek sorgu gibi uygular.
+   */
+  watchLog?: { videoId: string; at: number }[];
   /** `false`: getFeed'e otomatik varsayılan sessionSeed EKLENMEZ (seed-zorunluluğu testleri için). */
   autoSeed?: boolean;
   /**
@@ -181,7 +186,13 @@ function makeFeedService(overrides: ServiceOverrides = {}): FeedService {
   } as unknown as QuizzesService;
 
   const personalizationService = overrides.realPersonalization
-    ? new PersonalizationService({ getTopicAffinity: () => Promise.resolve(new Map()), getRecentlyWatchedVideoIds: () => Promise.resolve(new Set(overrides.recentlyWatchedIds ?? [])) } as unknown as PersonalizationRepository)
+    ? new PersonalizationService({
+        getTopicAffinity: () => Promise.resolve(new Map()),
+        getRecentlyWatchedVideoIds: (_userId: string, since: Date, _ratio: number, until?: Date) =>
+          Promise.resolve(overrides.watchLog
+            ? new Set(overrides.watchLog.filter((e) => e.at >= since.getTime() && (!until || e.at < until.getTime())).map((e) => e.videoId))
+            : new Set(overrides.recentlyWatchedIds ?? [])),
+      } as unknown as PersonalizationRepository)
     : ({
         getPersonalizedVideos: (_userId: string, candidates: PlayableVideo[]) =>
           Promise.resolve(overrides.personalize ? overrides.personalize(candidates) : candidates),
@@ -1065,6 +1076,51 @@ describe("Premium kesintisiz akış", () => {
     }
     expect(new Set(ids).size).toBe(60);
     expect(page.items.some((i)=>i.type === "video" && i.video.category === "general")).toBe(true);
+  });
+
+  describe("oturum sırası: izlenmeyenler önce, oturum boyunca sabit (2026-12-09)", () => {
+    const CATALOG = 70;
+    const catalog = () => Array.from({ length: CATALOG }, (_, i) => makeVideo(i + 1));
+    /** Kesintisiz akışta `pages` sayfa boyunca sırayla video id'lerini toplar; `afterFirstPage` ilk sayfadan sonra çalışır. */
+    async function collectVideoIds(service: FeedService, pages: number, afterFirstPage?: (firstIds: string[]) => void): Promise<string[]> {
+      let page = await service.getFeed(TEST_USER_ID, undefined, undefined, "all", DEFAULT_TEST_SEED, true);
+      const ids = videoIds(page.items);
+      afterFirstPage?.([...ids]);
+      for (let i = 1; i < pages && page.nextCursor; i++) {
+        page = await service.getFeed(TEST_USER_ID, page.nextCursor);
+        ids.push(...videoIds(page.items));
+      }
+      return ids;
+    }
+
+    it("oturum içinde izlenen videolar sonraki partilerin sırasını kaydırmaz; tekrar ve kayıp yok", async () => {
+      const preWatched = [vId(3), vId(17), vId(40), vId(55), vId(64)];
+      const old = Date.now() - 60_000;
+      const logFor = () => preWatched.map((videoId) => ({ videoId, at: old }));
+      const options = { videos: catalog(), quizzesByVideoId: new Map<string, FeedQuiz[]>(), realPersonalization: true } as const;
+
+      // Kontrol: oturum boyunca yeni izleme olayı yok.
+      const expected = await collectVideoIds(makeFeedService({ ...options, watchLog: logFor() }), 12);
+      // Test: ilk sayfa izlenirken (oturum başından SONRA) o sayfadaki her video için olay yazılır.
+      const log = logFor();
+      const watchLog = await collectVideoIds(makeFeedService({ ...options, watchLog: log }), 12,
+        (firstIds) => { for (const videoId of firstIds) log.push({ videoId, at: Date.now() + 5 }); });
+
+      expect(watchLog).toEqual(expected);
+      const firstSeventy = expected.slice(0, CATALOG);
+      expect(new Set(firstSeventy).size).toBe(CATALOG);
+      // Oturum başında izlenmiş 5 video, izlenmeyen 65'in ardından gelir.
+      expect(new Set(firstSeventy.slice(-preWatched.length))).toEqual(new Set(preWatched));
+    });
+
+    it("hepsi izlenmişse de akış çalışır: tüm videolar karışık sırayla gelir, tekrar yok", async () => {
+      const old = Date.now() - 60_000;
+      const service = makeFeedService({ videos: catalog(), quizzesByVideoId: new Map(), realPersonalization: true,
+        watchLog: catalog().map((v) => ({ videoId: v.id, at: old })) });
+      const ids = (await collectVideoIds(service, 12)).slice(0, CATALOG);
+      expect(ids).toHaveLength(CATALOG);
+      expect(new Set(ids).size).toBe(CATALOG);
+    });
   });
 
   it("continuous istemek ücretsiz kullanıcıya sınırsız erişim açmaz", async () => {

@@ -175,5 +175,25 @@ describe("PersonalizationRepository (integration, gerçek Postgres)", () => {
 
       expect([...ids]).toEqual([mine]);
     });
+
+    it("until verilirse o andan SONRAKİ izlemeler sayılmaz (oturum-başı anlık görüntü)", async () => {
+      const userId = await createUser();
+      const before = await createVideo("travel", 1000);
+      const after = await createVideo("career", 1000);
+      const asOf = new Date(now.getTime() - 1000);
+      await db.insert(videoWatchEventsTable).values([
+        { userId, videoId: before, watchedMs: 1000, createdAt: new Date(asOf.getTime() - 500) },
+        { userId, videoId: after, watchedMs: 1000, createdAt: new Date(asOf.getTime() + 500) },
+        { userId, videoId: after, watchedMs: 1000, createdAt: asOf }, // sınır: created_at < until, yani DAHİL DEĞİL
+      ]);
+
+      const ids = await repository.getRecentlyWatchedVideoIds(userId, since, 0.5, asOf);
+      expect([...ids]).toEqual([before]);
+
+      const affinity = await repository.getTopicAffinity(userId, asOf);
+      expect([...affinity.keys()]).toEqual(["travel"]);
+      // until yoksa tüm geçmiş sayılır (eski davranış).
+      expect((await repository.getRecentlyWatchedVideoIds(userId, since, 0.5)).size).toBe(2);
+    });
   });
 });
