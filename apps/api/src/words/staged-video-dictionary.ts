@@ -2,7 +2,7 @@ import "dotenv/config";
 import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { Pool, type PoolClient } from "pg";
 import { z } from "zod";
-import { generateGlossesForVideo } from "./generate-word-glosses";
+import { generateGlossesForVideo, WordGlossError } from "./generate-word-glosses";
 import { applyDisposition, digest, readReviewedRun, requestedKeys, sourceHash, validateCompleteVideo, validateRun,
   type DictionaryRun, type DictionarySource, type VideoDictionaryArtifact } from "./staged-video-dictionary-model";
 
@@ -21,11 +21,33 @@ export async function readVideoSource(client: PoolClient, videoId: string): Prom
     segments: z.array(segmentRow).parse(segments.rows), before: z.array(glossRow).parse(before.rows) };
 }
 
-export async function stageVideo(source: DictionarySource): Promise<VideoDictionaryArtifact> {
+const RETRY_DELAYS_MS = [1500, 4000, 9000] as const;
+
+function transientGeminiFailure(error: unknown): boolean {
+  return error instanceof WordGlossError && error.message.startsWith("Gemini API çağrısı başarısız oldu:") &&
+    /\b(?:429|502|503|504)\b|high demand|fetch failed|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up|network error/iu.test(error.message);
+}
+
+/** Yalnız geçici servis/ağ hatasını birkaç kez deneriz; anlamsal ve kapsam
+ * hatasını tekrarlamak aynı yanlış çıktıyı üretir ve maliyeti artırır. */
+async function generateWithTransientRetry(source: DictionarySource, sleep: (ms: number) => Promise<void>) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await generateGlossesForVideo(source.segments, { priorGlosses: source.before }); }
+    catch (error) {
+      if (!transientGeminiFailure(error) || attempt >= RETRY_DELAYS_MS.length) throw error;
+      await sleep(RETRY_DELAYS_MS[attempt]!);
+    }
+  }
+}
+
+export async function stageVideo(source: DictionarySource,
+  options: { sleep?: (ms: number) => Promise<void> } = {}): Promise<VideoDictionaryArtifact> {
   const base = { schemaVersion: 1 as const, ...source, sourceHash: sourceHash(source), requestedCount: requestedKeys(source).size };
   try {
     if (source.language !== "en") throw new Error("English dışı video");
-    const generated = await generateGlossesForVideo(source.segments);
+    const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+    const generated = await generateWithTransientRetry(source, sleep);
+    if (generated.missingCount > 0) throw new Error(`İncelenecek eksik sözlük biçimleri: ${generated.missingWords?.join(", ") ?? generated.missingCount}`);
     return validateCompleteVideo({ ...base, status: "complete", after: generated.glosses });
   } catch (error) {
     return { ...base, status: "failed", generatedCount: 0, missingCount: base.requestedCount,

@@ -160,3 +160,42 @@ it("v2 kelime verileri kürate çok kelimeli ifadeyi parçalamaz", () => {
   expect(spans.find(span => span.word)?.word).toBe(phrase);
   expect(spans.some(span => span.gloss)).toBe(false);
 });
+
+it("kalıp fiilin parçalarını tek dokunma alanında birleştirir; kayıt anahtarı ilk kelime kalır", () => {
+  const spans = buildSubtitleSpans("She gave it up.", [], {
+    gave: { lemma: "give up", gloss: "vazgeçmek" }, up: { lemma: "give up", gloss: "vazgeçmek" },
+  });
+  expect(spans).toEqual([
+    { text: "She ", word: null },
+    { text: "gave it up", word: null, lemma: "give up", gloss: "vazgeçmek", sourceWord: "gave" },
+    { text: ".", word: null },
+  ]);
+});
+
+it("üç kelimeli kalıbı birleştirir; araya noktalama girerse kalıp oluşturmaz", () => {
+  expect(buildSubtitleSpans("We took a flight.", [], { took: { lemma: "take a flight", gloss: "uçağa binmek" } })[1])
+    .toEqual({ text: "took a flight", word: null, lemma: "take a flight", gloss: "uçağa binmek", sourceWord: "took" });
+  const punctuated = buildSubtitleSpans("She gave, up.", [], { gave: { lemma: "give up", gloss: "vazgeçmek" } });
+  expect(punctuated.some((span) => span.text === "gave, up")).toBe(false);
+});
+
+it("ilgisiz uzak sözcükleri kalıp saymaz ve aradaki kürate zamir kalıbı bölmez", () => {
+  const distant = buildSubtitleSpans("She gave her lunch then ran up.", [], {
+    gave: { lemma: "give up", gloss: "vazgeçmek" },
+  });
+  expect(distant.some((span) => span.sourceWord === "gave")).toBe(false);
+  const pronoun = makeItem("pronoun", "it", "o");
+  const spans = buildSubtitleSpans("She gave it up.", [pronoun], {
+    gave: { lemma: "give up", gloss: "vazgeçmek" },
+  });
+  expect(spans.some((span) => span.word === pronoun)).toBe(false);
+  expect(spans.find((span) => span.sourceWord === "gave")?.text).toBe("gave it up");
+});
+
+it("ayrılmış isim nesnesini yalnız kalıbın son parçası aynı kaydı doğrularsa birleştirir", () => {
+  const head = { lemma: "give up", gloss: "vazgeçmek" };
+  expect(buildSubtitleSpans("She gave the job up.", [], { gave: head, up: head })
+    .find((span) => span.sourceWord === "gave")?.text).toBe("gave the job up");
+  expect(buildSubtitleSpans("She gave the job up.", [], { gave: head })
+    .some((span) => span.sourceWord === "gave")).toBe(false);
+});

@@ -75,7 +75,7 @@ export function SubtitleOverlay({
             <Text
               key={index}
               style={styles.glossWord}
-              onPress={(event) => { event.stopPropagation(); onPressGloss(span.text, span.gloss!, span.lemma); }}
+              onPress={(event) => { event.stopPropagation(); onPressGloss(span.sourceWord ?? span.text, span.gloss!, span.lemma); }}
             >
               {span.text}
             </Text>
