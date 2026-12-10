@@ -33,6 +33,13 @@ describe("feed-cursor encode/decode roundtrip", () => {
     expect(decodeFeedCursor(cursor, SECRET)).toEqual(payload);
   });
 
+  it("watchedAsOf (oturum-başı anlık görüntü) roundtrip'te korunur; opsiyoneldir (eski cursor'lar geçerli kalır)", () => {
+    const withSnapshot = makePayload({ watchedAsOf: 1_796_000_000_000 });
+    expect(decodeFeedCursor(encodeFeedCursor(withSnapshot, SECRET), SECRET)).toEqual(withSnapshot);
+    const legacy = makePayload();
+    expect(decodeFeedCursor(encodeFeedCursor(legacy, SECRET), SECRET)).not.toHaveProperty("watchedAsOf");
+  });
+
   it("MAX_SESSION_FEED_ITEMS ile TAM dolu, legitimate bir plan roundtrip'i başarılı olur", () => {
     const payload = makePayload({ plan: makePlan(MAX_SESSION_FEED_ITEMS), position: MAX_SESSION_FEED_ITEMS });
     const cursor = encodeFeedCursor(payload, SECRET);

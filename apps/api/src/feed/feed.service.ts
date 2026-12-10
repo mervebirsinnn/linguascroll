@@ -51,7 +51,9 @@ const PAGE_SIZE = 12;
  * yorum VE feed-cursor.ts'teki sabit BİRLİKTE elle güncellenmeli.
  */
 const MAX_SESSION_VIDEOS = 27;
-type ContinuousContext = { continuous?: boolean; preferences?: FeedPreferences; scopedCount?: number };
+/** `watchedAsOf`: oturumun başladığı an (ms). Cursor'da taşınır; her parti izleme geçmişini bu ana sabitlenmiş
+ * okur, böylece oturum içinde izlenen bir video sonraki partinin sırasını kaydırıp tekrar/atlama üretmez. */
+type ContinuousContext = { continuous?: boolean; preferences?: FeedPreferences; scopedCount?: number; watchedAsOf?: number };
 
 /**
  * FeedController
@@ -126,11 +128,13 @@ export class FeedService {
     // Kategori boşsa bütün (ana) katalogdan beslenir; izole kategori (Cabin Crew) ana akış içeriğiyle DOLDURULMAZ.
     if (continuous && allowance.unlimited && videos.length === 0 && scope !== "all" && !isIsolatedScope(scope)) videos = await this.videosService.getVideoFeed(MAIN_FEED_CATALOG_FILTER);
     const candidates = allowance.unlimited ? videos : videos.filter((v) => allowance.grantedVideoIds.has(v.id));
-    const personalizedVideos = await this.personalizationService.getPersonalizedVideos(userId, candidates, scope, preference, sessionSeed);
+    // Oturum başı anlık görüntü: bu an cursor'a yazılır, sonraki partiler aynı geçmişle aynı sırayı yeniden üretir.
+    const watchedAsOf = Date.now();
+    const personalizedVideos = await this.personalizationService.getPersonalizedVideos(userId, candidates, scope, preference, sessionSeed, new Date(watchedAsOf));
     const boundedVideos = personalizedVideos.slice(0, MAX_SESSION_VIDEOS);
 
     const plan = await this.composePlan(boundedVideos);
-    return this.buildPage(userId, platform, plan, 0, scope, sessionSeed, { continuous, preferences: preference, scopedCount: scope === "all" ? undefined : boundedVideos.length });
+    return this.buildPage(userId, platform, plan, 0, scope, sessionSeed, { continuous, preferences: preference, scopedCount: scope === "all" ? undefined : boundedVideos.length, watchedAsOf });
   }
 
   private async composePlan(videos: PlayableVideo[]): Promise<FeedPlanItemRef[]> {
@@ -142,14 +146,14 @@ export class FeedService {
 
   /** Son parti dışındaki içerikler önce gelir; katalog tükendiğinde tekrar oynatım yapılır.
    * Cursor planı daima bounded kalır. Kategori bitince bütün katalogdan beslenir. */
-  private async nextContinuousPlan(userId: string, previous: FeedPlanItemRef[], scope: FeedScope, seed: string, preferences?: FeedPreferences, scopedCount = 0): Promise<{plan: FeedPlanItemRef[]; scopedCount: number}> {
+  private async nextContinuousPlan(userId: string, previous: FeedPlanItemRef[], scope: FeedScope, seed: string, preferences?: FeedPreferences, scopedCount = 0, watchedAsOf?: number): Promise<{plan: FeedPlanItemRef[]; scopedCount: number}> {
     // İzole kategori yalnızca kendi içeriğinden, diğer her scope izole kategoriler HARİÇ katalogdan beslenir.
     const catalog = await this.videosService.getVideoFeed(isIsolatedScope(scope) ? { category: scope as ContentCategory } : MAIN_FEED_CATALOG_FILTER);
     const recent = new Set(previous.filter((i) => i.type === "video").map((i) => i.id));
     const scoped = scope === "all" ? [] : catalog.filter((v) => v.category === scope);
     const remaining = Math.max(0, scoped.length - scopedCount);
     const pool = remaining > 0 ? scoped : catalog;
-    const ranked = await this.personalizationService.getPersonalizedVideos(userId, pool, scope, preferences, seed);
+    const ranked = await this.personalizationService.getPersonalizedVideos(userId, pool, scope, preferences, seed, watchedAsOf === undefined ? undefined : new Date(watchedAsOf));
     // Son videonun ardından döndürmek küçük katalogda anlık tekrarı, büyük
     // katalogda yalnızca ilk yüksek skorlu partiler arasında dönüp kalmayı önler.
     const lastVideo = previous.filter((i) => i.type === "video").at(-1)?.id;
@@ -191,7 +195,7 @@ export class FeedService {
     if (sessionSeed !== undefined && sessionSeed !== payload.sessionSeed) {
       throw new BadRequestException("Cursor, bu sessionSeed'e ait değil");
     }
-    return this.buildPage(userId, platform, payload.plan, payload.position, scope, payload.sessionSeed, { continuous: payload.continuous, preferences: payload.preferences, scopedCount: payload.scopedCount });
+    return this.buildPage(userId, platform, payload.plan, payload.position, scope, payload.sessionSeed, { continuous: payload.continuous, preferences: payload.preferences, scopedCount: payload.scopedCount, watchedAsOf: payload.watchedAsOf });
   }
 
   /**
@@ -251,7 +255,7 @@ export class FeedService {
       const allowance = await this.subscriptionsService.getFeedAllowance(userId, platform, [], scope);
       if (allowance.unlimited) {
         const nextSeed = sessionSeed;
-        const nextPlan = await this.nextContinuousPlan(userId, plan, scope, nextSeed, context.preferences, context.scopedCount);
+        const nextPlan = await this.nextContinuousPlan(userId, plan, scope, nextSeed, context.preferences, context.scopedCount, context.watchedAsOf);
         if (nextPlan.plan.length) nextCursor = encodeFeedCursor({ v: FEED_CURSOR_VERSION, userId, scope, sessionSeed: nextSeed, plan: nextPlan.plan, position: 0, ...context, scopedCount: nextPlan.scopedCount }, this.cursorSecret);
       }
     }

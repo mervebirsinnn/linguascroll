@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
+import { AppState, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
 import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import type {
@@ -8,6 +8,7 @@ import type {
   VideoVocabularyItem,
 } from "@linguascroll/shared-types";
 import { recordVideoWatchEvent } from "../api/record-video-watch-event";
+import { endWatchExposure, flushWatchExposure } from "../watch-exposure";
 import { ExplanationSheet } from "../../subtitles/ExplanationSheet";
 import { SubtitleOverlay } from "../../subtitles/SubtitleOverlay";
 import { useActiveSubtitle } from "../../subtitles/use-active-subtitle";
@@ -273,18 +274,31 @@ export function VideoFeedItem({
     // henüz kapanmamış olabilir) burada wall-clock ile kapatılıyor, ardından
     // toplam watchedMs tek bir event olarak raporlanıyor. isActive === false iken
     // kurulan run'ların cleanup'ı hiçbir şey yapmaz (o exposure zaten yok).
+    // 2026-12-09 — arka plana geçiş: kullanıcı videoyu izleyip uygulamayı O VİDEODAYKEN kapatırsa cleanup
+    // (kaydırma/unmount) hiç çalışmaz ve olay kaybolurdu; sunucu videoyu "izlenmedi" sayıp yeni açılışta yine
+    // öne alırdı. Bu yüzden `background`'a geçerken o ana kadarki süre de gönderilir (flush: birikim sıfırlanır,
+    // açık segment 'şimdi'ye kayar; sonradan gelen kaydırma olayı aynı süreyi iki kez saymaz). Yalnız
+    // `background` (iOS `inactive` bildirim/kontrol merkezi gibi geçici durumlarda da tetiklenir: olayı gereksiz bölerdi).
+    const appStateSubscription = isActive
+      ? AppState.addEventListener("change", (next) => {
+          if (next !== "background") return;
+          const flushed = flushWatchExposure({ accumulatedMs: accumulatedMsRef.current, playingSince: playingSinceRef.current }, Date.now());
+          accumulatedMsRef.current = flushed.next.accumulatedMs;
+          playingSinceRef.current = flushed.next.playingSince;
+          if (flushed.watchedMs > 0) recordVideoWatchEvent(video.id, flushed.watchedMs).catch(() => {});
+        })
+      : null;
+
     return () => {
+      appStateSubscription?.remove();
       if (!isActive) {
         return;
       }
-      if (playingSinceRef.current !== null) {
-        accumulatedMsRef.current += Date.now() - playingSinceRef.current;
-        playingSinceRef.current = null;
-      }
-      const watchedMs = accumulatedMsRef.current;
-      accumulatedMsRef.current = 0;
-      if (watchedMs > 0) {
-        recordVideoWatchEvent(video.id, watchedMs).catch(() => {
+      const ended = endWatchExposure({ accumulatedMs: accumulatedMsRef.current, playingSince: playingSinceRef.current }, Date.now());
+      accumulatedMsRef.current = ended.next.accumulatedMs;
+      playingSinceRef.current = ended.next.playingSince;
+      if (ended.watchedMs > 0) {
+        recordVideoWatchEvent(video.id, ended.watchedMs).catch(() => {
           // Chunk 5'teki quiz-answer hata davranışıyla aynı minimalist tutum:
           // ayrı bir retry/hata UI'ı yok, sessizce yutuluyor.
         });

@@ -74,6 +74,7 @@ export class PersonalizationService {
     scope: FeedScope,
     preference?: FeedPreferences,
     sessionSeed?: string,
+    watchedAsOf?: Date,
   ): Promise<PlayableVideo[]> {
     // KAPSAM: bu sıralama YENİ bir session'ın planı için geçerli (cursor'suz istek). Kesintisiz akışta
     // (FeedService.nextContinuousPlan) sıralama yine buradan gelir ama ardından son videoya göre
@@ -83,9 +84,15 @@ export class PersonalizationService {
     // 2026-11-15 — iki okuma PARALEL (aynı kullanıcının iki bağımsız aggregate'i; sıralı await session
     // başlangıcına gereksiz bir round-trip eklerdi). "İzlenmeyenler önce" en SONDA, sıralamanın kendisine
     // dokunmadan uygulanır (bkz. prioritizeUnwatched) — cold-start cache'i bu yüzden kişiye özel veri tutmaz.
+    //
+    // `watchedAsOf` (2026-12-09): oturumun başladığı an. Verilirse HEM affinity HEM "izlendi" kümesi yalnızca
+    // bu andan ÖNCEKİ olaylarla hesaplanır; böylece aynı oturumun sonraki partileri (nextContinuousPlan) aynı
+    // toplam sırayı yeniden üretir ve oturum içinde izlenen videolar sırayı kaydırmaz. Verilmezse (eski
+    // cursor'lar) önceki davranış: şimdiki zamana göre.
+    const watchedWindowEnd = watchedAsOf?.getTime() ?? Date.now();
     const [affinityByTopic, recentlyWatchedIds] = await Promise.all([
-      this.personalizationRepository.getTopicAffinity(userId),
-      this.personalizationRepository.getRecentlyWatchedVideoIds(userId, new Date(Date.now() - RECENTLY_WATCHED_WINDOW_MS), RECENTLY_WATCHED_MIN_RATIO),
+      this.personalizationRepository.getTopicAffinity(userId, watchedAsOf),
+      this.personalizationRepository.getRecentlyWatchedVideoIds(userId, new Date(watchedWindowEnd - RECENTLY_WATCHED_WINDOW_MS), RECENTLY_WATCHED_MIN_RATIO, watchedAsOf),
     ]);
     const tieBreakKey = sessionSeed ? (video: PlayableVideo) => deterministicTieBreak(sessionSeed, scope, userId, video.id) : undefined;
 
