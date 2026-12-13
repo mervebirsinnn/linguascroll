@@ -19,6 +19,7 @@ anlamın görünmesi için kullanılan, **üretime yazmadan önce her adımı do
 |---|---|
 | `generate-word-glosses.ts` | Üretici ve doğrulayıcı. `generateGlossesForSegmentWords` yalnız verilen kelimeleri ister; `knownGlossError` bilinen hata sınıflarını eler. |
 | `gloss-review-pipeline.ts` | Toplu plan (`planGenerationBatches`), hakem (`judgeGlossRows`), karar (`decideRow`), kota tespiti (`detectQuotaExhaustion`). |
+| `run-gloss-review.ts` | Salt okunur DB taraması, toplu Gemini üretimi ve hakemi, atomik checkpoint, kota sonunda durma; tamamlandığında verified ve held dosyaları. |
 | `apply-verified-glosses.ts` | Yalnız `verified` satırları yazar: ekler veya beklenen eski değeri taşıyan satırı günceller, **silmez**. |
 | `reconcile-saved-dictionary.ts` | Kayıtlı kelimeleri (`words`) yerinde günceller; `word_id` korunduğu için tekrar geçmişi bozulmaz. |
 
@@ -29,6 +30,9 @@ Hakem `fix` veya `unsure` derse, ya da kural hatası varsa satır `held` olur ve
 uygulanmaz**; insan incelemesine kalır.
 
 ## Yazma adımları (her biri geri alınabilir)
+
+İnceleme üretimi: `pnpm words:review-glosses --checkpoint <kalıcı-yol> --verified-out <yeni-verified.json> --held-out <yeni-held.json> --max-batches 1`.
+Her çalıştırma en fazla bir batch işler; aynı checkpoint ile sürdürülür. Üretim ve hakem Gemini kotasından ayrı ayrı istek kullanır. Verified/held dosyaları yalnız bütün batch'ler tamamlanınca oluşturulur; held satırlar insan tarafından incelenmeden uygulanmaz.
 
 1. Yedek: `pg_dump --format=custom` (SHA-256 kaydedilir).
 2. Dry-run (salt okunur, `REPEATABLE READ`): `node dist/words/apply-verified-glosses.js --file verified-rows.json --reviewed-rows-sha256 <sha>`
