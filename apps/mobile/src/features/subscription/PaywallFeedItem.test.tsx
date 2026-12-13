@@ -76,6 +76,15 @@ beforeEach(() => {
 });
 
 describe("PaywallFeedItem", () => {
+  it("Gramer Pratiği için aboneliği açıklar ve ilgisiz ücretsiz video butonunu göstermez", async () => {
+    mockFetchPackages.mockResolvedValueOnce([annual]);
+    await render(<PaywallFeedItem height={800} width={400} userId={USER_ID} account={LINKED} onUnlocked={jest.fn()} reason="grammar" />);
+    expect(screen.getByText("GRAMER PRATİĞİ · PREMIUM")).toBeTruthy();
+    expect(screen.getByText(/Gramer Pratiği abonelikle açılır/)).toBeTruthy();
+    expect(screen.queryByText("Ücretsiz videoları tekrar izle")).toBeNull();
+    expect(await screen.findByText("7 gün ücretsiz dene")).toBeTruthy();
+  });
+
   it("ücretsiz seçkiyi yeniden açmak satın alma başlatmaz", async () => {
     const replay = jest.fn();
     await render(<PaywallFeedItem height={800} width={400} userId={USER_ID} account={LINKED} onUnlocked={jest.fn()} onReplayFreeVideos={replay} />);
