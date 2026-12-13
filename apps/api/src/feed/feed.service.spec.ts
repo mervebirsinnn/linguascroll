@@ -703,6 +703,19 @@ describe("FeedService.getFeed — quiz placement invariant (video → segment �
 
 
 describe("Feed ücretsiz seçki — scope'lar arasında ortak 10 video", () => {
+  it("Gramer Pratiği doluysa ücretsiz kullanıcıya boş ekran yerine Premium gösterir", async () => {
+    const videos = [{ ...makeVideo(1), category: "cabincrew" as const }];
+    const service = makeFeedService({ videos, freeQuota: { grantedVideoIds: [] }, quizzesByVideoId: new Map() });
+    const page = await service.getFeed(TEST_USER_ID, undefined, undefined, "cabincrew");
+    expect(page).toEqual({ items: [{ type: "paywall" }], nextCursor: null });
+  });
+
+  it("Gramer Pratiği kataloğu boşsa abonelik ekranı göstermez", async () => {
+    const service = makeFeedService({ videos: [], freeQuota: { grantedVideoIds: [] }, quizzesByVideoId: new Map() });
+    const page = await service.getFeed(TEST_USER_ID, undefined, undefined, "cabincrew");
+    expect(page).toEqual({ items: [], nextCursor: null });
+  });
+
   it("önceki tüketimden bağımsız tam 10 video ve ardından Premium döner", async () => {
     const service = makeFeedService({ freeQuota: { grantedVideoIds: ["old1", "old2", "old3"] } });
     const first = await service.getFeed(TEST_USER_ID);
