@@ -128,6 +128,11 @@ export class FeedService {
     // Kategori boşsa bütün (ana) katalogdan beslenir; izole kategori (Cabin Crew) ana akış içeriğiyle DOLDURULMAZ.
     if (continuous && allowance.unlimited && videos.length === 0 && scope !== "all" && !isIsolatedScope(scope)) videos = await this.videosService.getVideoFeed(MAIN_FEED_CATALOG_FILTER);
     const candidates = allowance.unlimited ? videos : videos.filter((v) => allowance.grantedVideoIds.has(v.id));
+    // Gramer Pratiği ücretsiz seçkinin dışında: katalog doluyken erişim yoksa boş akış
+    // yerine Premium göster. Gerçekten hiç video yoksa boş durum korunur.
+    if (isIsolatedScope(scope) && videos.length > 0 && candidates.length === 0 && !allowance.unlimited) {
+      return feedPageSchema.parse({ items: [{ type: "paywall" }], nextCursor: null });
+    }
     // Oturum başı anlık görüntü: bu an cursor'a yazılır, sonraki partiler aynı geçmişle aynı sırayı yeniden üretir.
     const watchedAsOf = Date.now();
     const personalizedVideos = await this.personalizationService.getPersonalizedVideos(userId, candidates, scope, preference, sessionSeed, new Date(watchedAsOf));
