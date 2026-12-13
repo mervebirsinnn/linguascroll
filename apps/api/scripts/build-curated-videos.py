@@ -94,7 +94,7 @@ def main() -> None:
                 "-filter_complex", filter_complex,
                 "-map", "[v]", "-map", "0:a",
                 "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "96k",
+                "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
                 "-shortest", str(out_mp4),
             ],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,

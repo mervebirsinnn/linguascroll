@@ -27,3 +27,13 @@ test('If-Match önkoşulu başarısızsa 304 yerine 412 döner',async()=>{
   const {body,...withoutBody}=object;
   assert.equal((await worker.fetch(new Request(await signed(),{headers:{'if-match':'different'}}),{MEDIA_BUCKET:{get:async()=>withoutBody},MEDIA_URL_SIGNING_SECRET:secret})).status,412);
 });
+
+test('MP4 son baytlarını isteyen iOS Range yanıtı doğru aralığı bildirir',async()=>{
+  const suffixObject={...object,body:'deo',range:{suffix:3}};
+  const response=await worker.fetch(new Request(await signed(),{headers:{range:'bytes=-3'}}),
+    {MEDIA_BUCKET:{get:async()=>suffixObject},MEDIA_URL_SIGNING_SECRET:secret});
+  assert.equal(response.status,206);
+  assert.equal(response.headers.get('content-range'),'bytes 2-4/5');
+  assert.equal(response.headers.get('content-length'),'3');
+  assert.equal(await response.text(),'deo');
+});

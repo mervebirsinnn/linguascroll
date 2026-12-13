@@ -103,9 +103,14 @@ export default {
     }
     const range = object.range;
     if (range) {
-      const offset = "offset" in range && range.offset !== undefined ? range.offset : 0;
-      const length =
-        "length" in range && range.length !== undefined ? range.length : object.size - offset;
+      // iOS, MP4 metadata'sı sondaysa `Range: bytes=-N` ister. R2 bu isteği
+      // `{ suffix: N }` olarak döndürür; onu 0'dan başlayan tam dosya gibi
+      // etiketlemek bozuk bir 206 yanıtı üretir ve oynatıcı 0:00'da bekler.
+      const suffixLength = "suffix" in range ? Math.min(range.suffix, object.size) : undefined;
+      const offset = suffixLength !== undefined ? object.size - suffixLength
+        : "offset" in range && range.offset !== undefined ? range.offset : 0;
+      const length = suffixLength !== undefined ? suffixLength
+        : "length" in range && range.length !== undefined ? range.length : object.size - offset;
       const end = offset + length - 1;
       headers.set("content-range", `bytes ${offset}-${end}/${object.size}`);
       headers.set("content-length", String(length));
