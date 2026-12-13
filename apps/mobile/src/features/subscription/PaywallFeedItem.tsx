@@ -18,7 +18,7 @@ type PaywallFeedItemProps = {
   /** Abonelik BACKEND'de doğrulandığında çağrılır — parent feed'i yeniler (bkz. use-paywall.ts). */
   onUnlocked: () => void;
   onReplayFreeVideos?: () => void;
-  reason?: "quota" | "upgrade";
+  reason?: "quota" | "upgrade" | "grammar";
   scrollable?: boolean;
 };
 
@@ -54,9 +54,9 @@ function PaywallContent({ height, width, userId, account, onUnlocked, onReplayFr
         <Image source={brandMarkImage} style={styles.brand} accessibilityLabel="Looplish" />
         <Text style={styles.wordmark}>Looplish <Text style={styles.premiumLabel}>PREMIUM</Text></Text>
       </View>
-      <Text accessibilityRole="header" style={[styles.title, compact && !scrollable && styles.titleCompact]}>Biraz merak.
-Sınırsız öğrenme.</Text>
-      <Text style={styles.subtitle}>{reason === "quota" ? "Bu akıştaki 10 ücretsiz videoyu tekrar izleyebilirsin. Daha fazlası için Premium’a geç." : "Tüm videolar ve quiz’lerle öğrenmeye devam et."}</Text>
+      {reason === "grammar" && <View style={styles.grammarBadge}><Text style={styles.grammarBadgeIcon}>✦</Text><Text style={styles.grammarBadgeText}>GRAMER PRATİĞİ · PREMIUM</Text></View>}
+      <Text accessibilityRole="header" style={[styles.title, compact && !scrollable && styles.titleCompact]}>{reason === "grammar" ? "Grameri izleme.\nPratikle öğren." : "Biraz merak.\nSınırsız öğrenme."}</Text>
+      <Text style={styles.subtitle}>{reason === "grammar" ? "Gramer Pratiği abonelikle açılır. Kısa videolar ve sorularla öğrendiklerini hemen kullan." : reason === "quota" ? "Bu akıştaki 10 ücretsiz videoyu tekrar izleyebilirsin. Daha fazlası için Premium’a geç." : "Tüm videolar ve quiz’lerle öğrenmeye devam et."}</Text>
 
       {reason === "quota" && onReplayFreeVideos && <Pressable accessibilityRole="button" onPress={onReplayFreeVideos} style={{ minHeight: 44, justifyContent: "center" }}><Text style={styles.restoreText}>Ücretsiz videoları tekrar izle</Text></Pressable>}
       {!scrollable && <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center" }}><Text style={styles.restoreText}>Planlar ve tüm koşullar</Text></Pressable>}
@@ -70,7 +70,7 @@ Sınırsız öğrenme.</Text>
       {state.status === "ready" && (
         <>
           <View style={styles.benefits}>
-            <Text style={styles.benefit}>✓  Sınırsız video ve quiz</Text>
+            <Text style={styles.benefit}>{reason === "grammar" ? "✓  Gramer videoları ve pratik soruları" : "✓  Sınırsız video ve quiz"}</Text>
             <Text style={styles.benefit}>✓  Tüm seviyeler ve konular açık</Text>
           </View>
 
@@ -193,6 +193,9 @@ const styles = StyleSheet.create({
   brandRow: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 6 },
   wordmark: { color: "#eeeaf5", fontSize: 19, fontWeight: "700" },
   premiumLabel: { color: "#c8b5ff", fontSize: 11, fontWeight: "700", letterSpacing: 1.4 },
+  grammarBadge: { flexDirection: "row", alignItems: "center", gap: 7, backgroundColor: "#302047", borderColor: "#7951b3", borderWidth: 1, borderRadius: 999, paddingHorizontal: 13, paddingVertical: 7 },
+  grammarBadgeIcon: { color: "#e9c9ff", fontSize: 17, fontWeight: "800" },
+  grammarBadgeText: { color: "#e9c9ff", fontSize: 10, fontWeight: "800", letterSpacing: 1.2 },
   loading: { alignSelf: "stretch", padding: 24, borderRadius: 18, backgroundColor: "#1b1724", alignItems: "center", gap: 12 },
   sectionLabel: { alignSelf: "flex-start", color: "#b4a8c6", fontSize: 10, fontWeight: "700", letterSpacing: 1.5, marginTop: 8 },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: "#6c5e80", alignItems: "center", justifyContent: "center", marginRight: 12 },
