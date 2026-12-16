@@ -1,10 +1,10 @@
 import { BadRequestException, NotFoundException } from "@nestjs/common";
-import type { ConfigService } from "@nestjs/config";
-import type { PlayableVideo } from "@linguascroll/shared-types";
+import { ConfigService } from "@nestjs/config";
+import type { PlayableVideo, SubscriptionDetails } from "@linguascroll/shared-types";
 import type { UsersService } from "../users/users.service";
 import type { VideosService } from "../videos/videos.service";
 import type { FreeGrantResult, FreeVideoGrantsRepository } from "./free-video-grants-repository";
-import type { RevenueCatClient } from "./revenue-cat-client";
+import { NO_SUBSCRIPTION, parseSubscription, RevenueCatClient } from "./revenue-cat-client";
 import { FREE_VIDEO_CAP, SubscriptionsService } from "./subscriptions.service";
 
 const USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -34,6 +34,16 @@ function makeLedger(initialGranted: string[] = []) {
   return { repository, granted, tryGrantCalls };
 }
 
+function makeConfig(gateEnabled: boolean, gatePlatforms?: string): ConfigService {
+  const config = new ConfigService();
+  jest.spyOn(config, "get").mockImplementation((key) => {
+    if (key === "SUBSCRIPTION_GATE_ENABLED") return String(gateEnabled);
+    if (key === "SUBSCRIPTION_GATE_PLATFORMS") return gatePlatforms;
+    return undefined;
+  });
+  return config;
+}
+
 function makeService(overrides: {
   isSubscribed?: boolean | (() => boolean);
   gateEnabled?: boolean;
@@ -42,6 +52,7 @@ function makeService(overrides: {
   ledger?: ReturnType<typeof makeLedger>;
   onCheckEntitlement?: () => void;
   gatePlatforms?: string;
+  readSubscription?: () => Promise<SubscriptionDetails>;
 } = {}) {
   const ledger = overrides.ledger ?? makeLedger();
   const videosService = {
@@ -50,18 +61,15 @@ function makeService(overrides: {
       Promise.resolve(overrides.videoExists === false ? null : ({ id, playbackUrl: PLAYBACK_URL } as unknown as PlayableVideo)),
   } as unknown as VideosService;
   const usersService = { userExists: () => Promise.resolve(overrides.userExists ?? true) } as unknown as UsersService;
-  const revenueCatClient = {
-    readSubscription: async () => ({ active: typeof overrides.isSubscribed === "function" ? overrides.isSubscribed() : overrides.isSubscribed ?? false, expiresAt: null }),
-    checkEntitlement: () => {
-      overrides.onCheckEntitlement?.();
-      const value = overrides.isSubscribed;
-      return Promise.resolve(typeof value === "function" ? value() : (value ?? false));
-    },
-  } as unknown as RevenueCatClient;
-  const configService = {
-    get: (key: string) =>
-      key === "SUBSCRIPTION_GATE_ENABLED" ? String(overrides.gateEnabled ?? true) : key === "SUBSCRIPTION_GATE_PLATFORMS" ? overrides.gatePlatforms : undefined,
-  } as unknown as ConfigService;
+  const configService = makeConfig(overrides.gateEnabled ?? true, overrides.gatePlatforms);
+  const revenueCatClient = new RevenueCatClient(configService);
+  jest.spyOn(revenueCatClient, "readSubscription").mockImplementation(async () => {
+    overrides.onCheckEntitlement?.();
+    if (overrides.readSubscription) return overrides.readSubscription();
+    const value = overrides.isSubscribed;
+    const active = typeof value === "function" ? value() : (value ?? false);
+    return { ...NO_SUBSCRIPTION, active };
+  });
 
   return { service: new SubscriptionsService(videosService, usersService, ledger.repository, revenueCatClient, configService), ledger };
 }
@@ -170,12 +178,15 @@ describe("SubscriptionsService.getFeedAllowance — izole kategori (Cabin Crew)"
         return videoIds(15).map((id) => ({ id, playbackUrl: PLAYBACK_URL }));
       },
     } as unknown as VideosService;
+    const configService = makeConfig(true);
+    const revenueCatClient = new RevenueCatClient(configService);
+    jest.spyOn(revenueCatClient, "readSubscription").mockResolvedValue(NO_SUBSCRIPTION);
     const service = new SubscriptionsService(
       videosService,
       { userExists: () => Promise.resolve(true) } as unknown as UsersService,
       makeLedger().repository,
-      { checkEntitlement: () => Promise.resolve(false) } as unknown as RevenueCatClient,
-      { get: (key: string) => (key === "SUBSCRIPTION_GATE_ENABLED" ? "true" : undefined) } as unknown as ConfigService,
+      revenueCatClient,
+      configService,
     );
     await service.getFeedAllowance(USER_ID, null, ["v1"]);
     expect(filters).toEqual([{ excludeCategories: ["cabincrew"] }]);
@@ -183,6 +194,63 @@ describe("SubscriptionsService.getFeedAllowance — izole kategori (Cabin Crew)"
 });
 
 describe("SubscriptionsService abonelik önbelleği", () => {
+  it("yenilemesi iptal edilen abonenin erişimi, önbellekteyken bile tam bitiş anında kapanır", async () => {
+    const expiresAt = "2026-12-16T12:00:00.000Z";
+    const expiry = Date.parse(expiresAt);
+    const clock = jest.spyOn(Date, "now").mockReturnValue(expiry - 1_000);
+    const readSubscription = jest.fn(async () => parseSubscription({
+      subscriber: {
+        entitlements: { premium: { expires_date: expiresAt, product_identifier: "monthly" } },
+        subscriptions: { monthly: { unsubscribe_detected_at: "2026-12-01T12:00:00.000Z", period_type: "normal" } },
+      },
+    }, "premium"));
+    const ledger = makeLedger(videoIds(FREE_VIDEO_CAP));
+    const { service } = makeService({ gateEnabled: false, gatePlatforms: "ios", ledger, readSubscription });
+
+    try {
+      expect(await service.requestPlaybackAccess(USER_ID, "ios", "v11")).toEqual({ status: "granted", playbackUrl: PLAYBACK_URL });
+      clock.mockReturnValue(expiry - 1);
+      expect(await service.hasFullAccess(USER_ID, "ios")).toBe(true);
+      expect(readSubscription).toHaveBeenCalledTimes(1);
+      expect(ledger.tryGrantCalls).toEqual([]);
+
+      clock.mockReturnValue(expiry);
+      expect(await service.requestPlaybackAccess(USER_ID, "ios", "v11")).toEqual({ status: "paywall" });
+      expect(await service.hasFullAccess(USER_ID, "ios")).toBe(false);
+      expect(readSubscription).toHaveBeenCalledTimes(2);
+      expect(ledger.granted.size).toBe(FREE_VIDEO_CAP);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
+  it("RevenueCat erişilemediğinde Premium açılmaz ve kısa süre tekrar sorgulanmaz", async () => {
+    const readSubscription = jest.fn().mockRejectedValue(new Error("RevenueCat unavailable"));
+    const { service } = makeService({ readSubscription });
+
+    expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+    expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+    expect(readSubscription).toHaveBeenCalledTimes(1);
+  });
+
+  it("RevenueCat yanıtı işlenirken süre dolarsa yeni Premium erişimi açılmaz", async () => {
+    const expiresAt = "2026-12-16T12:00:00.000Z";
+    const expiry = Date.parse(expiresAt);
+    const clock = jest.spyOn(Date, "now").mockReturnValue(expiry - 1);
+    const { service } = makeService({
+      readSubscription: async () => {
+        clock.mockReturnValue(expiry);
+        return { ...NO_SUBSCRIPTION, active: true, expiresAt, renewal: "cancelled" };
+      },
+    });
+
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+
   it("'abone değil' kısa süre önbelleklenir: art arda isteklerde RevenueCat'e tekrar gidilmez", async () => {
     let checks = 0;
     const { service } = makeService({ isSubscribed: false, onCheckEntitlement: () => checks++ });
