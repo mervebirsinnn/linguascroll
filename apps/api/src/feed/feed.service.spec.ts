@@ -6,7 +6,7 @@ import type { PersonalizationRepository } from "../personalization/personalizati
 import { PersonalizationService } from "../personalization/personalization.service";
 import type { QuizzesService } from "../quizzes/quizzes.service";
 import type { FreeVideoGrantsRepository } from "../subscriptions/free-video-grants-repository";
-import type { RevenueCatClient } from "../subscriptions/revenue-cat-client";
+import { NO_SUBSCRIPTION, type RevenueCatClient } from "../subscriptions/revenue-cat-client";
 import { SubscriptionsService } from "../subscriptions/subscriptions.service";
 import type { UsersService } from "../users/users.service";
 import type { VideosService } from "../videos/videos.service";
@@ -234,7 +234,7 @@ function makeQuotaSubscriptionsService(grantedVideoIds: string[], usersService: 
     getUsage: (_userId: string, candidates: readonly string[]) =>
       Promise.resolve({ consumed: granted.size, grantedVideoIds: new Set(candidates.filter((id) => granted.has(id))) }),
   } as unknown as FreeVideoGrantsRepository;
-  const revenueCatClient = { checkEntitlement: () => Promise.resolve(false) } as unknown as RevenueCatClient;
+  const revenueCatClient = { readSubscription: async () => NO_SUBSCRIPTION } as unknown as RevenueCatClient;
   const config = { get: (key: string) => (key === "SUBSCRIPTION_GATE_ENABLED" ? "true" : undefined) } as unknown as import("@nestjs/config").ConfigService;
   return new SubscriptionsService(videosService, usersService, repository, revenueCatClient, config);
 }

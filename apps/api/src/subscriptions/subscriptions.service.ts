@@ -5,12 +5,12 @@ import { MAIN_FEED_CATALOG_FILTER } from "../feed/feed-scope";
 import { UsersService } from "../users/users.service";
 import { VideosService } from "../videos/videos.service";
 import { FreeVideoGrantsRepository } from "./free-video-grants-repository";
-import { RevenueCatClient } from "./revenue-cat-client";
+import { NO_SUBSCRIPTION, RevenueCatClient } from "./revenue-cat-client";
 import { gatePolicyFromEnv, isGateActive, type GatePolicy } from "./gate-policy";
 
 /** Her hesap için, feed scope'larının tamamında ortak 10 kalıcı ücretsiz video. */
 export const FREE_VIDEO_CAP = 10;
-/** "Abone" sonucunun önbelleklendiği süre — `PersonalizationService`'teki `COLD_START_CACHE_TTL_MS` ile AYNI değer/desen. */
+/** "Abone" sonucu için azami önbellek süresi; erişim bitişi daha erkense o tarih kullanılır. */
 const SUBSCRIBED_CACHE_TTL_MS = 60 * 1000;
 /**
  * "Abone DEĞİL" sonucu ÇOK daha kısa önbelleklenir. RevenueCat hatasında dönen fail-closed
@@ -116,8 +116,8 @@ export class SubscriptionsService {
   async refreshSubscription(userId: string): Promise<SubscriptionStatus> {
     await this.assertUserExists(userId);
     const subscription = await this.revenueCatClient.readSubscription(userId);
-    this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
-    return { active: subscription.active };
+    const active = this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
+    return { active };
   }
 
   async getOverview(userId: string, platform: ClientPlatform | null): Promise<SubscriptionOverview> {
@@ -126,22 +126,27 @@ export class SubscriptionsService {
     const base = { gateEnabled: isGateActive(this.gatePolicy, platform), freeVideoLimit: FREE_VIDEO_CAP, consumedFreeVideos: 0, remainingFreeVideos: FREE_VIDEO_CAP };
     try {
       const subscription = await this.revenueCatClient.readSubscription(userId);
-      this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
-      return { ...base, verification: "verified", subscription };
+      const active = this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
+      return { ...base, verification: "verified", subscription: { ...subscription, active } };
     } catch {
       return { ...base, verification: "unavailable", subscription: null };
     }
   }
 
-  private cacheSubscription(userId: string, active: boolean, expiresAt: string | null = null): void {
+  private cacheSubscription(userId: string, active: boolean, expiresAt: string | null): boolean {
     const now = Date.now();
+    const subscriptionExpiry = expiresAt === null ? Infinity : Date.parse(expiresAt);
+    const isSubscribed = active && subscriptionExpiry > now;
     // Uzun yaşayan sunucuda kullanıcı başına Map sınırsız büyümez.
     if (this.subscriptionCache.size >= 5000) {
       for (const [id, entry] of this.subscriptionCache) if (entry.expiresAt <= now) this.subscriptionCache.delete(id);
       if (this.subscriptionCache.size >= 5000) this.subscriptionCache.delete(this.subscriptionCache.keys().next().value!);
     }
-    const ttl = active ? SUBSCRIBED_CACHE_TTL_MS : NOT_SUBSCRIBED_CACHE_TTL_MS;
-    this.subscriptionCache.set(userId, { isSubscribed: active, expiresAt: Math.min(now + ttl, active && expiresAt ? Date.parse(expiresAt) : Infinity) });
+    const cacheExpiry = isSubscribed
+      ? Math.min(now + SUBSCRIBED_CACHE_TTL_MS, subscriptionExpiry)
+      : now + NOT_SUBSCRIBED_CACHE_TTL_MS;
+    this.subscriptionCache.set(userId, { isSubscribed, expiresAt: cacheExpiry });
+    return isSubscribed;
   }
 
   private async assertUserExists(userId: string): Promise<void> {
@@ -157,8 +162,7 @@ export class SubscriptionsService {
       return cached.isSubscribed;
     }
 
-    const isSubscribed = await this.revenueCatClient.checkEntitlement(userId);
-    this.cacheSubscription(userId, isSubscribed);
-    return isSubscribed;
+    const subscription = await this.revenueCatClient.readSubscription(userId).catch(() => NO_SUBSCRIPTION);
+    return this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
   }
 }
