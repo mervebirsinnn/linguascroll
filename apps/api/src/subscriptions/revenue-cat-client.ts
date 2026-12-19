@@ -9,6 +9,13 @@ const payloadSchema = z.object({ subscriber: z.object({
 }) });
 export const NO_SUBSCRIPTION: SubscriptionDetails = { active: false, expiresAt: null, renewal: "unknown", period: "unknown", productId: null };
 
+/** Only transport failures and upstream 5xx can use a previously verified entitlement. */
+export class RevenueCatTransientError extends ServiceUnavailableException {
+  constructor() {
+    super("Abonelik şu an doğrulanamıyor. Tekrar dene.");
+  }
+}
+
 /** Yalnızca yapılandırılmış entitlement yetki verir; bozuk yanıt lifetime gibi yorumlanmaz. */
 export function parseSubscription(body: unknown, entitlementId: string, now = Date.now()): SubscriptionDetails {
   const { subscriber } = payloadSchema.parse(body);
@@ -44,12 +51,20 @@ export class RevenueCatClient {
     try {
       const response = await fetch(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(userId)}`, {
         headers: { Authorization: `Bearer ${this.secret}` }, signal: AbortSignal.timeout(8000),
-      });
+      }).catch(() => { throw new RevenueCatTransientError(); });
       if (response.status === 404) return { ...NO_SUBSCRIPTION };
+      if (response.status >= 500 && response.status < 600) throw new RevenueCatTransientError();
       if (!response.ok) throw new Error(`RevenueCat HTTP ${response.status}`);
-      return parseSubscription(await response.json(), this.entitlementId);
+      const body: unknown = await response.json().catch((error: unknown) => {
+        if (error instanceof TypeError || (error instanceof Error && ["AbortError", "TimeoutError"].includes(error.name))) {
+          throw new RevenueCatTransientError();
+        }
+        throw error;
+      });
+      return parseSubscription(body, this.entitlementId);
     } catch (error) {
       this.logger.warn(`Abonelik servisi doğrulanamadı: ${error instanceof Error ? error.message : "beklenmeyen hata"}`);
+      if (error instanceof RevenueCatTransientError) throw error;
       throw new ServiceUnavailableException("Abonelik şu an doğrulanamıyor. Tekrar dene.");
     }
   }
