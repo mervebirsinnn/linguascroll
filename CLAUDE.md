@@ -2,6 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Context and retrieval
+
+Start with the applicable agent rules and the task; read only the relevant headings of this file and `docs/agent-memory/README.md`. Do not load all project memory at startup. Before opening source, run `python tools/code-index.py build` to refresh the local index incrementally, then use `search`, `symbol`, and `deps` to locate the task's code. Use ordinary scoped `rg` or file search when the index is insufficient or incomplete. Use `show` or bounded file sections for the relevant functions and nearby rationale comments. Follow dependencies and tests only as needed. Reuse already read, unchanged sections within the session.
+
+Bound terminal, test, and Git diff output; expand failures when diagnosis requires it. After edits, refresh the index and update only affected memory entries. Keep handoff notes to new decisions, changes, and unresolved issues. Full source inspection is appropriate when correctness, security, or debugging requires it. See `docs/agent-workflow.md` for the command workflow.
+
 ## What this is
 
 LinguaScroll: a TikTok/Reels-style short-video language-learning feed. Users scroll a personalized

@@ -62,3 +62,6 @@ apps/mobile/looplish-*.txt
 # kaynak veya migration değildir, yanlışlıkla commit edilmemelidir.
 apps/api/src/content-enrichment/output/
 /output/
+
+# Locally generated agent retrieval index.
+.agent-index/
