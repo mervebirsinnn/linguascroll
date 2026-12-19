@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T18:30:58.642Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-science-venus-two-kinds-of-day.mp4"
+  },
+  "draft": {
+    "contentId": "c2-science-venus-two-kinds-of-day",
+    "muxAssetId": "local-venus-two-kinds-of-day",
+    "sourceFile": "c2-science-venus-two-kinds-of-day.mp4",
+    "storageKey": null,
+    "durationMs": 36770,
+    "topic": "science",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3480,
+        "text": "Venus has a day longer than its year, but how?",
+        "englishExplanation": "Venus rotates so slowly that a spin takes longer than its orbit.",
+        "turkishExplanation": "Venüs o kadar yavaş döner ki dönüşü Güneş çevresindeki turundan uzun sürer."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4280,
+        "endMs": 6060,
+        "text": "A sidereal day is one spin.",
+        "englishExplanation": "A sidereal day measures rotation relative to the stars.",
+        "turkishExplanation": "Sidereal day, yıldızlara göre dönüş süresini ölçer."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 6840,
+        "endMs": 10380,
+        "text": "Venus takes about 243 Earth days to rotate once.",
+        "englishExplanation": "Venus needs about 243 Earth days to rotate once.",
+        "turkishExplanation": "Venüs’ün bir kez dönmesi yaklaşık 243 Dünya günü sürer."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 11060,
+        "endMs": 13260,
+        "text": "Its year lasts about 225.",
+        "englishExplanation": "Its trip around the Sun takes about 225 Earth days.",
+        "turkishExplanation": "Güneş çevresindeki turu yaklaşık 225 Dünya günü sürer."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 14100,
+        "endMs": 18660,
+        "text": "Radar observations have helped scientists measure this slow, backward spin through thick",
+        "englishExplanation": "Radar observations have helped measure its slow rotation.",
+        "turkishExplanation": "Radar gözlemleri yavaş dönüşünü ölçmeye yardımcı oldu."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 18660,
+        "endMs": 23600,
+        "text": "clouds. Earlier astronomers had struggled to see the surface in ordinary visible light.",
+        "englishExplanation": "Earlier astronomers had struggled to see its surface in visible light.",
+        "turkishExplanation": "Önceki gökbilimciler yüzeyi görünür ışıkta görmekte zorlanmıştı."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 24300,
+        "endMs": 28060,
+        "text": "If Venus had rotated in Earth’s direction, its day-night pattern would differ.",
+        "englishExplanation": "The speaker imagines a different direction of rotation and its result.",
+        "turkishExplanation": "Konuşmacı farklı bir dönüş yönünü ve sonucunu varsayıyor."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 28060,
+        "endMs": 34360,
+        "text": "A solar day there lasts about 117 Earth days because the planet also moves around the sun.",
+        "englishExplanation": "A solar day is the time from one noon to the next on Venus.",
+        "turkishExplanation": "Venüs’te güneş günü bir öğlenden sonraki öğlene kadar sürer."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 35100,
+        "endMs": 36360,
+        "text": "Which day would you choose to count?",
+        "englishExplanation": "The final question invites the viewer to choose how to count.",
+        "turkishExplanation": "Son soru izleyiciyi nasıl sayacağını seçmeye davet ediyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "sidereal",
+        "gloss": "yıldızlara göre ölçülen (gün/dönüş)"
+      },
+      {
+        "lemma": "rotate",
+        "gloss": "kendi ekseni çevresinde dönmek"
+      },
+      {
+        "lemma": "solar day",
+        "gloss": "Güneş’in gezegende aynı konuma yeniden gelmesine kadar geçen süre"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 5,
+        "type": "grammar",
+        "expression": "have helped scientists measure",
+        "englishExplanation": "Present perfect links earlier observations with what scientists know now.",
+        "turkishExplanation": "Present perfect, geçmiş gözlemleri bugünkü bilgiye bağlar.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "had struggled to see",
+        "englishExplanation": "Past perfect places a difficulty before another past event.",
+        "turkishExplanation": "Past perfect bir zorluğu başka bir geçmiş olaydan önce konumlandırır.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "If Venus had rotated",
+        "englishExplanation": "This mixed conditional pairs an unreal past condition with a hypothetical result.",
+        "turkishExplanation": "Bu mixed conditional, gerçekleşmemiş geçmiş koşulu varsayımsal sonuçla eşleştirir.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "How long does Venus take to rotate once, according to the video?",
+      "options": [
+        {
+          "text": "About 243 Earth days",
+          "isCorrect": true
+        },
+        {
+          "text": "About 117 Earth days",
+          "isCorrect": false
+        },
+        {
+          "text": "About 225 Earth days",
+          "isCorrect": false
+        },
+        {
+          "text": "About 365 Earth days",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

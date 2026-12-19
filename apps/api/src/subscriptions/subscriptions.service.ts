@@ -1,11 +1,11 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import type { ClientPlatform, PlaybackAccessResponse, SubscriptionStatus, SubscriptionOverview, FeedScope } from "@linguascroll/shared-types";
+import type { ClientPlatform, PlaybackAccessResponse, SubscriptionStatus, SubscriptionOverview, SubscriptionDetails, FeedScope } from "@linguascroll/shared-types";
 import { MAIN_FEED_CATALOG_FILTER } from "../feed/feed-scope";
 import { UsersService } from "../users/users.service";
 import { VideosService } from "../videos/videos.service";
 import { FreeVideoGrantsRepository } from "./free-video-grants-repository";
-import { NO_SUBSCRIPTION, RevenueCatClient } from "./revenue-cat-client";
+import { RevenueCatClient, RevenueCatTransientError } from "./revenue-cat-client";
 import { gatePolicyFromEnv, isGateActive, type GatePolicy } from "./gate-policy";
 
 /** Her hesap için, feed scope'larının tamamında ortak 10 kalıcı ücretsiz video. */
@@ -20,7 +20,7 @@ const SUBSCRIBED_CACHE_TTL_MS = 60 * 1000;
  */
 const NOT_SUBSCRIBED_CACHE_TTL_MS = 15 * 1000;
 
-type CacheEntry = { isSubscribed: boolean; expiresAt: number };
+type CacheEntry = { isSubscribed: boolean; expiresAt: number; verifiedPremiumUntil: number | null };
 
 /**
  * Feed'in sayfa kesme hesabı (kullanıcı deneyimi için — kesin yetki playback-access'te).
@@ -47,6 +47,7 @@ export type FeedAllowance = { unlimited: true } | { unlimited: false; grantedVid
 @Injectable()
 export class SubscriptionsService {
   private readonly subscriptionCache = new Map<string, CacheEntry>();
+  private readonly verificationInFlight = new Map<string, Promise<SubscriptionDetails>>();
 
   // 2026-11-22 — kapının hangi isteklere uygulanacağı (global şalter + platform listesi). Karar: gate-policy.ts isGateActive.
   private readonly gatePolicy: GatePolicy;
@@ -115,38 +116,84 @@ export class SubscriptionsService {
    */
   async refreshSubscription(userId: string): Promise<SubscriptionStatus> {
     await this.assertUserExists(userId);
-    const subscription = await this.revenueCatClient.readSubscription(userId);
-    const active = this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
-    return { active };
+    // Wait for an in-flight check before forcing a fresh post-purchase verification.
+    await this.verificationInFlight.get(userId)?.catch(() => undefined);
+    try {
+      return { active: (await this.verifySubscription(userId)).active };
+    } catch (error) {
+      if (error instanceof RevenueCatTransientError && this.hasVerifiedPremium(userId)) return { active: true };
+      throw error;
+    }
   }
 
   async getOverview(userId: string, platform: ClientPlatform | null): Promise<SubscriptionOverview> {
     await this.assertUserExists(userId);
-    // gateEnabled istemciye "bu cihazda kapı uygulanıyor mu" bilgisidir (Hesabım metni): platforma göre.
     const base = { gateEnabled: isGateActive(this.gatePolicy, platform), freeVideoLimit: FREE_VIDEO_CAP, consumedFreeVideos: 0, remainingFreeVideos: FREE_VIDEO_CAP };
     try {
-      const subscription = await this.revenueCatClient.readSubscription(userId);
-      const active = this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
-      return { ...base, verification: "verified", subscription: { ...subscription, active } };
+      const subscription = await this.verifySubscription(userId);
+      return { ...base, verification: "verified", subscription };
     } catch {
       return { ...base, verification: "unavailable", subscription: null };
     }
+  }
+
+  private setCache(userId: string, entry: CacheEntry): void {
+    const now = Date.now();
+    if (this.subscriptionCache.size >= 5000) {
+      for (const [id, cached] of this.subscriptionCache) {
+        if (cached.expiresAt <= now && (cached.verifiedPremiumUntil ?? 0) <= now) this.subscriptionCache.delete(id);
+      }
+      if (this.subscriptionCache.size >= 5000 && !this.subscriptionCache.has(userId)) {
+        this.subscriptionCache.delete(this.subscriptionCache.keys().next().value!);
+      }
+    }
+    this.subscriptionCache.set(userId, entry);
   }
 
   private cacheSubscription(userId: string, active: boolean, expiresAt: string | null): boolean {
     const now = Date.now();
     const subscriptionExpiry = expiresAt === null ? Infinity : Date.parse(expiresAt);
     const isSubscribed = active && subscriptionExpiry > now;
-    // Uzun yaşayan sunucuda kullanıcı başına Map sınırsız büyümez.
-    if (this.subscriptionCache.size >= 5000) {
-      for (const [id, entry] of this.subscriptionCache) if (entry.expiresAt <= now) this.subscriptionCache.delete(id);
-      if (this.subscriptionCache.size >= 5000) this.subscriptionCache.delete(this.subscriptionCache.keys().next().value!);
-    }
     const cacheExpiry = isSubscribed
       ? Math.min(now + SUBSCRIBED_CACHE_TTL_MS, subscriptionExpiry)
       : now + NOT_SUBSCRIBED_CACHE_TTL_MS;
-    this.subscriptionCache.set(userId, { isSubscribed, expiresAt: cacheExpiry });
+    this.setCache(userId, {
+      isSubscribed,
+      expiresAt: cacheExpiry,
+      verifiedPremiumUntil: isSubscribed && Number.isFinite(subscriptionExpiry) ? subscriptionExpiry : null,
+    });
     return isSubscribed;
+  }
+
+  private hasVerifiedPremium(userId: string): boolean {
+    return (this.subscriptionCache.get(userId)?.verifiedPremiumUntil ?? 0) > Date.now();
+  }
+
+  private verifySubscription(userId: string): Promise<SubscriptionDetails> {
+    const existing = this.verificationInFlight.get(userId);
+    if (existing) return existing;
+
+    const verification = this.revenueCatClient.readSubscription(userId)
+      .then((subscription) => ({
+        ...subscription,
+        active: this.cacheSubscription(userId, subscription.active, subscription.expiresAt),
+      }))
+      .catch((error: unknown) => {
+        const now = Date.now();
+        const verifiedUntil = error instanceof RevenueCatTransientError
+          ? this.subscriptionCache.get(userId)?.verifiedPremiumUntil ?? 0
+          : 0;
+        const active = verifiedUntil > now;
+        this.setCache(userId, {
+          isSubscribed: active,
+          expiresAt: active ? Math.min(now + NOT_SUBSCRIBED_CACHE_TTL_MS, verifiedUntil) : now + NOT_SUBSCRIBED_CACHE_TTL_MS,
+          verifiedPremiumUntil: active ? verifiedUntil : null,
+        });
+        throw error;
+      })
+      .finally(() => { this.verificationInFlight.delete(userId); });
+    this.verificationInFlight.set(userId, verification);
+    return verification;
   }
 
   private async assertUserExists(userId: string): Promise<void> {
@@ -158,11 +205,12 @@ export class SubscriptionsService {
   private async isSubscribed(userId: string, options: { forceRefresh?: boolean } = {}): Promise<boolean> {
     const now = Date.now();
     const cached = this.subscriptionCache.get(userId);
-    if (!options.forceRefresh && cached && cached.expiresAt > now) {
-      return cached.isSubscribed;
-    }
+    if (!options.forceRefresh && cached && cached.expiresAt > now) return cached.isSubscribed;
 
-    const subscription = await this.revenueCatClient.readSubscription(userId).catch(() => NO_SUBSCRIPTION);
-    return this.cacheSubscription(userId, subscription.active, subscription.expiresAt);
+    try {
+      return (await this.verifySubscription(userId)).active;
+    } catch (error) {
+      return error instanceof RevenueCatTransientError && this.hasVerifiedPremium(userId);
+    }
   }
 }

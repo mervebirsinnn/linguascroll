@@ -55,7 +55,7 @@ export function applyFeedPlaybackUrl(state: PlaybackAccessState, feedPlaybackUrl
   return { status: "ready", playbackUrl: feedPlaybackUrl };
 }
 
-export function usePlaybackAccess(videoId: string, feedPlaybackUrl: string | null, isActive: boolean, scope: FeedScope = "all"): { state: PlaybackAccessState; retry: () => void } {
+export function usePlaybackAccess(videoId: string, feedPlaybackUrl: string | null, isActive: boolean, scope: FeedScope = "all", userId?: string): { state: PlaybackAccessState; retry: () => void } {
   const [state, setState] = useState<PlaybackAccessState>(() => initialPlaybackAccessState(feedPlaybackUrl));
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export function usePlaybackAccess(videoId: string, feedPlaybackUrl: string | nul
   useEffect(() => {
     if (state.status !== "requesting") return undefined;
     let cancelled = false;
-    requestPlaybackAccess(videoId, scope)
+    requestPlaybackAccess(videoId, scope, userId)
       .then((response) => {
         if (!cancelled) setState(applyAccessResponse(response));
       })
@@ -79,7 +79,7 @@ export function usePlaybackAccess(videoId: string, feedPlaybackUrl: string | nul
     return () => {
       cancelled = true;
     };
-  }, [state.status, videoId, scope]);
+  }, [state.status, videoId, scope, userId]);
 
   return { state, retry: () => setState(applyRetry) };
 }

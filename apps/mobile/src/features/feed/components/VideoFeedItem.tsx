@@ -4,6 +4,7 @@ import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import type {
   FeedPlayableVideo,
+  FeedScope,
   TranscriptSegment,
   VideoVocabularyItem,
 } from "@linguascroll/shared-types";
@@ -21,6 +22,8 @@ import { VideoAttributionSheet } from "./VideoAttributionSheet";
 import { formatVideoTime, seekTimeFromTap } from "../video-progress";
 import { GuideTip, useFirstVideoGuide } from '../../onboarding/FirstVideoGuide';
 import { buildSubtitleSpans } from '../../subtitles/find-vocabulary-matches';
+import { PlaybackRecovery } from "../hooks/playback-recovery";
+import { requestPlaybackAccess } from "../api/request-playback-access";
 
 /** timeUpdate event'inin native aralığı (saniye) — okunabilirlik için yeterli, gereksiz re-render yaratmayacak kadar seyrek. */
 const SUBTITLE_TIME_UPDATE_INTERVAL_SECONDS = 0.25;
@@ -39,6 +42,7 @@ type VideoFeedItemProps = {
   height: number;
   width: number;
   userId: string;
+  scope?: FeedScope;
   /**
    * Chunk 9 — vocabulary chip'lerinin saved/pending durumu. Bu component KENDİ
    * local state'ini tutmuyor: aynı wordId birden fazla videoda görünebildiği
@@ -51,17 +55,25 @@ type VideoFeedItemProps = {
   onToggleSaveWord: (wordId: string, sourceSegmentId?: string | null) => void;
 };
 
-export function VideoFeedItem({
-  guideEligible = false,
+export function VideoFeedItem(props: VideoFeedItemProps) {
+  const [session, setSession] = useState({ generation: 0, position: 0 });
+  return <VideoFeedSession key={session.generation} {...props} initialPosition={session.position} onRemount={(position) => setSession((previous) => ({ generation: previous.generation + 1, position }))} />;
+}
+
+function VideoFeedSession({
   video,
   isActive,
   height,
   width,
   userId,
+  scope = "all",
   isWordSaved,
   isWordPending,
   onToggleSaveWord,
-}: VideoFeedItemProps) {
+  guideEligible = false,
+  initialPosition,
+  onRemount,
+}: VideoFeedItemProps & { initialPosition: number; onRemount: (position: number) => void }) {
   const guide = useFirstVideoGuide();
   const guiding = guide.videoId === video.id && isActive;
   const insets = useSafeAreaInsets();
@@ -112,22 +124,6 @@ export function VideoFeedItem({
     [openVocabularyWord],
   );
   const wasPlayingBeforeOpenRef = useRef(false);
-  /**
-   * Root cause fix — `player.playing`, sheet açılırken (handleSubtitleTap/
-   * handleVocabularyWordTap) `wasPlayingBeforeOpenRef`'i doldurmak için
-   * SENKRON olarak okunuyordu, ama native tarafta play()/pause()'un GERÇEKTEN
-   * uygulanması asenkron (native bridge) — bir video `isActive` olduğu için
-   * yeni play() edilmişse, `player.playing` bu senkron okuma anında henüz
-   * `false` dönebiliyordu. Sonuç: `wasPlayingBeforeOpenRef.current` yanlışlıkla
-   * `false` yazılıyor, sheet kapanınca `player.play()` hiç çağrılmıyor, video
-   * kalıcı paused kalıyor ("donma", timing'e bağlı olarak ARADA BİR).
-   * Çözüm: player'ın kendi `playingChange` event'inin (aşağıda, mevcut
-   * watchedMs listener'ı İÇİNDE) native-onaylı son değerini bu ref'te canlı
-   * tutup, sheet açılırken `player.playing` YERİNE bunu okumak — başka bir
-   * player lifecycle değişikliği YOK.
-   */
-  const isPlayingRef = useRef(player.playing);
-
   // Altyazıdaki (kürate olmayan) her kelime için offline üretilmiş anlamlar —
   // sadece video aktifken yüklenir, oturum boyunca bellekte kalır (bkz.
   // use-word-glosses.ts). `openGloss`, `openVocabularyWord` ile AYNI snapshot
@@ -151,8 +147,8 @@ export function VideoFeedItem({
 
   function handleSubtitleTap(segment: TranscriptSegment): void {
     if (guiding) guide.act('sentence');
-    wasPlayingBeforeOpenRef.current = isPlayingRef.current;
-    player.pause();
+    wasPlayingBeforeOpenRef.current = wantsPlayback.current;
+    pauseVideo();
     setOpenSegment(segment);
   }
 
@@ -163,7 +159,7 @@ export function VideoFeedItem({
     // resume et — isActive false'a düşmüşse (kullanıcı scroll etmiş) isActive
     // effect'i zaten paused tutuyor, burada onunla çakışmamalıyız.
     if (wasPlayingBeforeOpenRef.current && isActive) {
-      player.play();
+      playVideo();
     }
   }
 
@@ -172,8 +168,8 @@ export function VideoFeedItem({
     segment: TranscriptSegment,
   ): void {
     if (guiding) { guide.act('word'); if (isWordSaved(word.word.id)) guide.act('saved'); }
-    wasPlayingBeforeOpenRef.current = isPlayingRef.current;
-    player.pause();
+    wasPlayingBeforeOpenRef.current = wantsPlayback.current;
+    pauseVideo();
     setOpenVocabularyWord(word);
     setOpenVocabularySegment(segment);
   }
@@ -183,14 +179,14 @@ export function VideoFeedItem({
     setOpenVocabularyWord(null);
     setOpenVocabularySegment(null);
     if (wasPlayingBeforeOpenRef.current && isActive) {
-      player.play();
+      playVideo();
     }
   }
 
   function handleGlossTap(word: string, gloss: string, lemma?: string): void {
     if (guiding) guide.act('word');
-    wasPlayingBeforeOpenRef.current = isPlayingRef.current;
-    player.pause();
+    wasPlayingBeforeOpenRef.current = wantsPlayback.current;
+    pauseVideo();
     setOpenGloss({ word, gloss, lemma, segmentId: activeSegment?.id, sentence: activeSegment?.text });
   }
 
@@ -198,7 +194,7 @@ export function VideoFeedItem({
     if (guiding) guide.act('closeWord');
     setOpenGloss(null);
     if (wasPlayingBeforeOpenRef.current && isActive) {
-      player.play();
+      playVideo();
     }
   }
 
@@ -213,7 +209,6 @@ export function VideoFeedItem({
   const playingSinceRef = useRef<number | null>(null);
 
   useEventListener(player, "playingChange", ({ isPlaying }) => {
-    isPlayingRef.current = isPlaying;
     if (isPlaying) {
       playingSinceRef.current = Date.now();
       return;
@@ -228,18 +223,71 @@ export function VideoFeedItem({
     setCurrentTimeSeconds(currentTime);
   });
 
-  /**
-   * Chunk 15, madde 8 — video playback hatası (bozuk/erişilemez medya dosyası
-   * vb.) için fallback. `expo-video`'nun `statusChange` event'i `status`'un
-   * `"error"`e geçtiği anı bildiriyor — mevcut kodda ŞİMDİYE KADAR hiç
-   * dinlenmiyordu (audit'te bulunan gerçek boşluk). Retry butonu YOK
-   * (bilinçli, madde 8 sadece "fallback ekle" diyor — kullanıcının doğal
-   * kurtarma yolu zaten scroll edip bir sonraki videoya geçmek).
-   */
   const [playbackError, setPlaybackError] = useState<string | null>(null);
-  useEventListener(player, "statusChange", ({ status }) => {
-    setPlaybackError(status === "error" ? "Bu video oynatılamadı." : null);
-  });
+  const [userPaused, setUserPaused] = useState(false);
+  const wantsPlayback = useRef(false);
+  const foreground = useRef(AppState.currentState !== "background" && AppState.currentState !== "inactive");
+  const activeRef = useRef(isActive);
+  activeRef.current = isActive;
+  const recovery = useMemo(() => new PlaybackRecovery(
+    player, video.playbackUrl,
+    async () => {
+      const result = await requestPlaybackAccess(video.id, scope, userId);
+      return result.status === "granted" ? result.playbackUrl : null;
+    },
+    () => {
+      wantsPlayback.current = false;
+      setPlaybackError("Bu video oynatılamadı.");
+    },
+    Date.now,
+    () => activeRef.current && foreground.current && wantsPlayback.current,
+  ), [player, video.id, video.playbackUrl, scope, userId]);
+
+  function pauseVideo(): void {
+    wantsPlayback.current = false;
+    recovery.cancel();
+    player.pause();
+  }
+
+  function playVideo(): void {
+    wantsPlayback.current = true;
+    if (!foreground.current || !activeRef.current) return;
+    if (recovery.start()) player.play();
+  }
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (activeRef.current && foreground.current && wantsPlayback.current) void recovery.tick();
+    }, 1000);
+    const subscription = AppState.addEventListener("change", (state) => {
+      foreground.current = state === "active";
+      if (!foreground.current) {
+        recovery.cancel();
+        player.pause();
+      } else if (activeRef.current && wantsPlayback.current) {
+        if (recovery.start()) player.play();
+      }
+    });
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+      recovery.cancel();
+    };
+  }, [player, recovery]);
+
+  function retryPlayback(): void {
+    if (!isActive || !foreground.current) return;
+    setPlaybackError(null);
+    setUserPaused(false);
+    wantsPlayback.current = true;
+    if (!recovery.retry()) {
+      onRemount(recovery.resumePosition);
+      return;
+    }
+    void recovery.tick();
+  }
+
+  const pendingInitialPosition = useRef(initialPosition);
 
   // Aktiflik değiştiğinde player'ı buna göre başlat/durdur. FlatList kaydırma
   // akıcılığı için ekran dışındaki komşu öğeleri de mount edilmiş tutabilir —
@@ -259,12 +307,18 @@ export function VideoFeedItem({
       // else dalı) — bu yüzden reset burada, YENİDEN aktif olma anında yapılıyor
       // (pasife geçerken değil — geçiş sırasında görünür bir "başa sıçrama"
       // titremesi yaratmamak için).
-      player.replay();
-      setCurrentTimeSeconds(0);
-      syncActiveSubtitleToTime(0);
-      player.play();
+      const canReplay = recovery.reset();
+      setUserPaused(false);
+      setPlaybackError(null);
+      const position = pendingInitialPosition.current;
+      pendingInitialPosition.current = 0;
+      if (canReplay && position > 0) player.currentTime = position;
+      else if (canReplay && foreground.current) player.replay();
+      setCurrentTimeSeconds(position);
+      syncActiveSubtitleToTime(position);
+      playVideo();
     } else {
-      player.pause();
+      pauseVideo();
     }
 
     // Bu cleanup, isActive === true İKEN kurulan bir effect run'ının kapanışında
@@ -333,8 +387,8 @@ export function VideoFeedItem({
         contentFit={video.category === "animation" ? "contain" : "cover"}
         nativeControls={false}
       />
-      <Pressable onPress={() => { wasPlayingBeforeOpenRef.current = isPlayingRef.current; player.pause(); setFeedbackOpen(true); }} accessibilityRole="button" accessibilityLabel="Video hakkında geri bildirim gönder" style={{ position: "absolute", top: 12, right: 12, minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", backgroundColor: "#211b2cdd", borderRadius: 12 }}><Text style={{ color: "#eee", fontSize: 22 }}>⋯</Text></Pressable>
-      <VideoFeedbackSheet videoId={video.id} open={feedbackOpen} onClose={() => { setFeedbackOpen(false); if (wasPlayingBeforeOpenRef.current && isActive) player.play(); }} />
+      <Pressable onPress={() => { wasPlayingBeforeOpenRef.current = wantsPlayback.current; pauseVideo(); setFeedbackOpen(true); }} accessibilityRole="button" accessibilityLabel="Video hakkında geri bildirim gönder" style={{ position: "absolute", top: 12, right: 12, minWidth: 44, minHeight: 44, alignItems: "center", justifyContent: "center", backgroundColor: "#211b2cdd", borderRadius: 12 }}><Text style={{ color: "#eee", fontSize: 22 }}>⋯</Text></Pressable>
+      <VideoFeedbackSheet videoId={video.id} open={feedbackOpen} onClose={() => { setFeedbackOpen(false); if (wasPlayingBeforeOpenRef.current && isActive) playVideo(); }} />
       {video.attribution && (
         <>
           <Pressable
@@ -349,8 +403,8 @@ export function VideoFeedItem({
             accessibilityRole="button"
             accessibilityLabel="Sahnenin kaynak ve lisans bilgisi"
             onPress={() => {
-              resumeAfterSource.current = player.playing;
-              player.pause();
+              resumeAfterSource.current = wantsPlayback.current;
+              pauseVideo();
               setSourceOpen(true);
             }}
           >
@@ -363,14 +417,25 @@ export function VideoFeedItem({
             open={sourceOpen}
             onClose={() => {
               setSourceOpen(false);
-              if (resumeAfterSource.current && isActive) player.play();
+              if (resumeAfterSource.current && isActive) playVideo();
             }}
           />
         </>
       )}
+      {isActive && !playbackError && (
+        <Pressable accessibilityRole="button" accessibilityLabel={userPaused ? "Videoyu oynat" : "Videoyu duraklat"} onPress={() => {
+          if (userPaused) playVideo(); else pauseVideo();
+          setUserPaused(!userPaused);
+        }} style={{ position: "absolute", alignSelf: "center", top: 12, padding: 12, backgroundColor: "#211b2cdd", borderRadius: 12 }}>
+          <Text style={{ color: "#fff" }}>{userPaused ? "▶" : "Ⅱ"}</Text>
+        </Pressable>
+      )}
       {playbackError && (
         <View style={styles.playbackErrorOverlay}>
           <Text style={styles.playbackErrorText}>{playbackError}</Text>
+          <Pressable accessibilityRole="button" onPress={retryPlayback} style={{ padding: 14 }}>
+            <Text style={styles.playbackErrorText}>Tekrar dene</Text>
+          </Pressable>
         </View>
       )}
       <View
@@ -395,7 +460,7 @@ export function VideoFeedItem({
             onPressGloss={handleGlossTap}
           />
         </ScrollView>
-        {activeSegment && <Pressable accessibilityRole="button" onPress={() => { if (isActive) { const targetSeconds = activeSegment.startMs / 1000; player.currentTime = targetSeconds; setCurrentTimeSeconds(targetSeconds); syncActiveSubtitleToTime(targetSeconds); player.play(); } }} style={{ alignSelf: "flex-end", minHeight: 44, paddingHorizontal: 14, justifyContent: "center", borderRadius: 12, backgroundColor: "#211b2cdd" }}><Text style={{ color: "#d7c5ff", fontSize: 13 }}>↺ Cümleyi tekrar dinle</Text></Pressable>}
+        {activeSegment && <Pressable accessibilityRole="button" onPress={() => { if (isActive) { const targetSeconds = activeSegment.startMs / 1000; player.currentTime = targetSeconds; setCurrentTimeSeconds(targetSeconds); syncActiveSubtitleToTime(targetSeconds); setUserPaused(false); playVideo(); } }} style={{ alignSelf: "flex-end", minHeight: 44, paddingHorizontal: 14, justifyContent: "center", borderRadius: 12, backgroundColor: "#211b2cdd" }}><Text style={{ color: "#d7c5ff", fontSize: 13 }}>↺ Cümleyi tekrar dinle</Text></Pressable>}
         <View style={styles.progressRow}>
           <Text style={styles.progressTime}>{formatVideoTime(currentTimeSeconds)}</Text>
           <Text style={styles.progressTime}>{formatVideoTime(durationSeconds)}</Text>

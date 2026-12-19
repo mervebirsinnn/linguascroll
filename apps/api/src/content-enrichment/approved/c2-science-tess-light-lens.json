@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:34.579Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-science-tess-light-lens.mp4"
+  },
+  "draft": {
+    "contentId": "c2-science-tess-light-lens",
+    "muxAssetId": "local-tess-microlensing-planet",
+    "sourceFile": "c2-science-tess-light-lens.mp4",
+    "storageKey": null,
+    "durationMs": 38430,
+    "topic": "science",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5500,
+        "text": "Most planets found by NASA's TESS cross in front of their stars and briefly dim the",
+        "englishExplanation": "TESS usually detects planets when they cross a star and make it look dimmer.",
+        "turkishExplanation": "TESS gezegenleri genellikle bir yıldızın önünden geçip onu daha sönük gösterdiklerinde tespit eder."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5500,
+        "endMs": 10380,
+        "text": "starlight. But in a 2026 discovery, astronomers used a different clue.",
+        "englishExplanation": "In a 2026 discovery, astronomers used a different kind of clue.",
+        "turkishExplanation": "2026’daki bir keşifte gökbilimciler farklı türde bir ipucu kullandı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10920,
+        "endMs": 16180,
+        "text": "A star's gravity bent light from a more distant star, a phenomenon called microlensing.",
+        "englishExplanation": "A star’s gravity bent light from a more distant star; this effect is microlensing.",
+        "turkishExplanation": "Bir yıldızın yerçekimi daha uzaktaki bir yıldızdan gelen ışığı büktü; bu etkiye mikro merceklenme denir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 16940,
+        "endMs": 22040,
+        "text": "By chance, TESS was watching the same patch of sky and its frequent measurements captured",
+        "englishExplanation": "TESS happened to be observing that same part of the sky.",
+        "turkishExplanation": "TESS tesadüfen gökyüzünün aynı bölümünü gözlemliyordu."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22040,
+        "endMs": 23480,
+        "text": "extra ripples in the signal.",
+        "englishExplanation": "Frequent measurements recorded extra changes in the signal.",
+        "turkishExplanation": "Sık ölçümler sinyaldeki ek değişimleri kaydetti."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 23920,
+        "endMs": 27420,
+        "text": "They revealed a super-Jupiter orbiting far from its star.",
+        "englishExplanation": "Those changes revealed a super-Jupiter far from its star.",
+        "turkishExplanation": "Bu değişimler yıldızından uzakta bulunan bir süper-Jüpiter’i ortaya çıkardı."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 27420,
+        "endMs": 32560,
+        "text": "Had the spacecraft observed less often, those small changes might have gone unnoticed.",
+        "englishExplanation": "With fewer observations, the small changes might not have been noticed.",
+        "turkishExplanation": "Daha az gözlem yapılsaydı küçük değişiklikler fark edilmeyebilirdi."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 33160,
+        "endMs": 38000,
+        "text": "Microlensing can reveal distant worlds that the usual transit method tends to miss.",
+        "englishExplanation": "Microlensing can find distant planets that the transit method often fails to detect.",
+        "turkishExplanation": "Mikro merceklenme, geçiş yönteminin çoğu zaman bulamadığı uzak gezegenleri bulabilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "gravity",
+        "gloss": "yerçekimi"
+      },
+      {
+        "lemma": "microlensing",
+        "gloss": "mikro merceklenme"
+      },
+      {
+        "lemma": "transit",
+        "gloss": "geçiş"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "by chance",
+        "englishExplanation": "Happening accidentally rather than as the main plan.",
+        "turkishExplanation": "Ana planın parçası olarak değil, tesadüfen gerçekleşmek.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "Had the spacecraft observed",
+        "englishExplanation": "An inverted third conditional; “had” moves before the subject to describe an unreal past condition.",
+        "turkishExplanation": "Gerçekleşmemiş geçmiş koşulu anlatan devrik üçüncü tür koşul; “had” öznenin önüne gelir.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What bends the distant starlight in microlensing?",
+      "options": [
+        {
+          "text": "A star’s gravity between source and observer",
+          "isCorrect": true
+        },
+        {
+          "text": "A planet’s clouds moving across the telescope",
+          "isCorrect": false
+        },
+        {
+          "text": "The star changing color as it grows dim",
+          "isCorrect": false
+        },
+        {
+          "text": "The spacecraft moving into the planet’s orbit",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

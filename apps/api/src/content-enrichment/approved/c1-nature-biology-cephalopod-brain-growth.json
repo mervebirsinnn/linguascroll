@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:40.725Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-nature-biology-cephalopod-brain-growth-v2.mp4"
+  },
+  "draft": {
+    "contentId": "c1-nature-biology-cephalopod-brain-growth",
+    "muxAssetId": "local-squid-neuron-growth",
+    "sourceFile": "c1-nature-biology-cephalopod-brain-growth-v2.mp4",
+    "storageKey": null,
+    "durationMs": 36867,
+    "topic": "nature",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5040,
+        "text": "An octopus and a squid share a family, but do their brains grow the same way?",
+        "englishExplanation": "The opening compares brain development in octopuses and squid.",
+        "turkishExplanation": "Giriş, ahtapot ve kalamarlardaki beyin gelişimini karşılaştırıyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5580,
+        "endMs": 11560,
+        "text": "A new study traced developing neurons in young bobtail squid to an organ beside each eye,",
+        "englishExplanation": "Researchers traced developing neurons in young bobtail squid to an organ beside each eye.",
+        "turkishExplanation": "Araştırmacılar genç kısa kuyruklu kalamarlarda gelişen sinir hücrelerini her gözün yanındaki organa kadar izledi."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 11840,
+        "endMs": 13220,
+        "text": "outside the central brain.",
+        "englishExplanation": "That organ is outside the central brain.",
+        "turkishExplanation": "Bu organ merkezi beynin dışındadır."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 13860,
+        "endMs": 15360,
+        "text": "By labeling dividing cells,",
+        "englishExplanation": "The team labeled cells that were dividing.",
+        "turkishExplanation": "Ekip bölünmekte olan hücreleri işaretledi."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 15860,
+        "endMs": 18780,
+        "text": "researchers watched them travel into different brain regions.",
+        "englishExplanation": "They watched these cells move into different brain regions.",
+        "turkishExplanation": "Hücrelerin beynin farklı bölgelerine ilerlemesini izlediler."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 19380,
+        "endMs": 23320,
+        "text": "It is a little like finding a separate workshop supplying a growing city.",
+        "englishExplanation": "The script compares this organ to a workshop supplying a city.",
+        "turkishExplanation": "Senaryo bu organı bir şehre kaynak sağlayan atölyeye benzetiyor."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 23920,
+        "endMs": 28680,
+        "text": "The result challenges the assumption that a young brain makes all its neurons inside the",
+        "englishExplanation": "The finding challenges the idea that all young neurons start inside the brain.",
+        "turkishExplanation": "Bulgu, genç sinir hücrelerinin tümünün beynin içinde oluştuğu fikrine meydan okuyor."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 28680,
+        "endMs": 33320,
+        "text": "brain itself. The study focused on one squid species and early life, however,",
+        "englishExplanation": "The evidence covers one squid species and its early life.",
+        "turkishExplanation": "Kanıtlar tek bir kalamar türü ve erken yaşam dönemiyle sınırlı."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 33920,
+        "endMs": 36400,
+        "text": "whether octopuses use this system remains unknown.",
+        "englishExplanation": "Scientists do not yet know if octopuses use the same system.",
+        "turkishExplanation": "Bilim insanları ahtapotların aynı sistemi kullanıp kullanmadığını henüz bilmiyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "neuron",
+        "gloss": "sinir hücresi"
+      },
+      {
+        "lemma": "region",
+        "gloss": "bölge"
+      },
+      {
+        "lemma": "assumption",
+        "gloss": "varsayım"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "phrase",
+        "expression": "share a family",
+        "englishExplanation": "To belong to the same broad biological group.",
+        "turkishExplanation": "Aynı geniş biyolojik gruba ait olmak.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "grammar",
+        "expression": "watched them travel",
+        "englishExplanation": "“Watch + object + bare infinitive” describes seeing an action happen.",
+        "turkishExplanation": "“Watch + nesne + yalın fiil” yapısı bir eylemin gerçekleşmesini izlemeyi anlatır.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 9,
+      "question": "What does the study leave unanswered?",
+      "options": [
+        {
+          "text": "Whether octopuses use the same neuron-growth system",
+          "isCorrect": true
+        },
+        {
+          "text": "Whether young bobtail squid have eyes",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether dividing cells can be labeled",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether squid and octopuses are animals",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

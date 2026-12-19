@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:36.873Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-psychology-philosophy-beauvoir-shared-freedom.mp4"
+  },
+  "draft": {
+    "contentId": "c2-psychology-philosophy-beauvoir-shared-freedom",
+    "muxAssetId": "local-beauvoir-shared-freedom",
+    "sourceFile": "c2-psychology-philosophy-beauvoir-shared-freedom.mp4",
+    "storageKey": null,
+    "durationMs": 45600,
+    "topic": "psychology",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3080,
+        "text": "Freedom can sound like permission to do anything.",
+        "englishExplanation": "Freedom can sound like permission to do anything at all.",
+        "turkishExplanation": "Özgürlük, her şeyi yapma izni gibi duyulabilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 3760,
+        "endMs": 7920,
+        "text": "Simone de Beauvoir treated it as a responsibility shared with others.",
+        "englishExplanation": "Beauvoir described it as a duty shared with other people.",
+        "turkishExplanation": "Beauvoir bunu diğer insanlarla paylaşılan bir sorumluluk olarak tanımladı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 8860,
+        "endMs": 10280,
+        "text": "We are shaped by our bodies,",
+        "englishExplanation": "Our physical bodies influence who we become.",
+        "turkishExplanation": "Fiziksel bedenlerimiz kim olduğumuzu etkiler."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 10820,
+        "endMs": 12200,
+        "text": "history, and circumstances.",
+        "englishExplanation": "Our past also affects us.",
+        "turkishExplanation": "Geçmişimiz de bizi etkiler."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 13100,
+        "endMs": 16400,
+        "text": "Nevertheless, we still make choices within those limits.",
+        "englishExplanation": "Even so, we can make choices inside these limits.",
+        "turkishExplanation": "Yine de bu sınırlar içinde seçim yapabiliriz."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 17360,
+        "endMs": 20300,
+        "text": "Were we to ignore how our decisions affect others,",
+        "englishExplanation": "This is a hypothetical warning about ignoring how choices affect others.",
+        "turkishExplanation": "Bu, seçimlerin başkalarını nasıl etkilediğini görmezden gelmeye dair varsayımsal bir uyarıdır."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 20940,
+        "endMs": 23500,
+        "text": "freedom could become an excuse for selfishness.",
+        "englishExplanation": "Freedom could be used to defend self-centered behavior.",
+        "turkishExplanation": "Özgürlük, benmerkezci davranışı savunmak için kullanılabilir."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 24220,
+        "endMs": 28700,
+        "text": "Beauvoir argued that genuine freedom recognizes others' freedom, too.",
+        "englishExplanation": "Genuine freedom also recognizes that other people are free.",
+        "turkishExplanation": "Gerçek özgürlük, diğer insanların da özgür olduğunu kabul eder."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 28700,
+        "endMs": 32280,
+        "text": "This does not mean everyone has equal choices.",
+        "englishExplanation": "This does not claim that everyone has the same options.",
+        "turkishExplanation": "Bu, herkesin aynı seçeneklere sahip olduğunu iddia etmez."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 33040,
+        "endMs": 37860,
+        "text": "Rather, it means our actions help shape a future that has not been decided in advance.",
+        "englishExplanation": "Our actions help form an open future.",
+        "turkishExplanation": "Eylemlerimiz henüz belirlenmemiş bir geleceğin şekillenmesine katkı sağlar."
+      },
+      {
+        "ordinal": 11,
+        "startMs": 39120,
+        "endMs": 44620,
+        "text": "Her ethics of ambiguity asks us to act without pretending life offers simple, absolute",
+        "englishExplanation": "Her philosophy asks us to act without expecting certainty.",
+        "turkishExplanation": "Felsefesi bizden kesinlik beklemeden eyleme geçmemizi ister."
+      },
+      {
+        "ordinal": 12,
+        "startMs": 44620,
+        "endMs": 45000,
+        "text": "answers.",
+        "englishExplanation": "Life rarely offers answers that are both simple and absolute.",
+        "turkishExplanation": "Hayat nadiren hem basit hem de kesin cevaplar sunar."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "responsibility",
+        "gloss": "sorumluluk"
+      },
+      {
+        "lemma": "selfishness",
+        "gloss": "bencillik"
+      },
+      {
+        "lemma": "ambiguity",
+        "gloss": "belirsizlik"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "within those limits",
+        "englishExplanation": "Inside the boundaries created by a situation.",
+        "turkishExplanation": "Bir durumun oluşturduğu sınırlar içinde.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "Were we to ignore",
+        "englishExplanation": "An inverted hypothetical form equivalent to “if we were to ignore”.",
+        "turkishExplanation": "“If we were to ignore” yapısına denk gelen devrik varsayımsal koşul biçimi.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 10,
+      "question": "According to the video, what can our actions help shape?",
+      "options": [
+        {
+          "text": "A future that has not been decided in advance",
+          "isCorrect": true
+        },
+        {
+          "text": "A past that can be changed by later choices",
+          "isCorrect": false
+        },
+        {
+          "text": "Equal choices for every person in every situation",
+          "isCorrect": false
+        },
+        {
+          "text": "A life with simple and absolute answers",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

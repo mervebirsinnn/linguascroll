@@ -4,7 +4,7 @@ import type { PlayableVideo, SubscriptionDetails } from "@linguascroll/shared-ty
 import type { UsersService } from "../users/users.service";
 import type { VideosService } from "../videos/videos.service";
 import type { FreeGrantResult, FreeVideoGrantsRepository } from "./free-video-grants-repository";
-import { NO_SUBSCRIPTION, parseSubscription, RevenueCatClient } from "./revenue-cat-client";
+import { NO_SUBSCRIPTION, parseSubscription, RevenueCatClient, RevenueCatTransientError } from "./revenue-cat-client";
 import { FREE_VIDEO_CAP, SubscriptionsService } from "./subscriptions.service";
 
 const USER_ID = "00000000-0000-4000-8000-000000000001";
@@ -194,6 +194,93 @@ describe("SubscriptionsService.getFeedAllowance — izole kategori (Cabin Crew)"
 });
 
 describe("SubscriptionsService abonelik önbelleği", () => {
+  const initialTime = Date.parse("2026-12-16T12:00:00.000Z");
+  const premiumExpiry = initialTime + 120_000;
+  const activeSubscription = { ...NO_SUBSCRIPTION, active: true, expiresAt: new Date(premiumExpiry).toISOString() };
+
+  it("valid Premium with timeout stays available", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    const readSubscription = jest.fn().mockResolvedValueOnce(activeSubscription).mockRejectedValue(new RevenueCatTransientError());
+    const { service } = makeService({ readSubscription });
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      clock.mockReturnValue(initialTime + 60_000);
+      expect(await service.requestPlaybackAccess(USER_ID, null, "v11")).toEqual({ status: "granted", playbackUrl: PLAYBACK_URL });
+      expect(await service.getFeedAllowance(USER_ID, null, ["v11"])).toEqual({ unlimited: true });
+      expect(readSubscription).toHaveBeenCalledTimes(2);
+      clock.mockReturnValue(initialTime + 75_000);
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      expect(readSubscription).toHaveBeenCalledTimes(3);
+    } finally { clock.mockRestore(); }
+  });
+
+  it("expired Premium with timeout leaves only the 10 free videos", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    const readSubscription = jest.fn().mockResolvedValueOnce(activeSubscription).mockRejectedValue(new RevenueCatTransientError());
+    const { service } = makeService({ readSubscription });
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      clock.mockReturnValue(premiumExpiry - 1);
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      clock.mockReturnValue(premiumExpiry);
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+      expect(await service.requestPlaybackAccess(USER_ID, null, "v11")).toEqual({ status: "paywall" });
+      for (const id of videoIds(10)) expect((await service.requestPlaybackAccess(USER_ID, null, id)).status).toBe("granted");
+    } finally { clock.mockRestore(); }
+  });
+
+  it("timeout without prior verification cannot use another user's Premium", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    const readSubscription = jest.fn().mockResolvedValueOnce(activeSubscription).mockRejectedValue(new RevenueCatTransientError());
+    const { service } = makeService({ readSubscription });
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      expect(await service.hasFullAccess("other-user", null)).toBe(false);
+      expect(await service.requestPlaybackAccess("other-user", null, "v11")).toEqual({ status: "paywall" });
+    } finally { clock.mockRestore(); }
+  });
+
+  it("successful inactive response clears prior Premium evidence", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    const readSubscription = jest.fn().mockResolvedValueOnce(activeSubscription).mockResolvedValueOnce(NO_SUBSCRIPTION).mockRejectedValue(new RevenueCatTransientError());
+    const { service } = makeService({ readSubscription });
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      expect(await service.refreshSubscription(USER_ID)).toEqual({ active: false });
+      clock.mockReturnValue(initialTime + 16_000);
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+      expect(await service.requestPlaybackAccess(USER_ID, null, "v11")).toEqual({ status: "paywall" });
+    } finally { clock.mockRestore(); }
+  });
+
+  it("lifetime Premium and permanent errors do not grant outage fallback", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    try {
+      for (const readSubscription of [
+        jest.fn().mockResolvedValueOnce({ ...NO_SUBSCRIPTION, active: true }).mockRejectedValue(new RevenueCatTransientError()),
+        jest.fn().mockResolvedValueOnce(activeSubscription).mockRejectedValue(new Error("Invalid response")),
+      ]) {
+        clock.mockReturnValue(initialTime);
+        const { service } = makeService({ readSubscription });
+        expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+        clock.mockReturnValue(initialTime + 60_000);
+        expect(await service.hasFullAccess(USER_ID, null)).toBe(false);
+      }
+    } finally { clock.mockRestore(); }
+  });
+
+  it("same-user concurrent verification is coalesced", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(initialTime);
+    const readSubscription = jest.fn().mockResolvedValueOnce(activeSubscription).mockRejectedValue(new RevenueCatTransientError());
+    const { service } = makeService({ readSubscription });
+    try {
+      expect(await service.hasFullAccess(USER_ID, null)).toBe(true);
+      clock.mockReturnValue(initialTime + 60_000);
+      expect(await Promise.all([service.hasFullAccess(USER_ID, null), service.hasFullAccess(USER_ID, null)])).toEqual([true, true]);
+      expect(readSubscription).toHaveBeenCalledTimes(2);
+    } finally { clock.mockRestore(); }
+  });
+
   it("yenilemesi iptal edilen abonenin erişimi, önbellekteyken bile tam bitiş anında kapanır", async () => {
     const expiresAt = "2026-12-16T12:00:00.000Z";
     const expiry = Date.parse(expiresAt);

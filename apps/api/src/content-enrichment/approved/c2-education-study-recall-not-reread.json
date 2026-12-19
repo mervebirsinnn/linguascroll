@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T18:32:21.502Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-education-study-recall-not-reread.mp4"
+  },
+  "draft": {
+    "contentId": "c2-education-study-recall-not-reread",
+    "muxAssetId": "local-study-recall-not-reread",
+    "sourceFile": "c2-education-study-recall-not-reread.mp4",
+    "storageKey": null,
+    "durationMs": 34600,
+    "topic": "education",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3720,
+        "text": "Have you ever reread a page, felt you knew it, then forgotten it?",
+        "englishExplanation": "The speaker describes rereading a page and later forgetting it.",
+        "turkishExplanation": "Konuşmacı bir sayfayı tekrar okuyup sonradan unutmayı anlatıyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4380,
+        "endMs": 8020,
+        "text": "Research has found that trying to recall information can support learning.",
+        "englishExplanation": "Research suggests recalling information can support learning.",
+        "turkishExplanation": "Araştırmalar bilgiyi hatırlamaya çalışmanın öğrenmeyi destekleyebileceğini öne sürüyor."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 8720,
+        "endMs": 11040,
+        "text": "Spacing practice may help more than cramming.",
+        "englishExplanation": "Spacing study sessions may be more useful than last-minute cramming.",
+        "turkishExplanation": "Çalışma oturumlarını yaymak son dakika yoğun çalışmasından yararlı olabilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 11700,
+        "endMs": 16440,
+        "text": "A meta-analysis reviewed distributed-practice studies, although results varied with study",
+        "englishExplanation": "A meta-analysis reviewed research on distributed practice.",
+        "turkishExplanation": "Bir meta-analiz, aralıklı çalışma araştırmalarını inceledi."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 16440,
+        "endMs": 17240,
+        "text": "design and timing.",
+        "englishExplanation": "Results differed with the study design and timing.",
+        "turkishExplanation": "Sonuçlar araştırma tasarımına ve zamanlamaya göre değişti."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 18000,
+        "endMs": 23060,
+        "text": "Rather than reading the same notes again, close the book and explain one idea from memory.",
+        "englishExplanation": "Instead of rereading, the advice is to close the book and explain an idea.",
+        "turkishExplanation": "Tekrar okumak yerine kitabı kapatıp bir fikri açıklamak öneriliyor."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 23780,
+        "endMs": 26680,
+        "text": "If you have made an error, use it to guide your next review.",
+        "englishExplanation": "A learner can use an error to plan the next review.",
+        "turkishExplanation": "Öğrenci bir hatayı sonraki tekrarını planlamak için kullanabilir."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 27280,
+        "endMs": 30000,
+        "text": "You should not treat one quiz as proof of mastery.",
+        "englishExplanation": "One quiz should not be treated as proof of full mastery.",
+        "turkishExplanation": "Tek bir quiz tam öğrenmenin kanıtı sayılmamalı."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 30720,
+        "endMs": 34080,
+        "text": "Would you rather test your memory now or find the gap during an exam?",
+        "englishExplanation": "The closing question asks whether to test memory now or later.",
+        "turkishExplanation": "Son soru hafızayı şimdi mi sonra mı sınamayı soruyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "recall",
+        "gloss": "bilgiyi bellekten geri çağırmak"
+      },
+      {
+        "lemma": "cramming",
+        "gloss": "kısa sürede yoğun, son dakika çalışması"
+      },
+      {
+        "lemma": "mastery",
+        "gloss": "bir konuyu iyi öğrenmiş olma; hâkimiyet"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "Have you ever reread",
+        "englishExplanation": "Present perfect asks about an experience at any time up to now.",
+        "turkishExplanation": "Present perfect bugüne kadar yaşanmış bir deneyimi sorar.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "trying to recall",
+        "englishExplanation": "The gerund phrase trying to recall acts as the subject.",
+        "turkishExplanation": "Trying to recall gerund öbeği cümlenin öznesidir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "Rather than reading",
+        "englishExplanation": "Rather than can be followed by a gerund when comparing actions.",
+        "turkishExplanation": "Eylemleri karşılaştırırken rather than sonrasında gerund gelir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "If you have made an error",
+        "englishExplanation": "Present perfect links a past mistake to the next action.",
+        "turkishExplanation": "Present perfect geçmişteki hatayı sonraki eyleme bağlar.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 9,
+        "type": "grammar",
+        "expression": "Would you rather",
+        "englishExplanation": "Would you rather + base verb asks which option someone prefers.",
+        "turkishExplanation": "Would you rather + yalın fiil, tercih sorar.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 6,
+      "question": "What does the speaker suggest doing instead of rereading the same notes?",
+      "options": [
+        {
+          "text": "Close the book and explain one idea from memory",
+          "isCorrect": true
+        },
+        {
+          "text": "Read the same page several times without a break",
+          "isCorrect": false
+        },
+        {
+          "text": "Avoid reviewing mistakes",
+          "isCorrect": false
+        },
+        {
+          "text": "Treat one quiz as proof of mastery",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

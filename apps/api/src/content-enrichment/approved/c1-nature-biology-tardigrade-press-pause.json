@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T18:29:19.569Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-nature-biology-tardigrade-press-pause.mp4"
+  },
+  "draft": {
+    "contentId": "c1-nature-biology-tardigrade-press-pause",
+    "muxAssetId": "local-tardigrade-press-pause",
+    "sourceFile": "c1-nature-biology-tardigrade-press-pause.mp4",
+    "storageKey": null,
+    "durationMs": 40800,
+    "topic": "nature",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4160,
+        "text": "What lets a tiny tardigrade endure losing most of its water?",
+        "englishExplanation": "A question about how a tiny animal survives losing water.",
+        "turkishExplanation": "Küçük bir hayvanın su kaybına nasıl dayandığını soruyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4740,
+        "endMs": 9640,
+        "text": "It can enter anhydrobiosis, a reversible state of suspended activity.",
+        "englishExplanation": "Anhydrobiosis is a reversible state of very low activity.",
+        "turkishExplanation": "Anhidrobiyoz, etkinliğin çok azaldığı ve geri dönebilen bir durumdur."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10200,
+        "endMs": 16480,
+        "text": "A 2026 Nature study examined cells from one exceptionally tolerant species and found a",
+        "englishExplanation": "The Nature study examined cells from one tolerant species.",
+        "turkishExplanation": "Nature dergisi çalışması, dayanıklı bir türün hücrelerini inceledi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 16480,
+        "endMs": 18960,
+        "text": "dense, inactive state forming before drying.",
+        "englishExplanation": "The cells formed a dense, inactive state before drying.",
+        "turkishExplanation": "Hayvan kurumadan önce hücreler yoğun ve etkin olmayan bir duruma geçti."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 19480,
+        "endMs": 23640,
+        "text": "That may explain part of the animal's resilience, but it does not prove that every",
+        "englishExplanation": "This may explain some resilience, but not every species.",
+        "turkishExplanation": "Bu bulgu dayanıklılığı açıklayabilir ama her tür için kanıt değildir."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 23640,
+        "endMs": 25520,
+        "text": "tardigrade survives every extreme.",
+        "englishExplanation": "The claim does not mean every tardigrade survives every extreme.",
+        "turkishExplanation": "Bu iddia her tardigradın her aşırı koşuldan sağ çıktığı anlamına gelmez."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 25520,
+        "endMs": 30180,
+        "text": "To survive dry spells, a tardigrade curls up as water leaves its body.",
+        "englishExplanation": "To survive dry periods, it curls up as water leaves.",
+        "turkishExplanation": "Kurak dönemlerde hayatta kalmak için su kaybederken vücudunu kıvırır."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 30780,
+        "endMs": 33520,
+        "text": "Later, it may become active again when water returns.",
+        "englishExplanation": "It may become active again when water returns.",
+        "turkishExplanation": "Su geri geldiğinde yeniden etkinleşebilir."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 34140,
+        "endMs": 36800,
+        "text": "Scientists are still working out how the cells prepare.",
+        "englishExplanation": "Scientists are still trying to understand how cells prepare.",
+        "turkishExplanation": "Bilim insanları hücrelerin nasıl hazırlandığını hâlâ anlamaya çalışıyor."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 37420,
+        "endMs": 40440,
+        "text": "Surviving dehydration involves more than simply sleeping.",
+        "englishExplanation": "Surviving dehydration involves more than ordinary sleep.",
+        "turkishExplanation": "Susuz kalmaya dayanmak sıradan bir uykudan fazlasını içerir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "anhydrobiosis",
+        "gloss": "su kaybıyla başlatılan, geri dönebilen düşük etkinlik durumu"
+      },
+      {
+        "lemma": "resilience",
+        "gloss": "zor koşullara dayanıklılık"
+      },
+      {
+        "lemma": "dehydration",
+        "gloss": "vücudun su kaybetmesi; susuz kalma"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "phrase",
+        "expression": "endure losing",
+        "englishExplanation": "Endure is followed by a gerund (-ing form).",
+        "turkishExplanation": "Endure fiilinden sonra gerund, yani -ing biçimi gelir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "To survive",
+        "englishExplanation": "The to-infinitive explains the purpose: why it curls up.",
+        "turkishExplanation": "To-infinitive, kıvrılmasının amacını açıklar: hayatta kalmak için.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "phrase",
+        "expression": "curls up",
+        "englishExplanation": "Curl up means to bend into a rounded shape.",
+        "turkishExplanation": "Curl up, yuvarlak bir şekle kıvrılmak demektir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 9,
+        "type": "phrase",
+        "expression": "working out",
+        "englishExplanation": "Work out means to understand or solve something.",
+        "turkishExplanation": "Work out, bir şeyi anlayıp çözmek demektir.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What did the 2026 Nature study examine?",
+      "options": [
+        {
+          "text": "Cells from one exceptionally tolerant tardigrade species",
+          "isCorrect": true
+        },
+        {
+          "text": "Every tardigrade species in every environment",
+          "isCorrect": false
+        },
+        {
+          "text": "Tardigrades living on Mars",
+          "isCorrect": false
+        },
+        {
+          "text": "Only the animals’ outer shells",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

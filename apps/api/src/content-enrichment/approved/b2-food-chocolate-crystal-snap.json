@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T18:31:38.021Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-food-chocolate-crystal-snap.mp4"
+  },
+  "draft": {
+    "contentId": "b2-food-chocolate-crystal-snap",
+    "muxAssetId": "local-chocolate-crystal-snap",
+    "sourceFile": "b2-food-chocolate-crystal-snap.mp4",
+    "storageKey": null,
+    "durationMs": 36000,
+    "topic": "food",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3080,
+        "text": "Why can melted chocolate set dull instead of shiny?",
+        "englishExplanation": "The hook asks why chocolate can set with a dull surface.",
+        "turkishExplanation": "Açılış, çikolatanın neden mat bir yüzeyle katılaşabildiğini soruyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 3760,
+        "endMs": 8860,
+        "text": "Cocoa butter forms several crystal patterns, and controlled tempering encourages a stable",
+        "englishExplanation": "Cocoa butter can form different crystal patterns.",
+        "turkishExplanation": "Kakao yağı farklı kristal düzenleri oluşturabilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 8860,
+        "endMs": 11740,
+        "text": "one. Shall we melt it and pour it straight into a mold?",
+        "englishExplanation": "Tempering encourages a stable pattern before molding.",
+        "turkishExplanation": "Temperleme kalıba dökmeden önce kararlı bir düzeni destekler."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 12180,
+        "endMs": 14880,
+        "text": "We could, but the result may set unevenly.",
+        "englishExplanation": "Chocolate may set unevenly if poured without preparation.",
+        "turkishExplanation": "Çikolata hazırlık yapılmadan dökülürse eşit olmayan biçimde katılaşabilir."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 15380,
+        "endMs": 19060,
+        "text": "Chocolatiers heat, cool, and gently stir the chocolate in stages.",
+        "englishExplanation": "Chocolatiers control heat and stir in stages.",
+        "turkishExplanation": "Çikolatacılar ısıyı kontrol eder ve aşamalar boyunca karıştırır."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 19720,
+        "endMs": 24180,
+        "text": "Although this takes patience, it helps create a smooth finish and a clean snap.",
+        "englishExplanation": "Patience can improve the finish and snap.",
+        "turkishExplanation": "Sabır, görünümü ve çıtırtıyı iyileştirebilir."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 24780,
+        "endMs": 28380,
+        "text": "Despite the extra work, many cooks prefer tempering for dipped sweets.",
+        "englishExplanation": "Although introduces a clause; despite takes a noun phrase.",
+        "turkishExplanation": "Although yan cümle başlatır; despite isim öbeği alır."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 28380,
+        "endMs": 32420,
+        "text": "You should keep water out of the bowl and you must watch the temperature.",
+        "englishExplanation": "The advice is to keep water away and monitor temperature.",
+        "turkishExplanation": "Öneri, suyu uzak tutup sıcaklığı izlemektir."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 32960,
+        "endMs": 35540,
+        "text": "Would you rather rush or let the crystals line up?",
+        "englishExplanation": "Would rather asks which of two choices someone prefers.",
+        "turkishExplanation": "Would rather, iki seçenekten hangisinin tercih edildiğini sorar."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "tempering",
+        "gloss": "çikolatayı belirli sıcaklıklarda ısıtıp soğutarak işleme"
+      },
+      {
+        "lemma": "stable",
+        "gloss": "kolay bozulmayan; kararlı"
+      },
+      {
+        "lemma": "snap",
+        "gloss": "çikolata kırılırken çıkan net çıtırtı"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Shall we",
+        "englishExplanation": "Shall we + verb politely suggests a shared action.",
+        "turkishExplanation": "Shall we + fiil, birlikte bir şey yapmayı nazikçe önerir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "Although this takes patience",
+        "englishExplanation": "Although takes a clause; despite in the next sentence takes a noun phrase.",
+        "turkishExplanation": "Although sonrasında cümle gelir; sonraki cümlede despite isim öbeği alır.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "Despite the extra work",
+        "englishExplanation": "Despite is followed by a noun or gerund phrase, not a full clause.",
+        "turkishExplanation": "Despite sonrasında tam cümle değil isim veya gerund öbeği gelir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 8,
+        "type": "grammar",
+        "expression": "You should keep water out",
+        "englishExplanation": "Should gives advice; must expresses a stronger requirement.",
+        "turkishExplanation": "Should tavsiye verir; must daha güçlü bir gereklilik bildirir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 9,
+        "type": "grammar",
+        "expression": "Would you rather",
+        "englishExplanation": "Would you rather + base verb asks about a preference.",
+        "turkishExplanation": "Would you rather + yalın fiil, tercih sorar.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 2,
+      "question": "What does tempering encourage in cocoa butter?",
+      "options": [
+        {
+          "text": "A stable crystal pattern",
+          "isCorrect": true
+        },
+        {
+          "text": "Complete separation of cocoa butter",
+          "isCorrect": false
+        },
+        {
+          "text": "Cooling without any stirring",
+          "isCorrect": false
+        },
+        {
+          "text": "The removal of all water from chocolate",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

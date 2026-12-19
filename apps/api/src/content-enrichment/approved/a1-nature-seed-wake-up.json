@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T19:09:05.472Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "a1-nature-seed-wake-up.mp4"
+  },
+  "draft": {
+    "contentId": "a1-nature-seed-wake-up",
+    "muxAssetId": "local-nature-seed-wake-up",
+    "sourceFile": "a1-nature-seed-wake-up.mp4",
+    "storageKey": null,
+    "durationMs": 28767,
+    "topic": "nature",
+    "category": "general",
+    "cefrLevel": "A1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 1920,
+        "text": "Can a tiny seed make a big plant?",
+        "englishExplanation": "The question asks if a small seed can become a big plant.",
+        "turkishExplanation": "Soru, küçük bir tohumun büyük bir bitkiye dönüşüp dönüşemeyeceğini soruyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 2680,
+        "endMs": 4180,
+        "text": "Put the seed in wet soil.",
+        "englishExplanation": "Put means place something in a position. Wet soil is damp earth.",
+        "turkishExplanation": "Put, bir şeyi bir yere koymak demektir. Wet soil nemli topraktır."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 4860,
+        "endMs": 6260,
+        "text": "Give it water and light.",
+        "englishExplanation": "The seed needs water and light.",
+        "turkishExplanation": "Tohum suya ve ışığa ihtiyaç duyar."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 7200,
+        "endMs": 8520,
+        "text": "First, it opens.",
+        "englishExplanation": "A seed opens as it starts to grow.",
+        "turkishExplanation": "Tohum büyümeye başlarken açılır."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 9620,
+        "endMs": 10940,
+        "text": "A small root grows down.",
+        "englishExplanation": "The root grows down into the soil.",
+        "turkishExplanation": "Kök toprağın içine doğru büyür."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 11940,
+        "endMs": 13240,
+        "text": "A green stem grows up.",
+        "englishExplanation": "The stem grows up above the soil.",
+        "turkishExplanation": "Gövde toprağın üstüne doğru büyür."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 14180,
+        "endMs": 15880,
+        "text": "The plant needs air, too.",
+        "englishExplanation": "Plants also need air.",
+        "turkishExplanation": "Bitkilerin havaya da ihtiyacı vardır."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 16800,
+        "endMs": 19720,
+        "text": "It does not grow in one day. Give it time.",
+        "englishExplanation": "Plants need more than one day to grow. Give it time means wait patiently.",
+        "turkishExplanation": "Bitkilerin büyümesi bir günden uzun sürer. Give it time, sabırla bekle demektir."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 20620,
+        "endMs": 21580,
+        "text": "After a few days,",
+        "englishExplanation": "After a few days means after several days.",
+        "turkishExplanation": "After a few days, birkaç gün sonra demektir."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 22100,
+        "endMs": 23480,
+        "text": "look for two small leaves.",
+        "englishExplanation": "Look for means try to find something.",
+        "turkishExplanation": "Look for, bir şeyi bulmaya çalışmak demektir."
+      },
+      {
+        "ordinal": 11,
+        "startMs": 24380,
+        "endMs": 25600,
+        "text": "The seed is not gone.",
+        "englishExplanation": "The seed is still there; it has not vanished.",
+        "turkishExplanation": "Tohum hâlâ oradadır; yok olmamıştır."
+      },
+      {
+        "ordinal": 12,
+        "startMs": 25600,
+        "endMs": 27820,
+        "text": "It is starting a new plant.",
+        "englishExplanation": "A new plant is beginning to grow.",
+        "turkishExplanation": "Yeni bir bitki büyümeye başlıyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "seed",
+        "gloss": "tohum"
+      },
+      {
+        "lemma": "wet soil",
+        "gloss": "ıslak/nemli toprak"
+      },
+      {
+        "lemma": "root",
+        "gloss": "kök"
+      },
+      {
+        "lemma": "stem",
+        "gloss": "bitki gövdesi"
+      },
+      {
+        "lemma": "leaves",
+        "gloss": "yapraklar"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "grows down",
+        "englishExplanation": "This means it grows toward the bottom, into the soil.",
+        "turkishExplanation": "Bu ifade, aşağıya yani toprağın içine doğru büyümek demektir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "phrase",
+        "expression": "grows up",
+        "englishExplanation": "This means it grows upward, above the soil.",
+        "turkishExplanation": "Bu ifade, yukarıya yani toprağın üstüne doğru büyümek demektir.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 8,
+        "type": "phrase",
+        "expression": "Give it time",
+        "englishExplanation": "This phrase means wait and let the process happen.",
+        "turkishExplanation": "Bu ifade, bekleyip sürecin gerçekleşmesine izin vermek demektir.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 5,
+      "question": "What grows down from the seed?",
+      "options": [
+        {
+          "text": "A small root",
+          "isCorrect": true
+        },
+        {
+          "text": "A green stem",
+          "isCorrect": false
+        },
+        {
+          "text": "Two small leaves",
+          "isCorrect": false
+        },
+        {
+          "text": "A yellow flower",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

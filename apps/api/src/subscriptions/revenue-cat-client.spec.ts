@@ -1,5 +1,5 @@
 import type { ConfigService } from "@nestjs/config";
-import { RevenueCatClient } from "./revenue-cat-client";
+import { RevenueCatClient, RevenueCatTransientError } from "./revenue-cat-client";
 
 function makeClient(secretApiKey: string | undefined): RevenueCatClient {
   const configService = { get: (key: string) => key === "REVENUECAT_SECRET_API_KEY" ? secretApiKey : undefined } as unknown as ConfigService;
@@ -73,5 +73,28 @@ describe("RevenueCatClient.checkEntitlement", () => {
   it("network hatası (fetch reject) fail-closed false döner, hata fırlatmaz", async () => {
     global.fetch = jest.fn().mockRejectedValue(new Error("network down")) as unknown as typeof fetch;
     await expect(makeClient("secret").checkEntitlement("user-1")).resolves.toBe(false);
+  });
+
+  it("timeout, bağlantı ve 5xx hatalarını geçici olarak sınıflandırır", async () => {
+    global.fetch = jest.fn()
+      .mockRejectedValueOnce(new DOMException("timeout", "TimeoutError"))
+      .mockRejectedValueOnce(new TypeError("network"))
+      .mockResolvedValueOnce({ ok: false, status: 503 }) as unknown as typeof fetch;
+    const client = makeClient("secret");
+    for (let index = 0; index < 3; index++) {
+      await expect(client.readSubscription("user-1")).rejects.toBeInstanceOf(RevenueCatTransientError);
+    }
+  });
+
+  it("4xx ve bozuk JSON/şema geçici hata sayılmaz", async () => {
+    global.fetch = jest.fn()
+      .mockResolvedValueOnce({ ok: false, status: 401 })
+      .mockResolvedValueOnce({ ok: false, status: 429 })
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.reject(new SyntaxError("invalid JSON")) })
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ subscriber: {} }) }) as unknown as typeof fetch;
+    const client = makeClient("secret");
+    for (let index = 0; index < 4; index++) {
+      await expect(client.readSubscription("user-1")).rejects.not.toBeInstanceOf(RevenueCatTransientError);
+    }
   });
 });
