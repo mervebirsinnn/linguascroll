@@ -27,11 +27,15 @@ type GatedVideoFeedItemProps = Omit<ComponentProps<typeof VideoFeedItem>, "video
  * sayfanın açılmamış videolarıyla birlikte kalan haktan fazla yeni video gösterebilir; ayrıca
  * başka bir cihaz son hakkı aynı anda kullanmış olabilir. Bu durumda videonun yerinde paywall.
  */
-export function GatedVideoFeedItem({ video, account, onUnlocked, scope, ...rest }: GatedVideoFeedItemProps) {
-  const { state, retry } = usePlaybackAccess(video.id, video.playbackUrl, rest.isActive, scope);
+export function GatedVideoFeedItem(props: GatedVideoFeedItemProps) {
+  return <GatedVideoSession key={JSON.stringify([props.userId, props.scope, props.video.id])} {...props} />;
+}
+
+function GatedVideoSession({ video, account, onUnlocked, scope, ...rest }: GatedVideoFeedItemProps) {
+  const { state, retry } = usePlaybackAccess(video.id, video.playbackUrl, rest.isActive, scope, rest.userId);
 
   if (state.status === "ready") {
-    return <VideoFeedItem {...rest} video={{ ...video, playbackUrl: state.playbackUrl }} />;
+    return <VideoFeedItem {...rest} scope={scope} video={{ ...video, playbackUrl: state.playbackUrl }} />;
   }
   if (state.status === "paywall") {
     return <PaywallFeedItem height={rest.height} width={rest.width} userId={rest.userId} account={account} onUnlocked={onUnlocked} onReplayFreeVideos={onUnlocked} />;

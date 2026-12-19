@@ -37,7 +37,7 @@ jest.mock("react-native/Libraries/Modal/Modal", () => {
 
 jest.mock("expo-video", () => ({
   useVideoPlayer: (_source: string, setup?: (player: unknown) => void) => {
-    const player = { playing: false, loop: false, timeUpdateEventInterval: 0, play: jest.fn(), pause: jest.fn(), replay: jest.fn() };
+    const player = require("react").useMemo(() => ({ playing: false, loop: false, timeUpdateEventInterval: 0, play: jest.fn(), pause: jest.fn(), replay: jest.fn(), currentTime: 0, status: "readyToPlay", replaceAsync: jest.fn() }), [_source]);
     setup?.(player);
     return player;
   },
@@ -59,6 +59,7 @@ jest.mock("../../subtitles/api/fetch-word-glosses", () => ({
 
 jest.mock("../../subtitles/api/save-gloss", () => ({ saveGloss: jest.fn() }));
 jest.mock("../api/send-video-feedback", () => ({ sendVideoFeedback: jest.fn() }));
+jest.mock("../api/request-playback-access", () => ({ requestPlaybackAccess: jest.fn() }));
 
 jest.mock("../api/record-video-watch-event", () => ({
   recordVideoWatchEvent: jest.fn().mockResolvedValue(undefined),
