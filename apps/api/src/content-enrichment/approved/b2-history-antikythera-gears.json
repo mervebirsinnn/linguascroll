@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-18T06:39:12.841Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-history-antikythera-gears.mp4"
+  },
+  "draft": {
+    "contentId": "b2-history-antikythera-gears",
+    "muxAssetId": "local-b2-history-antikythera-gears",
+    "sourceFile": "b2-history-antikythera-gears.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "culture",
+    "category": "cabincrew",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5620,
+        "text": "Divers recovered pieces of a bronze device from a wreck off a Greek island in 1901.",
+        "englishExplanation": "Divers retrieved parts of an ancient bronze instrument from a shipwreck in 1901.",
+        "turkishExplanation": "Dalgıçlar 1901'de bir Yunan adası açıklarındaki batıktan bronz bir cihazın parçalarını çıkardılar."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6240,
+        "endMs": 9740,
+        "text": "By the time researchers examined the fragments with modern scans,",
+        "englishExplanation": "Modern imaging was used to study the fragments; by the time establishes a past reference point.",
+        "turkishExplanation": "Parçalar modern görüntüleme ile incelendi. By the time geçmişteki bir referans anını gösterir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10420,
+        "endMs": 12560,
+        "text": "much of the mechanism had already been lost.",
+        "englishExplanation": "Much of the device had disappeared before the examination took place.",
+        "turkishExplanation": "Cihazın büyük kısmı inceleme gerçekleşmeden önce kaybolmuştu."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 13320,
+        "endMs": 18540,
+        "text": "Even so, the remaining gears offered enough evidence to work out what the device could do.",
+        "englishExplanation": "Despite the damage, the gears revealed what the device did.",
+        "turkishExplanation": "Hasara rağmen kalan dişliler cihazın işlevini anlamaya yetecek kanıt sağladı."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 19240,
+        "endMs": 23280,
+        "text": "It could track the movements of the sun and moon and predict eclipses.",
+        "englishExplanation": "The device was capable of following celestial movements and forecasting eclipses.",
+        "turkishExplanation": "Cihaz Güneş ve Ay'ın hareketlerini izleyebiliyor ve tutulmaları tahmin edebiliyordu."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 23980,
+        "endMs": 28720,
+        "text": "Without the surviving gears, researchers might never have understood what the device was",
+        "englishExplanation": "The gears made it possible to identify its purpose; without them researchers might have failed.",
+        "turkishExplanation": "Dişliler cihazın amacını belirlemeyi mümkün kıldı. Onlar olmasaydı araştırmacılar başarısız olabilirdi."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 28720,
+        "endMs": 28980,
+        "text": "for.",
+        "englishExplanation": "For completes the indirect question about the instrument's purpose.",
+        "turkishExplanation": "For, cihazın ne amaçla kullanıldığına ilişkin dolaylı soruyu tamamlar."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "recover",
+        "gloss": "geri çıkarmak"
+      },
+      {
+        "lemma": "bronze",
+        "gloss": "bronz"
+      },
+      {
+        "lemma": "wreck",
+        "gloss": "batık"
+      },
+      {
+        "lemma": "fragment",
+        "gloss": "parça"
+      },
+      {
+        "lemma": "mechanism",
+        "gloss": "mekanizma"
+      },
+      {
+        "lemma": "gear",
+        "gloss": "dişli"
+      },
+      {
+        "lemma": "evidence",
+        "gloss": "kanıt"
+      },
+      {
+        "lemma": "track",
+        "gloss": "izlemek"
+      },
+      {
+        "lemma": "predict",
+        "gloss": "tahmin etmek"
+      },
+      {
+        "lemma": "eclipse",
+        "gloss": "tutulma"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "By the time",
+        "englishExplanation": "Sets a deadline or reference point by which something else has occurred.",
+        "turkishExplanation": "Başka bir olayın ne zamana kadar gerçekleştiğini gösterir.",
+        "exampleEn": "By the time we arrived, the train had left.",
+        "exampleTr": "Biz vardığımızda tren çoktan ayrılmıştı."
+      },
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "had already been lost",
+        "englishExplanation": "Past perfect passive indicates a loss before another past event.",
+        "turkishExplanation": "Past perfect passive, başka bir geçmiş olaydan önceki kaybı anlatır.",
+        "exampleEn": "The letters had already been destroyed.",
+        "exampleTr": "Mektuplar çoktan yok edilmişti."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "Even so",
+        "englishExplanation": "Introduces a contrasting result despite the previous situation.",
+        "turkishExplanation": "Önceki duruma rağmen ortaya çıkan sonucu bağlar.",
+        "exampleEn": "It was difficult. Even so, we continued.",
+        "exampleTr": "Zordu. Buna rağmen devam ettik."
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "might never have understood",
+        "englishExplanation": "Might have + past participle expresses a possible past outcome under other conditions.",
+        "turkishExplanation": "Might have + V3, farklı koşullarda gerçekleşebilecek geçmiş bir sonucu ifade eder.",
+        "exampleEn": "Without your help, I might have failed.",
+        "exampleTr": "Yardımın olmasaydı başarısız olabilirdim."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "By the time researchers examined the fragments with modern scans, much of the mechanism ___ already ___.",
+      "options": [
+        {
+          "text": "has / been lost",
+          "isCorrect": false
+        },
+        {
+          "text": "would / be losing",
+          "isCorrect": false
+        },
+        {
+          "text": "had / been lost",
+          "isCorrect": true
+        },
+        {
+          "text": "was / losing",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

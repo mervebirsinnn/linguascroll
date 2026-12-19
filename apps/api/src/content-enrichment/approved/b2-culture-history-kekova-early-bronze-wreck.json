@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:38.760Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-culture-history-kekova-early-bronze-wreck.mp4"
+  },
+  "draft": {
+    "contentId": "b2-culture-history-kekova-early-bronze-wreck",
+    "muxAssetId": "local-kekova-ancient-wreck",
+    "sourceFile": "b2-culture-history-kekova-early-bronze-wreck.mp4",
+    "storageKey": null,
+    "durationMs": 35900,
+    "topic": "culture",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 2880,
+        "text": "A shipwreck lies off Kekova, near Antalya.",
+        "englishExplanation": "The wreck lies off Kekova, close to Antalya.",
+        "turkishExplanation": "Enkaz Antalya yakınlarındaki Kekova açıklarında bulunuyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 3400,
+        "endMs": 5420,
+        "text": "The hull is gone, but its cargo remains,",
+        "englishExplanation": "The ship’s hull is gone, but its cargo is still there.",
+        "turkishExplanation": "Geminin gövdesi yok olmuş, ancak yükü hâlâ orada."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 5940,
+        "endMs": 8560,
+        "text": "more than 30 pottery jars, called amphorae.",
+        "englishExplanation": "Researchers found over thirty pottery jars called amphorae.",
+        "turkishExplanation": "Araştırmacılar amfora adı verilen otuzdan fazla toprak kap buldu."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 9160,
+        "endMs": 13960,
+        "text": "Researchers compared the jars' shapes, clay, and decoration with other Bronze Age objects.",
+        "englishExplanation": "They compared the jars with other Bronze Age objects.",
+        "turkishExplanation": "Kapları Tunç Çağı’ndan başka nesnelerle karşılaştırdılar."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 14760,
+        "endMs": 19580,
+        "text": "Their evidence suggests the vessel sank forty-seven hundred years ago, though the site still needs more",
+        "englishExplanation": "Evidence points to a sinking about four thousand seven hundred years ago.",
+        "turkishExplanation": "Kanıtlar geminin yaklaşık dört bin yedi yüz yıl önce battığını gösteriyor."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 19580,
+        "endMs": 24540,
+        "text": "study. Stone anchors were also found nearby, but researchers do not yet know whether they",
+        "englishExplanation": "More study is needed; stone anchors were also found close to the site.",
+        "turkishExplanation": "Daha fazla araştırma gerekiyor; alanın yakınında taş çapalar da bulundu."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 24540,
+        "endMs": 25500,
+        "text": "belonged to this ship.",
+        "englishExplanation": "Researchers do not know whether the anchors belonged to this ship.",
+        "turkishExplanation": "Araştırmacılar çapaların bu gemiye ait olup olmadığını bilmiyor."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 26230,
+        "endMs": 28220,
+        "text": "One jar has nine marks and two holes.",
+        "englishExplanation": "The number of marks and openings is a notable detail on this vessel.",
+        "turkishExplanation": "İşaretlerin ve deliklerin sayısı bu kaptaki dikkat çekici bir ayrıntıdır."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 28840,
+        "endMs": 30440,
+        "text": "Was it used to churn food during a voyage?",
+        "englishExplanation": "The question is whether the jar was used to churn food on the voyage.",
+        "turkishExplanation": "Soru, kabın yolculukta yiyecek çalkalamak için kullanılıp kullanılmadığı."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 31260,
+        "endMs": 35120,
+        "text": "The evidence points to trade across the eastern Mediterranean, long before classical",
+        "englishExplanation": "The finds point to trade in the eastern Mediterranean.",
+        "turkishExplanation": "Buluntular doğu Akdeniz’de ticarete işaret ediyor."
+      },
+      {
+        "ordinal": 11,
+        "startMs": 35120,
+        "endMs": 35380,
+        "text": "Greece.",
+        "englishExplanation": "This happened long before classical Greece.",
+        "turkishExplanation": "Bu, klasik Yunan döneminden çok önce gerçekleşti."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "shipwreck",
+        "gloss": "gemi enkazı"
+      },
+      {
+        "lemma": "cargo",
+        "gloss": "yük"
+      },
+      {
+        "lemma": "amphora",
+        "gloss": "amfora"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "phrase",
+        "expression": "cargo remains",
+        "englishExplanation": "The goods carried by the ship are still present at the site.",
+        "turkishExplanation": "Geminin taşıdığı yüklerin enkaz alanında hâlâ bulunması.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "grammar",
+        "expression": "evidence suggests",
+        "englishExplanation": "A cautious way to state what available evidence indicates.",
+        "turkishExplanation": "Mevcut kanıtların neye işaret ettiğini temkinli biçimde anlatan ifade.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 5,
+      "question": "How old does the evidence suggest the shipwreck is?",
+      "options": [
+        {
+          "text": "Roughly four thousand seven hundred years ago",
+          "isCorrect": true
+        },
+        {
+          "text": "During the Roman period, about two thousand years ago",
+          "isCorrect": false
+        },
+        {
+          "text": "Around seven thousand years ago",
+          "isCorrect": false
+        },
+        {
+          "text": "Only a few centuries ago",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

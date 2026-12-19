@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:42.106Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-science-health-ulcer-bacteria-discovery.mp4"
+  },
+  "draft": {
+    "contentId": "b2-science-health-ulcer-bacteria-discovery",
+    "muxAssetId": "local-hpylori-ulcer-discovery",
+    "sourceFile": "b2-science-health-ulcer-bacteria-discovery.mp4",
+    "storageKey": null,
+    "durationMs": 37470,
+    "topic": "science",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3500,
+        "text": "Why can the same illness have different explanations for years?",
+        "englishExplanation": "The video asks why explanations for illness can change over time.",
+        "turkishExplanation": "Video, hastalıklarla ilgili açıklamaların neden zamanla değişebildiğini soruyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4020,
+        "endMs": 9420,
+        "text": "In the 1980s, Australian researchers Barry Marshall and Robin Warren argued that a",
+        "englishExplanation": "In the 1980s, Marshall and Warren proposed a new connection.",
+        "turkishExplanation": "1980’lerde Marshall ve Warren yeni bir bağlantı öne sürdü."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 9420,
+        "endMs": 12680,
+        "text": "bacterium in his stomach was linked to gastritis and many ulcers.",
+        "englishExplanation": "They linked a stomach bacterium with gastritis and many ulcers.",
+        "turkishExplanation": "Midede bulunan bir bakteriyi gastrit ve birçok ülserle ilişkilendirdiler."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 13180,
+        "endMs": 18020,
+        "text": "The idea challenged the common belief that bacteria could not live in the stomach's acidic",
+        "englishExplanation": "Their idea challenged a common belief.",
+        "turkishExplanation": "Fikirleri yaygın bir görüşe meydan okudu."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 18020,
+        "endMs": 18600,
+        "text": "environment.",
+        "englishExplanation": "That belief said bacteria could not live in stomach acid.",
+        "turkishExplanation": "Bu görüş, bakterilerin mide asidinde yaşayamayacağını söylüyordu."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 19140,
+        "endMs": 24560,
+        "text": "Later research showed that helicobacter pylori can cause many peptic ulcers, although it",
+        "englishExplanation": "Later research found that H. pylori can cause many peptic ulcers.",
+        "turkishExplanation": "Daha sonraki araştırmalar H. pylori’nin birçok peptik ülserin nedeni olabildiğini buldu."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 24560,
+        "endMs": 25900,
+        "text": "is not the cause of every case.",
+        "englishExplanation": "It is not the cause of every ulcer case.",
+        "turkishExplanation": "Her ülser vakasının nedeni bu değildir."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 26640,
+        "endMs": 31820,
+        "text": "Their discovery changed medical understanding and earned them the 2005 Nobel Prize in",
+        "englishExplanation": "The discovery changed medicine and earned them the 2005 Nobel Prize.",
+        "turkishExplanation": "Keşif tıbbı değiştirdi ve onlara 2005 Nobel Ödülü’nü kazandırdı."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 31820,
+        "endMs": 36780,
+        "text": "Medicine. It is an example of how evidence can overturn a familiar explanation.",
+        "englishExplanation": "The example shows how evidence can replace an accepted explanation.",
+        "turkishExplanation": "Bu örnek kanıtların kabul gören bir açıklamanın yerini nasıl alabildiğini gösteriyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "bacterium",
+        "gloss": "bakteri"
+      },
+      {
+        "lemma": "gastritis",
+        "gloss": "gastrit"
+      },
+      {
+        "lemma": "acidic environment",
+        "gloss": "asidik ortam"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "phrase",
+        "expression": "linked to",
+        "englishExplanation": "Connected with or associated with something.",
+        "turkishExplanation": "Bir şeyle bağlantılı veya ilişkili olmak.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 9,
+        "type": "grammar",
+        "expression": "overturn a familiar explanation",
+        "englishExplanation": "To replace a widely accepted account with evidence that challenges it.",
+        "turkishExplanation": "Yaygın bir açıklamayı ona meydan okuyan kanıtlarla değiştirmek.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 6,
+      "question": "What did later research show about H. pylori?",
+      "options": [
+        {
+          "text": "It can cause many peptic ulcers, but not every case",
+          "isCorrect": true
+        },
+        {
+          "text": "It is the cause of every stomach illness",
+          "isCorrect": false
+        },
+        {
+          "text": "It cannot live in an acidic stomach",
+          "isCorrect": false
+        },
+        {
+          "text": "It was discovered only after the Nobel Prize",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

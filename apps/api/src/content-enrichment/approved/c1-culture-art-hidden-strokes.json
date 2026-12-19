@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T16:32:32.526Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-culture-art-hidden-strokes.mp4"
+  },
+  "draft": {
+    "contentId": "c1-culture-art-hidden-strokes",
+    "muxAssetId": "local-hidden-painting-strokes",
+    "sourceFile": "c1-culture-art-hidden-strokes.mp4",
+    "storageKey": null,
+    "durationMs": 39130,
+    "topic": "culture",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3480,
+        "text": "Can a painting change its mind after the artist has finished it?",
+        "englishExplanation": "A curious question about hidden changes in a finished artwork.",
+        "turkishExplanation": "Bitmiş bir sanat eserindeki gizli değişiklikleri soran merak uyandırıcı soru."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 3920,
+        "endMs": 6640,
+        "text": "The answer may be hidden beneath the visible image.",
+        "englishExplanation": "The answer may lie underneath the picture people can see.",
+        "turkishExplanation": "Cevap, görünen resmin altındaki katmanlarda olabilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 7240,
+        "endMs": 12220,
+        "text": "Conservators shine infrared light onto paintings, because some wavelengths pass through",
+        "englishExplanation": "Some infrared wavelengths pass through paint, so conservators use them to examine works.",
+        "turkishExplanation": "Bazı kızılötesi dalga boyları boyadan geçebildiği için konservatörler eserleri incelemede bunları kullanır."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 12220,
+        "endMs": 13100,
+        "text": "upper paint layers.",
+        "englishExplanation": "This completes the phrase about the upper paint layers.",
+        "turkishExplanation": "Bu bölüm üst boya katmanları ifadesini tamamlar."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 13760,
+        "endMs": 18100,
+        "text": "Carbon-based drawing materials may absorb that light, revealing an earlier sketch,",
+        "englishExplanation": "Carbon drawing material may absorb infrared light and reveal an older sketch.",
+        "turkishExplanation": "Karbonlu çizim malzemesi kızılötesi ışığı emerek daha eski bir taslağı ortaya çıkarabilir."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 18640,
+        "endMs": 20980,
+        "text": "a correction, or even a hidden signature.",
+        "englishExplanation": "The image may also show a correction or a hidden signature.",
+        "turkishExplanation": "Görüntü bir düzeltmeyi veya gizli bir imzayı da gösterebilir."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 21600,
+        "endMs": 26280,
+        "text": "It is this contrast that lets researchers look beneath the surface without removing the",
+        "englishExplanation": "The contrast lets researchers inspect below the surface without removing paint.",
+        "turkishExplanation": "Bu karşıtlık araştırmacıların boyayı çıkarmadan yüzeyin altını incelemesini sağlar."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 26280,
+        "endMs": 26540,
+        "text": "paint.",
+        "englishExplanation": "This word completes the sentence: the paint stays in place.",
+        "turkishExplanation": "Bu sözcük cümleyi tamamlar: boya yerinde kalır."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 26540,
+        "endMs": 32160,
+        "text": "The method does not work equally well with every pigment, so a blank image proves very",
+        "englishExplanation": "Infrared imaging is not equally effective with every pigment.",
+        "turkishExplanation": "Kızılötesi görüntüleme her pigmentte aynı ölçüde etkili değildir."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 32160,
+        "endMs": 34760,
+        "text": "little. Still, when the materials cooperate,",
+        "englishExplanation": "A blank result is weak evidence; suitable materials can help the method work.",
+        "turkishExplanation": "Boş bir sonuç zayıf kanıttır; uygun malzemeler yöntemin işlemesine yardımcı olabilir."
+      },
+      {
+        "ordinal": 11,
+        "startMs": 35540,
+        "endMs": 38760,
+        "text": "one canvas can preserve several stages of an artist's thinking.",
+        "englishExplanation": "One canvas may preserve several stages of an artist’s thinking.",
+        "turkishExplanation": "Tek bir tuval sanatçının düşünce sürecinin birkaç aşamasını koruyabilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "conservator",
+        "gloss": "sanat eseri konservatörü"
+      },
+      {
+        "lemma": "wavelength",
+        "gloss": "dalga boyu"
+      },
+      {
+        "lemma": "pigment",
+        "gloss": "pigment/boya maddesi"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "phrase",
+        "expression": "change its mind",
+        "englishExplanation": "A playful way to describe a painting that seems to reveal a changed artistic decision.",
+        "turkishExplanation": "Değişmiş bir sanatsal kararı açığa çıkarıyormuş gibi görünen tablo için mecazlı ifade.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "It is this contrast that",
+        "englishExplanation": "A cleft sentence that emphasizes “this contrast”.",
+        "turkishExplanation": "“Bu karşıtlık” unsurunu vurgulayan cleft cümlesi.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 9,
+      "question": "What does a blank infrared image prove about a painting?",
+      "options": [
+        {
+          "text": "Very little; a hidden sketch may still be there.",
+          "isCorrect": true
+        },
+        {
+          "text": "It proves every layer uses carbon-based materials.",
+          "isCorrect": false
+        },
+        {
+          "text": "It confirms the artist never made a correction.",
+          "isCorrect": false
+        },
+        {
+          "text": "It shows that every pigment blocks infrared light.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

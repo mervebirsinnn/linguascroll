@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-18T06:39:10.025Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-nature-crocodile-senses.mp4"
+  },
+  "draft": {
+    "contentId": "b2-nature-crocodile-senses",
+    "muxAssetId": "local-how-crocodiles-stay-hidden",
+    "sourceFile": "b2-nature-crocodile-senses.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "nature",
+    "category": "cabincrew",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 3800,
+        "text": "Although a crocodile's ear openings are hard to spot,",
+        "englishExplanation": "Crocodile ears are difficult to see. Although introduces a contrast.",
+        "turkishExplanation": "Timsahın kulak açıklıklarını fark etmek zordur. Although zıtlık bildirir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4400,
+        "endMs": 6140,
+        "text": "it can hear remarkably well.",
+        "englishExplanation": "The animal nevertheless has excellent hearing.",
+        "turkishExplanation": "Buna rağmen oldukça iyi duyabilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 6840,
+        "endMs": 10500,
+        "text": "When it dives, those openings close to keep water out.",
+        "englishExplanation": "The openings shut while the animal submerges, preventing water from entering.",
+        "turkishExplanation": "Suya daldığında açıklıklar suyun içeri girmesini önlemek için kapanır."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 11240,
+        "endMs": 16600,
+        "text": "Its eyes are set high on its head so it can watch the riverbank while most of its body",
+        "englishExplanation": "The high position of its eyes lets it monitor the bank while its body is submerged.",
+        "turkishExplanation": "Gözlerinin yukarıda olması, gövdesinin büyük bölümü su içindeyken kıyıyı izlemesini sağlar."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 16600,
+        "endMs": 17620,
+        "text": "remains underwater.",
+        "englishExplanation": "Most of the animal stays beneath the water.",
+        "turkishExplanation": "Gövdesinin çoğu su altında kalır."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 18460,
+        "endMs": 19680,
+        "text": "If its eyes were lower,",
+        "englishExplanation": "The speaker imagines a different eye position.",
+        "turkishExplanation": "Konuşmacı gözlerin daha aşağıda olduğu varsayımsal bir durum kurar."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 20280,
+        "endMs": 23040,
+        "text": "it would have to lift more of its head above the surface.",
+        "englishExplanation": "A lower eye position would force it to raise its head farther.",
+        "turkishExplanation": "Gözleri daha aşağıda olsaydı başını yüzeyin daha fazla üzerine çıkarması gerekirdi."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 23860,
+        "endMs": 28980,
+        "text": "That small detail makes a big difference to an animal that hunts by staying hidden.",
+        "englishExplanation": "This adaptation helps it hunt without revealing itself.",
+        "turkishExplanation": "Bu uyum, kendini belli etmeden avlanan hayvana büyük avantaj sağlar."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "spot",
+        "gloss": "fark etmek"
+      },
+      {
+        "lemma": "remarkably",
+        "gloss": "olağanüstü derecede"
+      },
+      {
+        "lemma": "dive",
+        "gloss": "dalmak"
+      },
+      {
+        "lemma": "riverbank",
+        "gloss": "nehir kıyısı"
+      },
+      {
+        "lemma": "remain",
+        "gloss": "kalmak"
+      },
+      {
+        "lemma": "underwater",
+        "gloss": "su altında"
+      },
+      {
+        "lemma": "surface",
+        "gloss": "yüzey"
+      },
+      {
+        "lemma": "hunt",
+        "gloss": "avlanmak"
+      },
+      {
+        "lemma": "hidden",
+        "gloss": "gizli"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "Although",
+        "englishExplanation": "Introduces a concessive clause with a subject and verb.",
+        "turkishExplanation": "Özne ve fiil içeren zıtlık cümlesi kurar.",
+        "exampleEn": "Although it was cold, we went out.",
+        "exampleTr": "Hava soğuk olmasına rağmen dışarı çıktık."
+      },
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "to keep water out",
+        "englishExplanation": "The to-infinitive expresses purpose.",
+        "turkishExplanation": "To + fiilin yalın hâli amaç bildirir.",
+        "exampleEn": "They built a wall to keep the animals out.",
+        "exampleTr": "Hayvanları dışarıda tutmak için duvar ördüler."
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "If its eyes were lower",
+        "englishExplanation": "Second conditional describes an imagined present situation.",
+        "turkishExplanation": "If + past simple, would + fiilin yalın hâli varsayımsal durum anlatır.",
+        "exampleEn": "If the door were wider, we could enter.",
+        "exampleTr": "Kapı daha geniş olsaydı girebilirdik."
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "grammar",
+        "expression": "would have to",
+        "englishExplanation": "Expresses a hypothetical necessity.",
+        "turkishExplanation": "Varsayımsal bir zorunluluğu ifade eder.",
+        "exampleEn": "I would have to leave earlier.",
+        "exampleTr": "Daha erken ayrılmam gerekirdi."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 1,
+      "question": "___ a crocodile's ear openings are hard to spot, it can hear remarkably well.",
+      "options": [
+        {
+          "text": "Because of",
+          "isCorrect": false
+        },
+        {
+          "text": "Although",
+          "isCorrect": true
+        },
+        {
+          "text": "Despite",
+          "isCorrect": false
+        },
+        {
+          "text": "In order to",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

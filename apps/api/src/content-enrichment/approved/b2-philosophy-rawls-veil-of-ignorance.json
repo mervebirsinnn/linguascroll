@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-18T06:39:15.876Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-philosophy-rawls-veil-of-ignorance.mp4"
+  },
+  "draft": {
+    "contentId": "b2-philosophy-rawls-veil-of-ignorance",
+    "muxAssetId": "local-b2-philosophy-rawls-veil-of-ignorance",
+    "sourceFile": "b2-philosophy-rawls-veil-of-ignorance.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "psychology",
+    "category": "cabincrew",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4840,
+        "text": "If you had to design a society without knowing how rich or poor you would be,",
+        "englishExplanation": "Imagine designing society without knowing your future economic status.",
+        "turkishExplanation": "Gelecekte ne kadar zengin ya da yoksul olacağınızı bilmeden bir toplum tasarladığınızı düşünün."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5340,
+        "endMs": 6700,
+        "text": "which rules would you choose?",
+        "englishExplanation": "The question asks which rules you would select in that hypothetical situation.",
+        "turkishExplanation": "Soru bu varsayımsal durumda hangi kuralları seçeceğinizi sorar."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 7520,
+        "endMs": 12460,
+        "text": "The philosopher John Rawls called this imagined restriction the veil of ignorance.",
+        "englishExplanation": "Rawls used the veil of ignorance to describe this imagined limit on personal knowledge.",
+        "turkishExplanation": "Rawls kişisel bilgiye getirilen bu varsayımsal kısıtlamayı cehalet peçesi olarak adlandırdı."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 13320,
+        "endMs": 18180,
+        "text": "Behind the veil you could still use what you know about society in general, although you",
+        "englishExplanation": "You could still use general knowledge about society even with that restriction.",
+        "turkishExplanation": "Kısıtlamaya rağmen toplumla ilgili genel bilgilerinizi kullanabilirsiniz."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 18180,
+        "endMs": 20740,
+        "text": "would have no information about your own place in it.",
+        "englishExplanation": "Your particular social position would be unknown to you.",
+        "turkishExplanation": "Kendi toplumsal konumunuz hakkında bilginiz olmazdı."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 21400,
+        "endMs": 26900,
+        "text": "Under those conditions, a rule that benefits only one group might seem less attractive",
+        "englishExplanation": "A rule favoring just one group could become less appealing under such circumstances.",
+        "turkishExplanation": "Böyle koşullarda yalnızca tek gruba fayda sağlayan bir kural daha az cazip gelebilir."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 26900,
+        "endMs": 29020,
+        "text": "because you could end up in any group.",
+        "englishExplanation": "You might ultimately find yourself in any social group.",
+        "turkishExplanation": "Sonunda kendinizi herhangi bir toplumsal grubun içinde bulabilirsiniz."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "design",
+        "gloss": "tasarlamak"
+      },
+      {
+        "lemma": "society",
+        "gloss": "toplum"
+      },
+      {
+        "lemma": "philosopher",
+        "gloss": "filozof"
+      },
+      {
+        "lemma": "restriction",
+        "gloss": "kısıtlama"
+      },
+      {
+        "lemma": "veil",
+        "gloss": "peçe"
+      },
+      {
+        "lemma": "ignorance",
+        "gloss": "bilgisizlik"
+      },
+      {
+        "lemma": "condition",
+        "gloss": "koşul"
+      },
+      {
+        "lemma": "benefit",
+        "gloss": "fayda sağlamak"
+      },
+      {
+        "lemma": "attractive",
+        "gloss": "cazip"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "If you had to design",
+        "englishExplanation": "Second conditional asks about an imagined obligation.",
+        "turkishExplanation": "Hayali bir zorunluluğu second conditional yapısıyla ifade eder.",
+        "exampleEn": "If you had to choose, what would you do?",
+        "exampleTr": "Seçmek zorunda olsaydın ne yapardın?"
+      },
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "without knowing",
+        "englishExplanation": "A preposition is followed by the -ing form.",
+        "turkishExplanation": "Without edatından sonra fiilin -ing hâli gelir.",
+        "exampleEn": "She left without saying goodbye.",
+        "exampleTr": "Vedalaşmadan ayrıldı."
+      },
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "which rules would you choose",
+        "englishExplanation": "Would marks the result in a hypothetical situation.",
+        "turkishExplanation": "Would, varsayımsal koşulun sonucunu gösterir.",
+        "exampleEn": "Which route would you take?",
+        "exampleTr": "Hangi yolu seçerdin?"
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "grammar",
+        "expression": "might seem",
+        "englishExplanation": "Might expresses a possible reaction or judgment.",
+        "turkishExplanation": "Might olası bir tepkiyi veya yargıyı ifade eder.",
+        "exampleEn": "The plan might seem unfair.",
+        "exampleTr": "Plan adaletsiz görünebilir."
+      },
+      {
+        "segmentOrdinal": 7,
+        "type": "phrase",
+        "expression": "end up",
+        "englishExplanation": "Means finally arrive at an unintended or uncertain outcome.",
+        "turkishExplanation": "Sonunda belirli bir durumda bulunmak anlamına gelir.",
+        "exampleEn": "We could end up in a different city.",
+        "exampleTr": "Sonunda başka bir şehirde bulunabiliriz."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 1,
+      "question": "If you ___ to design a society without knowing how rich or poor you would be, which rules ___ you choose?",
+      "options": [
+        {
+          "text": "had / would",
+          "isCorrect": true
+        },
+        {
+          "text": "have / did",
+          "isCorrect": false
+        },
+        {
+          "text": "had had / will",
+          "isCorrect": false
+        },
+        {
+          "text": "would have / did",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

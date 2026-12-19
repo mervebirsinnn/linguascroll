@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-12T19:09:43.815Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "a2-science-wet-shirt-sun.mp4"
+  },
+  "draft": {
+    "contentId": "a2-science-wet-shirt-sun",
+    "muxAssetId": "local-science-wet-shirt-sun",
+    "sourceFile": "a2-science-wet-shirt-sun.mp4",
+    "storageKey": null,
+    "durationMs": 35300,
+    "topic": "science",
+    "category": "general",
+    "cefrLevel": "A2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 2380,
+        "text": "Why does a wet shirt dry faster in the sun?",
+        "englishExplanation": "The question asks why a wet shirt dries faster in the sun.",
+        "turkishExplanation": "Soru, ıslak bir tişörtün güneşte neden daha hızlı kuruduğunu soruyor."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 3200,
+        "endMs": 6040,
+        "text": "Yesterday, I washed a shirt and hung it outside.",
+        "englishExplanation": "Yesterday shows past time. The speaker washed a shirt and hung it outside.",
+        "turkishExplanation": "Yesterday geçmiş zamanı gösterir. Konuşmacı tişörtü yıkayıp dışarı asmış."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 7100,
+        "endMs": 8220,
+        "text": "The sun warmed the cloth.",
+        "englishExplanation": "The sun made the cloth warmer.",
+        "turkishExplanation": "Güneş kumaşı ısıttı."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 9300,
+        "endMs": 11620,
+        "text": "Some water left the shirt and went into the air.",
+        "englishExplanation": "Some water moved from the shirt into the air.",
+        "turkishExplanation": "Suyun bir kısmı tişörtten havaya geçti."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 12520,
+        "endMs": 14240,
+        "text": "This change is called evaporation.",
+        "englishExplanation": "Evaporation is the name for this change from liquid water to water vapour.",
+        "turkishExplanation": "Evaporation, sıvı suyun su buharına dönüşmesiyle oluşan değişimin adıdır."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 15200,
+        "endMs": 16740,
+        "text": "Wind can carry the water away.",
+        "englishExplanation": "Carry away means take something from a place to another place.",
+        "turkishExplanation": "Carry away, bir şeyi bulunduğu yerden alıp başka yere götürmek demektir."
+      },
+      {
+        "ordinal": 7,
+        "startMs": 17620,
+        "endMs": 19880,
+        "text": "A thin shirt may dry faster than a thick one.",
+        "englishExplanation": "Thin and thick describe how much material a shirt has.",
+        "turkishExplanation": "Thin ve thick, tişörtün kumaşının ne kadar ince veya kalın olduğunu anlatır."
+      },
+      {
+        "ordinal": 8,
+        "startMs": 20780,
+        "endMs": 24380,
+        "text": "If the air is warm and dry, clothes usually dry more quickly.",
+        "englishExplanation": "This if-sentence describes a real condition and its usual result.",
+        "turkishExplanation": "Bu if-cümlesi gerçek bir koşulu ve genellikle oluşan sonucu anlatır."
+      },
+      {
+        "ordinal": 9,
+        "startMs": 25160,
+        "endMs": 28400,
+        "text": "Later, I will bring the shirt inside and touch the cloth.",
+        "englishExplanation": "Will bring describes a future action; bring inside means take indoors.",
+        "turkishExplanation": "Will bring gelecekteki eylemi anlatır; bring inside içeri götürmek demektir."
+      },
+      {
+        "ordinal": 10,
+        "startMs": 29100,
+        "endMs": 30280,
+        "text": "Is it still wet?",
+        "englishExplanation": "The speaker asks whether the shirt is wet now.",
+        "turkishExplanation": "Konuşmacı tişörtün şu anda hâlâ ıslak olup olmadığını soruyor."
+      },
+      {
+        "ordinal": 11,
+        "startMs": 31240,
+        "endMs": 34440,
+        "text": "The water has not disappeared. It is in the air.",
+        "englishExplanation": "The water is still present, but it is in the air.",
+        "turkishExplanation": "Su hâlâ vardır, ancak havaya geçmiştir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "evaporation",
+        "gloss": "buharlaşma; sıvının gaza dönüşmesi"
+      },
+      {
+        "lemma": "hung it outside",
+        "gloss": "onu dışarı astı (hang fiilinin geçmiş biçimi)"
+      },
+      {
+        "lemma": "carry the water away",
+        "gloss": "suyu alıp götürmek; uzaklaştırmak"
+      },
+      {
+        "lemma": "thin shirt",
+        "gloss": "ince kumaşlı tişört"
+      },
+      {
+        "lemma": "bring the shirt inside",
+        "gloss": "tişörtü içeri getirmek"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "hung it outside",
+        "englishExplanation": "These are simple past verbs for actions completed yesterday. Hang changes to hung in the past.",
+        "turkishExplanation": "Bunlar dün tamamlanan eylemleri anlatan simple past fiilleridir. Hang fiilinin geçmiş hâli hung olur.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 6,
+        "type": "phrase",
+        "expression": "carry the water away",
+        "englishExplanation": "Carry away is a phrasal verb meaning to take something away.",
+        "turkishExplanation": "Carry away, bir şeyi bulunduğu yerden götürmek anlamındaki phrasal verbdür.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 8,
+        "type": "grammar",
+        "expression": "If the air is warm and dry",
+        "englishExplanation": "This first conditional form describes a real condition and its likely result.",
+        "turkishExplanation": "Bu first conditional yapısı gerçek bir koşulu ve olası sonucunu anlatır.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 9,
+        "type": "grammar",
+        "expression": "I will bring the shirt inside",
+        "englishExplanation": "Will + base verb describes a future action.",
+        "turkishExplanation": "Will + yalın fiil gelecekteki bir eylemi anlatır.",
+        "exampleEn": null,
+        "exampleTr": null
+      },
+      {
+        "segmentOrdinal": 11,
+        "type": "grammar",
+        "expression": "has not disappeared",
+        "englishExplanation": "Present perfect says the water has not vanished before now; it is still in the air.",
+        "turkishExplanation": "Present perfect, suyun şimdiye kadar yok olmadığını söyler; su hâlâ havadadır.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "Where does some water go as the shirt dries?",
+      "options": [
+        {
+          "text": "Into the air",
+          "isCorrect": true
+        },
+        {
+          "text": "Into the soil",
+          "isCorrect": false
+        },
+        {
+          "text": "Into the sun",
+          "isCorrect": false
+        },
+        {
+          "text": "Into the shirt buttons",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}
