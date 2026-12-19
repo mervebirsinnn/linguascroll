@@ -3,7 +3,12 @@
     "appVersionSource": "remote"
   },
   "build": {
+    "base": {
+      "pnpm": "11.25.0",
+      "corepack": true
+    },
     "development": {
+      "extends": "base",
       "developmentClient": true,
       "distribution": "internal",
       "environment": "development",
@@ -12,6 +17,7 @@
       }
     },
     "preview": {
+      "extends": "base",
       "distribution": "internal",
       "environment": "preview",
       "android": {
@@ -22,6 +28,7 @@
       }
     },
     "production": {
+      "extends": "base",
       "autoIncrement": true,
       "environment": "production",
       "android": {
