@@ -422,14 +422,6 @@ function VideoFeedSession({
           />
         </>
       )}
-      {isActive && !playbackError && (
-        <Pressable accessibilityRole="button" accessibilityLabel={userPaused ? "Videoyu oynat" : "Videoyu duraklat"} onPress={() => {
-          if (userPaused) playVideo(); else pauseVideo();
-          setUserPaused(!userPaused);
-        }} style={{ position: "absolute", alignSelf: "center", top: 12, padding: 12, backgroundColor: "#211b2cdd", borderRadius: 12 }}>
-          <Text style={{ color: "#fff" }}>{userPaused ? "▶" : "Ⅱ"}</Text>
-        </Pressable>
-      )}
       {playbackError && (
         <View style={styles.playbackErrorOverlay}>
           <Text style={styles.playbackErrorText}>{playbackError}</Text>
@@ -465,19 +457,34 @@ function VideoFeedSession({
           <Text style={styles.progressTime}>{formatVideoTime(currentTimeSeconds)}</Text>
           <Text style={styles.progressTime}>{formatVideoTime(durationSeconds)}</Text>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={`Videoda ileri veya geri sar, ${formatVideoTime(currentTimeSeconds)} / ${formatVideoTime(durationSeconds)}`}
-          accessibilityState={{ disabled: panelOpen || !isActive }}
-          disabled={panelOpen || !isActive}
-          onLayout={({ nativeEvent: { layout } }) => setProgressWidth(layout.width)}
-          onPress={handleProgressPress}
-          style={[styles.progressTouchTarget, panelOpen && styles.progressDisabled]}
-        >
-          <View style={styles.progressTrack}>
-            <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(0, (currentTimeSeconds / durationSeconds) * 100 || 0))}%` }]} />
-          </View>
-        </Pressable>
+        <View style={styles.progressControlsRow}>
+          {isActive && !playbackError && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={userPaused ? "Videoyu oynat" : "Videoyu duraklat"}
+              onPress={() => {
+                if (userPaused) playVideo(); else pauseVideo();
+                setUserPaused(!userPaused);
+              }}
+              style={styles.playPauseControl}
+            >
+              <Text style={{ color: "#fff" }}>{userPaused ? "\u25b6" : "\u2161"}</Text>
+            </Pressable>
+          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Videoda ileri veya geri sar, ${formatVideoTime(currentTimeSeconds)} / ${formatVideoTime(durationSeconds)}`}
+            accessibilityState={{ disabled: panelOpen || !isActive }}
+            disabled={panelOpen || !isActive}
+            onLayout={({ nativeEvent: { layout } }) => setProgressWidth(layout.width)}
+            onPress={handleProgressPress}
+            style={[styles.progressTouchTarget, styles.progressTouchTargetFlex, panelOpen && styles.progressDisabled]}
+          >
+            <View style={styles.progressTrack}>
+              <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(0, (currentTimeSeconds / durationSeconds) * 100 || 0))}%` }]} />
+            </View>
+          </Pressable>
+        </View>
         <ExplanationSheet
           guideVisible={guiding}
           segment={openSegment}
@@ -558,9 +565,25 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontVariant: ["tabular-nums"],
   },
+  progressControlsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  playPauseControl: {
+    width: 38,
+    height: 38,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 19,
+    backgroundColor: "#211b2cdd",
+  },
   progressTouchTarget: {
     minHeight: 44,
     justifyContent: "center",
+  },
+  progressTouchTargetFlex: {
+    flex: 1,
   },
   progressDisabled: {
     opacity: 0.45,
