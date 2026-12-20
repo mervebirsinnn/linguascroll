@@ -173,6 +173,11 @@ const IRREGULAR_PHRASE_HEADS: Readonly<Record<string, readonly string[]>> = {
 /** Kalıp başının çekimi doğrulanamıyorsa ilgisiz fiile anlam yazmayız. */
 function isPhraseHeadForm(surface: string, head: string): boolean {
   if (surface === head || (Object.hasOwn(IRREGULAR_PHRASE_HEADS, head) && IRREGULAR_PHRASE_HEADS[head]!.includes(surface))) return true;
+  // Possessive forms are valid surface forms of their dictionary headword:
+  // "crocodile's" should be glossed from the lemma "crocodile".
+  const normalizedSurface = surface.replace(/[’]/gu, "'");
+  const normalizedHead = head.replace(/[’]/gu, "'");
+  if (normalizedSurface === `${normalizedHead}'s` || normalizedSurface === `${normalizedHead}s'`) return true;
   if (!/^[a-z]+$/.test(head)) return false;
   const dropE = head.endsWith("e") ? head.slice(0, -1) : head;
   const consonantY = /[^aeiou]y$/.test(head);
@@ -180,6 +185,8 @@ function isPhraseHeadForm(surface: string, head: string): boolean {
     ? head + head.at(-1) : head;
   return [head + "s", head + "es", head + "ed", head + "ing", dropE + "ing",
     head.endsWith("e") ? head + "d" : "", doubled + "ed", doubled + "ing",
+    head + "er", head + "est", dropE + "er", dropE + "est", doubled + "er", doubled + "est",
+    consonantY ? head.slice(0, -1) + "ier" : "", consonantY ? head.slice(0, -1) + "iest" : "",
     consonantY ? head.slice(0, -1) + "ies" : "",
     consonantY ? head.slice(0, -1) + "ied" : ""].includes(surface);
 }
@@ -240,11 +247,14 @@ function phraseMatchesLine(phrase: readonly string[], text: string, word: string
   const tail = phrase.slice(1);
   for (let headIndex = 0; headIndex < line.length; headIndex++) {
     if (!isPhraseHeadForm(line[headIndex]!, phrase[0]!)) continue;
-    // Araya tek zamir veya kısa belirteç+isim nesnesi girebilir. Uzun serbest
+    // Araya tek isim/zamir nesnesi veya belirteç+isim girebilir. Uzun serbest
     // aralık başka fiilin edatını yanlış kalıba bağlayabilir.
     const maxGap = phrase.length === 2 ? 3 : 1;
     for (let tailIndex = headIndex + 1; tailIndex <= Math.min(headIndex + maxGap, line.length - tail.length); tailIndex++) {
-      if (tailIndex === headIndex + 2 && !SEPARABLE_OBJECT_PRONOUNS.has(line[headIndex + 1]!)) continue;
+      // A transitive phrasal verb can have a noun object between its two parts
+      // ("keep water out") as well as a pronoun object ("keep it out").
+      if (tailIndex === headIndex + 2 && !SEPARABLE_OBJECT_PRONOUNS.has(line[headIndex + 1]!) &&
+        !/^[\p{L}'’]+$/u.test(line[headIndex + 1]!)) continue;
       if (tailIndex === headIndex + 3) {
         if (!OBJECT_DETERMINERS.has(line[headIndex + 1]!) || !/^[a-z]+$/.test(line[headIndex + 2]!)) continue;
         // İki parçanın aynı bağlamsal anlamda olduğuna dair modelin iki ayrı
