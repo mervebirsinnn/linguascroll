@@ -3,6 +3,7 @@ import {
   FlatList,
   Image,
   Pressable,
+  RefreshControl,
   StyleSheet,
   Text,
   View,
@@ -189,10 +190,10 @@ function FeedContent({
   // nested olduğu için düz bir "id" alanı yok). Kaydırma henüz başlamadıysa null
   // kalır — bu durumda ilk item, render sırasında varsayılan olarak aktif sayılır.
   const [activeItemKey, setActiveItemKey] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // "Feed'i yenile" kullanıcının en alta (footer'a) kaydırmış OLDUĞU an
-  // tetikleniyor — yeni session'ın içeriği (deterministic ranking yüzünden sık
-  // sık ÖNCEKİYLE AYNI) items'a yazılsa bile, FlatList kendi scroll pozisyonunu
+  // "Feed'i yenile" footer'dan veya ilk item'da pull-to-refresh ile
+  // tetikleniyor. Yeni session items'a yazılsa bile FlatList kendi scroll pozisyonunu
   // otomatik SIFIRLAMIYOR. Bu yüzden refresh GERÇEKTEN başarılı olduğunda listeyi
   // elle başa (offset 0) kaydırıyoruz — aksi halde kullanıcı hâlâ footer'da kalır
   // ve "yenile hiçbir şey yapmadı" izlenimi oluşur (gerçek kullanıcı raporu).
@@ -202,6 +203,8 @@ function FeedContent({
   const flatListRef = useRef<FlatList>(null);
 
   function handleRefresh(): void {
+    if (feedState.status === "success" && feedState.isLoadingMore) return;
+    setIsRefreshing(true);
     refresh()
       .then(() => {
         setActiveItemKey(null);
@@ -210,7 +213,8 @@ function FeedContent({
       .catch(() => {
         // Hata zaten FeedListFooter'da loadMoreError olarak gösteriliyor —
         // scroll pozisyonu BİLEREK değiştirilmiyor, kullanıcı retry edebilsin.
-      });
+      })
+      .finally(() => setIsRefreshing(false));
   }
 
   const onViewableItemsChanged = useRef(
@@ -341,6 +345,9 @@ function FeedContent({
         // 2026-10-28 — misafir Google hesabını bağlayınca (account değişir) görünür paywall'ın
         // butonu yeniden çizilmeli; FlatList PureComponent olduğu için bunu extraData'dan anlar.
         extraData={account}
+        // Native pull-to-refresh only becomes available at offset 0 (first feed item).
+        // A successful refresh starts a fresh server-ranked session with a new seed.
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={handleRefresh} tintColor="#c8b5ff" />}
         pagingEnabled
         showsVerticalScrollIndicator={false}
         getItemLayout={(_, index) => ({
