@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, FeedPage, FeedPreferences, FeedScope } from "@linguascroll/shared-types";
 import { FeedFetchError, fetchFeed } from "../api/fetch-feed";
+import { rotateSessionSeed } from "../../../shared/session-seed";
 
 /**
  * Üç bağımsız boolean yerine discriminated union — aynı anda "hem loading hem
@@ -248,6 +249,9 @@ export function useFeed(
       return Promise.resolve();
     }
 
+    // Explicit refresh gets a fresh ranking seed so the new session shuffles
+    // independently of the initial feed and previous manual refreshes.
+    rotateSessionSeed();
     setState((current) => applyLoadMoreStart(current));
     return requestFreshSession(
       (page) => setState(applyFreshSessionSuccess(page)),

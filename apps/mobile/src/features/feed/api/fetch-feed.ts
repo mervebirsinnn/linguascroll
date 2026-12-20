@@ -66,7 +66,8 @@ export async function fetchFeed(cursor?: string, preference?: FeedPreferences, s
     // Devam isteği seed taşımaz: seed imzalı cursor'ın içinde (sunucu cursor'dakini kullanır).
     params.set("cursor", cursor);
   } else {
-    // Yeni session: process ömürlü seed (bkz. session-seed.ts) — sekme değişimi/retry/refresh aynı seed'i kullanır.
+    // Yeni session: aktif seed (bkz. session-seed.ts). Yalnız manuel refresh seed'i yeniler;
+    // retry ve normal ilk yükleme mevcut process seed'ini korur.
     params.set("sessionSeed", getSessionSeed());
     if (preference) {
       if (preference.level) {

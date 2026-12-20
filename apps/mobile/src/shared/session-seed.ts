@@ -2,13 +2,12 @@ import { getRandomValues } from "expo-crypto";
 import { sessionSeedSchema } from "@linguascroll/shared-types";
 
 /**
- * Feed session shuffle seed'i: JS process'inin ömrü boyunca TEK bir 128-bit değer (32 küçük harf hex).
+ * Feed session shuffle seed'i: RAM'de tutulan 128-bit değer (32 küçük harf hex).
  *
- *  - Bellekte (modül düzeyi) tutulur, ASLA AsyncStorage'a yazılmaz: OS process'i öldürülüp uygulama yeniden
- *    açılınca modül yeniden değerlendirilir ve yeni seed oluşur ("yeni cold start → yeni sıra").
- *  - Aynı process içinde rerender, component remount, retry, pagination ve Akış/Animasyon/IELTS geçişleri aynı
- *    modül örneğini görür → aynı seed. (Fast Refresh yalnızca DEĞİŞEN modülü yeniden çalıştırır.)
- *  - Lazy: ilk istekte üretilir, yine de process başına BİR kez.
+ *  - Bellekte (modül düzeyi) tutulur, ASLA AsyncStorage'a yazılmaz. Soğuk açılışta veya kullanıcının
+ *    manuel feed yenilemesinde yeni seed üretilir.
+ *  - Rerender, component remount, retry, pagination ve scope geçişleri seed'i değiştirmez.
+ *  - İlk seed lazy üretilir; manual refresh rotateSessionSeed() ile yenilenir.
  *  - Rastgelelik kaynağı resmî `expo-crypto` (`getRandomValues`, native CSPRNG). Hermes'te `globalThis.crypto`
  *    garantisi yoktur, bu yüzden ona GÜVENİLMEZ. Math.random fallback'i YOKTUR: üretim başarısız olursa sessizce
  *    zayıf bir seed'e düşmek yerine `SessionSeedError` fırlatılır.
@@ -33,8 +32,14 @@ export function generateSessionSeed(): string {
 
 let processSeed: string | undefined;
 
-/** Bu JS process'inin seed'i; ilk çağrıda üretilir, sonraki tüm çağrılarda aynı değeri döner. */
+/** Bu JS process'inin aktif seed'i; ilk çağrıda üretilir ve açıkça rotate edilene kadar sabit kalır. */
 export function getSessionSeed(): string {
   processSeed ??= generateSessionSeed();
+  return processSeed;
+}
+
+/** User-requested feed refresh starts a newly shuffled session in this process. */
+export function rotateSessionSeed(): string {
+  processSeed = generateSessionSeed();
   return processSeed;
 }
