@@ -29,6 +29,16 @@ import { isIsolatedScope, MAIN_FEED_CATALOG_FILTER, scopeToVideoFilter } from ".
 // feed'in kendisi değildir" önceliğiyle daha tutarlı.
 const VIDEOS_PER_QUIZ = 4;
 
+/**
+ * Cabin Crew grammar-practice videos whose quiz must immediately follow its
+ * source video. Other feed content keeps the normal four-video cadence.
+ */
+const IMMEDIATE_QUIZ_VIDEO_IDS = new Set([
+  "e09db6a8-b9a1-47d7-badd-f697908b0946", // crocodile senses
+  "7d0c600f-193a-44fb-a6c1-f585892d0953", // Antikythera mechanism
+  "fbe0c975-288b-4c51-a9c8-f860299e352a", // Rawls' veil of ignorance
+]);
+
 /** Final `FeedItem` sayısı, sayfa başına (video+quiz karışık). */
 const PAGE_SIZE = 12;
 
@@ -411,11 +421,23 @@ function interleaveFeed(videos: PlayableVideo[], quizzesByVideoId: Map<string, F
   const usedQuizIds = new Set<string>();
   let currentGroupVideoIds: string[] = [];
 
-  videos.forEach((video, index) => {
+  videos.forEach((video) => {
     feed.push({ type: "video", video });
     currentGroupVideoIds.push(video.id);
 
-    const completedVideoGroup = (index + 1) % VIDEOS_PER_QUIZ === 0;
+    if (IMMEDIATE_QUIZ_VIDEO_IDS.has(video.id)) {
+      const quiz = findUnusedQuizForGroup([video.id], quizzesByVideoId, usedQuizIds);
+      if (quiz) {
+        feed.push({ type: "quiz", quiz });
+        usedQuizIds.add(quiz.id);
+      }
+      // This video already got its own quiz. Keep it out of the regular
+      // four-video cadence so it cannot pull an unrelated quiz earlier.
+      currentGroupVideoIds = currentGroupVideoIds.filter((id) => id !== video.id);
+      return;
+    }
+
+    const completedVideoGroup = currentGroupVideoIds.length >= VIDEOS_PER_QUIZ;
     if (!completedVideoGroup) {
       return;
     }
