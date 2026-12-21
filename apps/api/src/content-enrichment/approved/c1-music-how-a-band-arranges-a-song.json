@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.560Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-music-how-a-band-arranges-a-song.mp4"
+  },
+  "draft": {
+    "contentId": "c1-music-how-a-band-arranges-a-song",
+    "muxAssetId": "local-c1-music-how-a-band-arranges-a-song",
+    "sourceFile": "c1-music-how-a-band-arranges-a-song.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "music",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4800,
+        "text": "A melody can sound surprisingly different depending on how it is arranged.",
+        "englishExplanation": "The musical arrangement can significantly alter how a tune sounds.",
+        "turkishExplanation": "Bir melodi, nasıl düzenlendiğine bağlı olarak şaşırtıcı derecede farklı duyulabilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4800,
+        "endMs": 12967,
+        "text": "Having rehearsed a song with a loud electric guitar, a band decided to perform it with acoustic instruments instead.",
+        "englishExplanation": "After practising the electric version, the band chose an acoustic performance.",
+        "turkishExplanation": "Bir şarkıyı yüksek sesli bir elektro gitarla prova ettikten sonra grup, şarkıyı bunun yerine akustik enstrümanlarla çalmaya karar verdi."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12967,
+        "endMs": 18233,
+        "text": "The drummer played more softly, leaving room for the singer to shape each phrase.",
+        "englishExplanation": "The drummer reduced the volume so the vocalist could express each musical phrase.",
+        "turkishExplanation": "Davulcu daha yumuşak çalarak şarkıcıya her müzikal ifadeyi biçimlendirecek alan bıraktı."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18233,
+        "endMs": 22167,
+        "text": "What had originally sounded urgent now felt reflective.",
+        "englishExplanation": "A piece that once conveyed urgency now sounded contemplative.",
+        "turkishExplanation": "Başlangıçta aciliyet duygusu veren şey, şimdi düşünceli bir hava taşıyordu."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22167,
+        "endMs": 29500,
+        "text": "Had they changed the lyrics as well, the audience might have found the connection to the original harder to recognise.",
+        "englishExplanation": "Changing the words too might have obscured the relationship with the first version.",
+        "turkishExplanation": "Şarkı sözlerini de değiştirmiş olsalardı dinleyiciler orijinal eserle olan bağlantıyı fark etmekte daha fazla zorlanabilirdi."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "melody",
+        "gloss": "melodi"
+      },
+      {
+        "lemma": "arranged",
+        "gloss": "düzenlenmiş"
+      },
+      {
+        "lemma": "rehearsed",
+        "gloss": "prova yaptı"
+      },
+      {
+        "lemma": "acoustic",
+        "gloss": "akustik"
+      },
+      {
+        "lemma": "reflective",
+        "gloss": "düşünceli"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 5,
+        "type": "grammar",
+        "expression": "Had they changed",
+        "englishExplanation": "Inverted third conditional: if they had changed something, the result might have differed.",
+        "turkishExplanation": "If they had changed yerine kullanılan devrik üçüncü koşul yapısıdır.",
+        "exampleEn": "Had we left earlier, we might have arrived on time.",
+        "exampleTr": "Daha erken çıksaydık zamanında varabilirdik."
+      },
+      {
+        "segmentOrdinal": 3,
+        "type": "phrase",
+        "expression": "leaving room for",
+        "englishExplanation": "Making space or creating an opportunity for something.",
+        "turkishExplanation": "Bir şeye yer veya imkân bırakmak.",
+        "exampleEn": "They simplified the melody, leaving room for improvisation.",
+        "exampleTr": "Doğaçlamaya yer bırakarak melodiyi sadeleştirdiler."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 5,
+      "question": "What might changing the lyrics as well have caused?",
+      "options": [
+        {
+          "text": "The audience might have recognised the original more easily",
+          "isCorrect": false
+        },
+        {
+          "text": "The audience might have preferred the electric instruments",
+          "isCorrect": false
+        },
+        {
+          "text": "The audience might have found the original connection less obvious",
+          "isCorrect": true
+        },
+        {
+          "text": "The audience might have noticed the drummer more clearly",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.056Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-psychology-building-confidence-at-work.mp4"
+  },
+  "draft": {
+    "contentId": "b1-psychology-building-confidence-at-work",
+    "muxAssetId": "local-b1-psychology-building-confidence-at-work",
+    "sourceFile": "b1-psychology-building-confidence-at-work.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "psychology",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4767,
+        "text": "I used to feel nervous whenever I had to speak in a meeting.",
+        "englishExplanation": "Talking in meetings once made me anxious.",
+        "turkishExplanation": "Eskiden toplantılarda konuşmam gerektiğinde gerilirdim."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4767,
+        "endMs": 10767,
+        "text": "My manager advised me to prepare one question before each discussion.",
+        "englishExplanation": "My manager recommended planning a question ahead of every conversation.",
+        "turkishExplanation": "Yöneticim her tartışmadan önce bir soru hazırlamamı tavsiye etti."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10767,
+        "endMs": 18633,
+        "text": "At first I was afraid of saying something silly, but I gradually got used to sharing my ideas.",
+        "englishExplanation": "Initially I worried that my comments might be foolish, but sharing them slowly became comfortable.",
+        "turkishExplanation": "İlk başta saçma bir şey söylemekten korkuyordum ama yavaş yavaş fikirlerimi paylaşmaya alıştım."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18633,
+        "endMs": 22267,
+        "text": "I have already noticed a difference in how I feel.",
+        "englishExplanation": "My feelings have already changed noticeably.",
+        "turkishExplanation": "Kendimi nasıl hissettiğimde bir fark olduğunu şimdiden fark ettim."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22267,
+        "endMs": 29500,
+        "text": "Next week I am going to give a short presentation, and this time I am looking forward to it.",
+        "englishExplanation": "I have a short talk coming up next week, and I am excited about it.",
+        "turkishExplanation": "Gelecek hafta kısa bir sunum yapacağım ve bu kez onu dört gözle bekliyorum."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "nervous",
+        "gloss": "gergin"
+      },
+      {
+        "lemma": "advised",
+        "gloss": "tavsiye etmek"
+      },
+      {
+        "lemma": "gradually",
+        "gloss": "giderek"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "used to feel",
+        "englishExplanation": "Used to describes a feeling that was typical in the past.",
+        "turkishExplanation": "Used to, geçmişte düzenli yaşanan bir duyguyu ifade eder.",
+        "exampleEn": "I used to feel shy at parties.",
+        "exampleTr": "Eskiden partilerde çekingen hissederdim."
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "looking forward to",
+        "englishExplanation": "To look forward to means to feel excited about something expected.",
+        "turkishExplanation": "Look forward to, gelecekteki bir şeyi dört gözle beklemek anlamına gelir.",
+        "exampleEn": "I am looking forward to the holiday.",
+        "exampleTr": "Tatili dört gözle bekliyorum."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 2,
+      "question": "What practical advice did the manager give the speaker?",
+      "options": [
+        {
+          "text": "Avoid talking when colleagues disagree.",
+          "isCorrect": false
+        },
+        {
+          "text": "Write a presentation after every meeting.",
+          "isCorrect": false
+        },
+        {
+          "text": "Prepare a question before every discussion.",
+          "isCorrect": true
+        },
+        {
+          "text": "Wait until someone else shares ideas.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

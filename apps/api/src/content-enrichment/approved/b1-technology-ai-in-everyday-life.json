@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.122Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-technology-ai-in-everyday-life.mp4"
+  },
+  "draft": {
+    "contentId": "b1-technology-ai-in-everyday-life",
+    "muxAssetId": "local-b1-technology-ai-in-everyday-life",
+    "sourceFile": "b1-technology-ai-in-everyday-life.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "technology",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5333,
+        "text": "I have started using an AI assistant to organize my day.",
+        "englishExplanation": "I now use an artificial intelligence tool to manage my daily schedule.",
+        "turkishExplanation": "Günümü düzenlemek için bir yapay zekâ asistanı kullanmaya başladım."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5333,
+        "endMs": 11100,
+        "text": "It has helped me plan meals, find recipes, and make shopping lists.",
+        "englishExplanation": "The tool has assisted with food planning, recipes and lists of items to buy.",
+        "turkishExplanation": "Öğünleri planlamama, tarifler bulmama ve alışveriş listeleri hazırlamama yardımcı oldu."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 11100,
+        "endMs": 17167,
+        "text": "I still check the answers, because the assistant sometimes makes mistakes.",
+        "englishExplanation": "I verify its responses since the tool is not always correct.",
+        "turkishExplanation": "Yanıtları yine de kontrol ediyorum çünkü asistan bazen hata yapıyor."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 17167,
+        "endMs": 22767,
+        "text": "My sister has never used one before, so I showed her how it works.",
+        "englishExplanation": "It was new to my sister, so I demonstrated how the tool functions.",
+        "turkishExplanation": "Kız kardeşim daha önce hiç böyle bir asistan kullanmamıştı, bu yüzden ona nasıl çalıştığını gösterdim."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22767,
+        "endMs": 29500,
+        "text": "She asked it to make a travel plan, and she was surprised by how quickly it replied.",
+        "englishExplanation": "My sister requested an itinerary and was amazed at the speed of the response.",
+        "turkishExplanation": "Ondan bir seyahat planı hazırlamasını istedi ve ne kadar hızlı yanıt verdiğine şaşırdı."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "assistant",
+        "gloss": "asistan"
+      },
+      {
+        "lemma": "recipes",
+        "gloss": "tarif"
+      },
+      {
+        "lemma": "travel plan",
+        "gloss": "seyahat planı"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "phrase",
+        "expression": "makes mistakes",
+        "englishExplanation": "To make a mistake means to do something incorrectly.",
+        "turkishExplanation": "Make a mistake, hata yapmak anlamına gelir.",
+        "exampleEn": "Everyone makes mistakes.",
+        "exampleTr": "Herkes hata yapar."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "has never used",
+        "englishExplanation": "Present perfect with never describes a lack of past experience up to the present.",
+        "turkishExplanation": "Present perfect ile never, bugüne kadar yaşanmamış bir deneyimi anlatır.",
+        "exampleEn": "She has never tried this app.",
+        "exampleTr": "Bu uygulamayı daha önce hiç denemedi."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why does the speaker still check the AI assistant’s answers?",
+      "options": [
+        {
+          "text": "The tool cannot help plan any meals.",
+          "isCorrect": false
+        },
+        {
+          "text": "The sister always makes shopping lists.",
+          "isCorrect": false
+        },
+        {
+          "text": "The assistant takes too long to reply.",
+          "isCorrect": false
+        },
+        {
+          "text": "The tool can give incorrect answers.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

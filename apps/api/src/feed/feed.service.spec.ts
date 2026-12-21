@@ -1050,6 +1050,30 @@ describe("FeedService.getFeed — @deprecated v2 cursor rollout uyumluluğu", ()
 
 
 describe("Premium kesintisiz akış", () => {
+  it("ana akışta parti sınırında da her dört videodan sonra quiz gelir", async () => {
+    const catalog = Array.from({ length: 70 }, (_, i) => makeVideo(i + 1));
+    const quizzesByVideoId = new Map(catalog.map((video, i) => [video.id, [makeQuiz(i + 1)]]));
+    const service = makeFeedService({ videos: catalog, quizzesByVideoId });
+    let page = await service.getFeed(TEST_USER_ID, undefined, undefined, "all", DEFAULT_TEST_SEED, true);
+    let videosSinceQuiz = 0;
+    let quizCount = 0;
+    for (let i = 0; i < 9; i++) {
+      for (const item of page.items) {
+        if (item.type === "video") {
+          videosSinceQuiz++;
+          expect(videosSinceQuiz).toBeLessThanOrEqual(4);
+        } else if (item.type === "quiz") {
+          expect(videosSinceQuiz).toBe(4);
+          videosSinceQuiz = 0;
+          quizCount++;
+        }
+      }
+      expect(page.nextCursor).not.toBeNull();
+      page = await service.getFeed(TEST_USER_ID, page.nextCursor!);
+    }
+    expect(quizCount).toBeGreaterThan(12);
+  });
+
   it("27 video sınırında bitmez; sonraki partiler bütün katalogdan devam eder", async () => {
     const catalog = Array.from({length: 70}, (_, i) => makeVideo(i + 1, i < 27 ? "travel" : "career"));
     const service = makeFeedService({videos: catalog, quizzesByVideoId: new Map()});

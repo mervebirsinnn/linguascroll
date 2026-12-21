@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.666Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-psychology-handling-criticism.mp4"
+  },
+  "draft": {
+    "contentId": "b2-psychology-handling-criticism",
+    "muxAssetId": "local-b2-psychology-handling-criticism",
+    "sourceFile": "b2-psychology-handling-criticism.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "psychology",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5833,
+        "text": "When a colleague criticised my work, I immediately assumed that she disliked me.",
+        "englishExplanation": "The speaker initially interpreted professional criticism as a personal dislike.",
+        "turkishExplanation": "Bir iş arkadaşım işimi eleştirince hemen benden hoşlanmadığını varsaydım."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5833,
+        "endMs": 13667,
+        "text": "I might have misunderstood her intention, though, because she was actually pointing out something that could be improved.",
+        "englishExplanation": "The colleague’s actual intention may have been to identify an area for improvement.",
+        "turkishExplanation": "Yine de niyetini yanlış anlamış olabilirim, çünkü aslında geliştirilebilecek bir şeye dikkat çekiyordu."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13667,
+        "endMs": 18467,
+        "text": "Had I asked her to explain, I would have understood the problem sooner.",
+        "englishExplanation": "Asking for clarification would have led to earlier understanding.",
+        "turkishExplanation": "Açıklamasını isteseydim sorunu daha erken anlardım."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18467,
+        "endMs": 24933,
+        "text": "These days, rather than reacting immediately, I try to give myself a moment to think.",
+        "englishExplanation": "The speaker now pauses to reflect before responding.",
+        "turkishExplanation": "Bu günlerde hemen tepki vermek yerine düşünmek için kendime biraz zaman tanımaya çalışıyorum."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 24933,
+        "endMs": 29500,
+        "text": "It helps me distinguish useful feedback from my own fears.",
+        "englishExplanation": "This approach separates constructive comments from personal anxieties.",
+        "turkishExplanation": "Bu, yararlı geri bildirimleri kendi korkularımdan ayırt etmeme yardımcı oluyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "criticise",
+        "gloss": "eleştirmek"
+      },
+      {
+        "lemma": "intention",
+        "gloss": "niyet"
+      },
+      {
+        "lemma": "point out",
+        "gloss": "dikkat çekmek"
+      },
+      {
+        "lemma": "feedback",
+        "gloss": "geri bildirim"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Had I asked",
+        "englishExplanation": "Conditional inversion replaces the phrase if I had in a hypothetical past condition.",
+        "turkishExplanation": "Koşul devrik yapısı, gerçekleşmemiş geçmiş koşulunda if I had yerine kullanılır.",
+        "exampleEn": "Had she waited, she would have seen him.",
+        "exampleTr": "Bekleseydi onu görürdü."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 2,
+      "question": "What does the speaker mean by saying the colleague was “pointing out” something?",
+      "options": [
+        {
+          "text": "She was emphasising the speaker’s personal shortcomings.",
+          "isCorrect": false
+        },
+        {
+          "text": "She was describing a problem that could never be solved.",
+          "isCorrect": false
+        },
+        {
+          "text": "She was identifying an aspect of the work that needed improvement.",
+          "isCorrect": true
+        },
+        {
+          "text": "She was suggesting the speaker should change professions.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

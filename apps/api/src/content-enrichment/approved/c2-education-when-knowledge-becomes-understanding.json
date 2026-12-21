@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:49.865Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-education-when-knowledge-becomes-understanding.mp4"
+  },
+  "draft": {
+    "contentId": "c2-education-when-knowledge-becomes-understanding",
+    "muxAssetId": "local-c2-education-when-knowledge-becomes-understanding",
+    "sourceFile": "c2-education-when-knowledge-becomes-understanding.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "education",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6767,
+        "text": "Had a student merely learned the formula by heart, an unfamiliar question might have proved difficult to solve.",
+        "englishExplanation": "Simply memorising a formula might leave a learner unable to solve an unfamiliar problem.",
+        "turkishExplanation": "Bir öğrenci formülü yalnızca ezberlemiş olsaydı, alışılmadık bir soruyu çözmekte zorlanabilirdi."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6767,
+        "endMs": 13200,
+        "text": "Only by grasping the relationship the formula describes can the student decide when it should be applied.",
+        "englishExplanation": "Understanding the relationship behind the formula lets the learner decide when to use it.",
+        "turkishExplanation": "Öğrenci ancak formülün tanımladığı ilişkiyi kavrayarak onu ne zaman uygulaması gerektiğine karar verebilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13200,
+        "endMs": 21033,
+        "text": "However impressive a flawless recitation may sound, it reveals little about whether the concept can be used independently.",
+        "englishExplanation": "Even a perfect recitation tells us very little about independent use of the idea.",
+        "turkishExplanation": "Kusursuz bir ezberden aktarım ne kadar etkileyici görünürse görünsün, kavramın bağımsız olarak kullanılıp kullanılamadığı konusunda pek az şey ortaya koyar."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21033,
+        "endMs": 29500,
+        "text": "What an assessment ought to establish is the extent to which knowledge can be transferred from a familiar example to a new situation.",
+        "englishExplanation": "An evaluation should test whether knowledge transfers beyond the examples someone already knows.",
+        "turkishExplanation": "Bir değerlendirmenin ortaya koyması gereken şey, bilginin tanıdık bir örnekten yeni bir duruma ne ölçüde aktarılabildiğidir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "formula",
+        "gloss": "formül"
+      },
+      {
+        "lemma": "grasp",
+        "gloss": "kavramak"
+      },
+      {
+        "lemma": "flawless",
+        "gloss": "kusursuz"
+      },
+      {
+        "lemma": "recitation",
+        "gloss": "ezberden aktarım"
+      },
+      {
+        "lemma": "assessment",
+        "gloss": "değerlendirme"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "Had a student merely learned",
+        "englishExplanation": "Inverted had introduces an unreal past condition without if.",
+        "turkishExplanation": "Had ile başlayan devrik yapı, if kullanmadan geçmişe ilişkin gerçekleşmemiş bir koşul kurar.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "What should an assessment establish, according to the final statement?",
+      "options": [
+        {
+          "text": "Whether learners can transfer knowledge to unfamiliar situations.",
+          "isCorrect": true
+        },
+        {
+          "text": "Whether learners can recite examples without hesitation.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether learners have memorised every formula exactly.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether learners find a familiar question entertaining.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

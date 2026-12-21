@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:49.935Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-finance-the-cost-of-a-quick-fix.mp4"
+  },
+  "draft": {
+    "contentId": "c2-finance-the-cost-of-a-quick-fix",
+    "muxAssetId": "local-c2-finance-the-cost-of-a-quick-fix",
+    "sourceFile": "c2-finance-the-cost-of-a-quick-fix.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "finance",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6100,
+        "text": "Had the company invested in maintaining its equipment, it might have avoided an expensive breakdown.",
+        "englishExplanation": "Earlier investment in equipment maintenance could have prevented a costly failure.",
+        "turkishExplanation": "Şirket ekipmanının bakımına yatırım yapmış olsaydı, pahalı bir arızayı önleyebilirdi."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6100,
+        "endMs": 11633,
+        "text": "Management had assumed that deferring repairs would make the annual figures look healthier.",
+        "englishExplanation": "Managers believed delaying maintenance would improve the yearly financial results.",
+        "turkishExplanation": "Yönetim, onarımları ertelemenin yıllık rakamların daha iyi görünmesini sağlayacağını varsaymıştı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 11633,
+        "endMs": 15767,
+        "text": "Little did they realise how much production would eventually be lost.",
+        "englishExplanation": "They did not appreciate the scale of the production loss that would follow.",
+        "turkishExplanation": "Sonunda ne kadar üretim kaybı yaşanacağının pek farkında değillerdi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 15767,
+        "endMs": 22000,
+        "text": "Attractive though the initial savings seemed, they were outweighed by the cost of interrupted operations.",
+        "englishExplanation": "The tempting short-term economies were smaller than the costs of halted work.",
+        "turkishExplanation": "Başlangıçtaki tasarruflar ne kadar cazip görünse de aksayan faaliyetlerin maliyetinden daha düşük kaldı."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22000,
+        "endMs": 29500,
+        "text": "A budget can reveal the consequences of a decision only if those consequences have actually been taken into account.",
+        "englishExplanation": "A budget reflects a decision's full impact only when the effects are included.",
+        "turkishExplanation": "Bir bütçe, bir kararın sonuçlarını ancak bu sonuçlar gerçekten hesaba katıldığında ortaya koyabilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "defer",
+        "gloss": "ertelemek"
+      },
+      {
+        "lemma": "breakdown",
+        "gloss": "arıza"
+      },
+      {
+        "lemma": "outweigh",
+        "gloss": "ağır basmak"
+      },
+      {
+        "lemma": "take into account",
+        "gloss": "hesaba katmak"
+      },
+      {
+        "lemma": "consequence",
+        "gloss": "sonuç"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Little did they realise",
+        "englishExplanation": "Initial little triggers inversion and emphasises how unaware they were.",
+        "turkishExplanation": "Cümle başındaki little devrik yapı oluşturur ve farkındalığın ne kadar az olduğunu vurgular.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "Why were the initial savings ultimately unattractive?",
+      "options": [
+        {
+          "text": "The savings were invested in new equipment.",
+          "isCorrect": false
+        },
+        {
+          "text": "Annual repair costs unexpectedly disappeared.",
+          "isCorrect": false
+        },
+        {
+          "text": "Management increased production too quickly.",
+          "isCorrect": false
+        },
+        {
+          "text": "Interrupted operations cost more than the savings.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

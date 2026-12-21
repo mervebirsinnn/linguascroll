@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:49.792Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-cinema-the-reliability-of-a-narrator.mp4"
+  },
+  "draft": {
+    "contentId": "c2-cinema-the-reliability-of-a-narrator",
+    "muxAssetId": "local-c2-cinema-the-reliability-of-a-narrator",
+    "sourceFile": "c2-cinema-the-reliability-of-a-narrator.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "cinema",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7400,
+        "text": "Were a film's narrator to report every event accurately, the audience would have little reason to question the account.",
+        "englishExplanation": "If a narrator described everything truthfully, the audience would scarcely doubt the story.",
+        "turkishExplanation": "Bir filmin anlatıcısı her olayı doğru biçimde aktarsaydı, izleyicinin anlatılanları sorgulamak için pek az nedeni olurdu."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7400,
+        "endMs": 13700,
+        "text": "Some stories, however, invite viewers to infer that what is being presented may be incomplete.",
+        "englishExplanation": "Some narratives encourage audiences to deduce that the information shown is missing something.",
+        "turkishExplanation": "Ancak bazı hikâyeler izleyicileri, kendilerine sunulanların eksik olabileceği sonucunu çıkarmaya yöneltir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13700,
+        "endMs": 19233,
+        "text": "Only retrospectively can certain inconsistencies be recognised as clues.",
+        "englishExplanation": "Certain contradictions are understood as hints only when looking back.",
+        "turkishExplanation": "Bazı tutarsızlıkların aslında birer ipucu olduğu ancak geriye dönüp bakıldığında anlaşılabilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 19233,
+        "endMs": 29500,
+        "text": "Compelling though such a narrative may be, the uncertainty has to be carefully managed, lest viewers lose interest before they discover how the pieces fit together.",
+        "englishExplanation": "Although the story is engaging, the uncertainty must be balanced so the audience stays interested until everything connects.",
+        "turkishExplanation": "Böyle bir anlatı ne kadar sürükleyici olursa olsun, izleyiciler parçaların nasıl birleştiğini keşfetmeden ilgilerini kaybetmesin diye belirsizlik dikkatle yönetilmelidir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "inconsistency",
+        "gloss": "tutarsızlık"
+      },
+      {
+        "lemma": "retrospectively",
+        "gloss": "geriye dönük olarak"
+      },
+      {
+        "lemma": "narrative",
+        "gloss": "anlatı"
+      },
+      {
+        "lemma": "compelling",
+        "gloss": "sürükleyici"
+      },
+      {
+        "lemma": "uncertainty",
+        "gloss": "belirsizlik"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Only retrospectively can",
+        "englishExplanation": "Restrictive only at the start prompts subject-auxiliary inversion.",
+        "turkishExplanation": "Cümle başındaki sınırlayıcı only, yardımcı fiil ile öznenin yer değiştirmesine yol açar.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What does retrospectively suggest about inconsistencies in the film?",
+      "options": [
+        {
+          "text": "They reveal the plot before the film starts.",
+          "isCorrect": false
+        },
+        {
+          "text": "Their significance becomes clear when looking back.",
+          "isCorrect": true
+        },
+        {
+          "text": "They are irrelevant errors in the script.",
+          "isCorrect": false
+        },
+        {
+          "text": "Their meaning is always immediately obvious.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

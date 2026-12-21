@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:26.912Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-food-a-recipe-that-needs-patience.mp4"
+  },
+  "draft": {
+    "contentId": "b2-food-a-recipe-that-needs-patience",
+    "muxAssetId": "local-b2-food-a-recipe-that-needs-patience",
+    "sourceFile": "b2-food-a-recipe-that-needs-patience.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "food",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6800,
+        "text": "When I tried to make bread for the first time, I did not allow the dough to rest long enough.",
+        "englishExplanation": "On the first attempt at baking bread, the dough was given insufficient resting time.",
+        "turkishExplanation": "İlk kez ekmek yapmayı denediğimde hamuru yeterince uzun süre dinlendirmedim."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6800,
+        "endMs": 10733,
+        "text": "The loaf turned out much smaller than I had expected.",
+        "englishExplanation": "The baked bread was considerably smaller than anticipated.",
+        "turkishExplanation": "Somun beklediğimden çok daha küçük çıktı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10733,
+        "endMs": 17933,
+        "text": "My grandmother suggested leaving the dough somewhere warm until it had doubled in size.",
+        "englishExplanation": "Grandmother recommended proofing the dough in a warm place until it expanded to twice its size.",
+        "turkishExplanation": "Büyükannem hamuru hacmi iki katına çıkana kadar sıcak bir yerde bırakmamı önerdi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 17933,
+        "endMs": 23567,
+        "text": "If I had followed her instructions, the bread would probably have been lighter.",
+        "englishExplanation": "Following the advice would probably have produced airier bread.",
+        "turkishExplanation": "Onun talimatlarını uygulamış olsaydım, ekmek muhtemelen daha hafif olurdu."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 23567,
+        "endMs": 29500,
+        "text": "I have since learned to avoid rushing the process just because I am hungry.",
+        "englishExplanation": "The speaker now knows not to speed up the recipe merely because of hunger.",
+        "turkishExplanation": "O zamandan beri sırf aç olduğum için süreci aceleye getirmekten kaçınmayı öğrendim."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "dough",
+        "gloss": "hamur"
+      },
+      {
+        "lemma": "loaf",
+        "gloss": "somun"
+      },
+      {
+        "lemma": "double",
+        "gloss": "iki katına çıkmak"
+      },
+      {
+        "lemma": "instruction",
+        "gloss": "talimat"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "If I had followed",
+        "englishExplanation": "The if-clause imagines a different past condition.",
+        "turkishExplanation": "If ile kurulan past perfect, geçmişte gerçekleşmemiş bir koşulu ifade eder.",
+        "exampleEn": "If I had checked the recipe, I would have noticed the mistake.",
+        "exampleTr": "Tarifi kontrol etseydim hatayı fark ederdim."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why did the grandmother suggest waiting until the dough had doubled in size?",
+      "options": [
+        {
+          "text": "Giving the dough sufficient time would help it rise properly.",
+          "isCorrect": true
+        },
+        {
+          "text": "Keeping the dough warm would prevent it from expanding.",
+          "isCorrect": false
+        },
+        {
+          "text": "Doubling the quantity of flour would make the bread denser.",
+          "isCorrect": false
+        },
+        {
+          "text": "It was necessary to cool the loaf before baking it.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

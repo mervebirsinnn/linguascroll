@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:50.130Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-food-how-a-family-recipe-changes.mp4"
+  },
+  "draft": {
+    "contentId": "c2-food-how-a-family-recipe-changes",
+    "muxAssetId": "local-c2-food-how-a-family-recipe-changes",
+    "sourceFile": "c2-food-how-a-family-recipe-changes.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "food",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7700,
+        "text": "A recipe passed down through several generations may have changed considerably before anyone thinks to write it down.",
+        "englishExplanation": "A recipe inherited over generations may evolve substantially before anyone records it.",
+        "turkishExplanation": "Birkaç kuşak boyunca aktarılan bir tarif, biri onu yazmayı düşünene kadar önemli ölçüde değişmiş olabilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7700,
+        "endMs": 15100,
+        "text": "Ingredients may have been substituted as families moved to places where the original produce was unavailable.",
+        "englishExplanation": "Families may have replaced ingredients after moving somewhere the original products could not be obtained.",
+        "turkishExplanation": "Aileler, asıl malzemelerin bulunmadığı yerlere taşındıkça tarifteki malzemelerin yerine başkaları kullanılmış olabilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15100,
+        "endMs": 21300,
+        "text": "Were each variation to be regarded as an error, much of the recipe's history would be overlooked.",
+        "englishExplanation": "Treating every change as an error would erase much of the recipe's history.",
+        "turkishExplanation": "Her değişiklik bir hata olarak görülseydi, tarifin tarihinin büyük bir kısmı göz ardı edilirdi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21300,
+        "endMs": 29500,
+        "text": "Traditional though a particular version may seem, its form can reflect a series of practical decisions that were made long ago.",
+        "englishExplanation": "Even a seemingly traditional version may embody practical choices dating back years.",
+        "turkishExplanation": "Belirli bir tarif biçimi ne kadar geleneksel görünürse görünsün, şeklinde uzun zaman önce alınmış bir dizi pratik kararın izleri olabilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "recipe",
+        "gloss": "tarif"
+      },
+      {
+        "lemma": "generation",
+        "gloss": "kuşak"
+      },
+      {
+        "lemma": "substitute",
+        "gloss": "yerine koymak"
+      },
+      {
+        "lemma": "variation",
+        "gloss": "değişiklik"
+      },
+      {
+        "lemma": "overlook",
+        "gloss": "göz ardı etmek"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "phrase",
+        "expression": "passed down",
+        "englishExplanation": "Transferred from earlier generations to later ones.",
+        "turkishExplanation": "Önceki kuşaklardan sonraki kuşaklara aktarılmak.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What would treating each recipe variation as an error overlook?",
+      "options": [
+        {
+          "text": "The importance of cooking at the right temperature.",
+          "isCorrect": false
+        },
+        {
+          "text": "The historical changes that shaped the recipe.",
+          "isCorrect": true
+        },
+        {
+          "text": "The number of people who share the meal.",
+          "isCorrect": false
+        },
+        {
+          "text": "The need to measure every ingredient equally.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

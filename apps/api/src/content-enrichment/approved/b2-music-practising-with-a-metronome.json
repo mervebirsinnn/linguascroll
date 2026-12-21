@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.584Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-music-practising-with-a-metronome.mp4"
+  },
+  "draft": {
+    "contentId": "b2-music-practising-with-a-metronome",
+    "muxAssetId": "local-b2-music-practising-with-a-metronome",
+    "sourceFile": "b2-music-practising-with-a-metronome.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "music",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7133,
+        "text": "When I first began learning the piano, I would rush through the difficult parts of every piece.",
+        "englishExplanation": "As a beginner, the speaker used to play difficult sections too quickly.",
+        "turkishExplanation": "Piyano öğrenmeye ilk başladığımda her parçanın zor bölümlerini aceleyle geçerdim."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7133,
+        "endMs": 13733,
+        "text": "My teacher had me play the same few notes slowly while the metronome kept a steady beat.",
+        "englishExplanation": "The teacher instructed the speaker to repeat a few notes slowly in time with a regular rhythm.",
+        "turkishExplanation": "Öğretmenim metronom sabit bir tempo tutarken aynı birkaç notayı yavaşça çalmamı sağladı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13733,
+        "endMs": 19800,
+        "text": "I found it frustrating because I wanted to sound like a professional straight away.",
+        "englishExplanation": "The speaker found slow practice irritating, wanting immediate professional results.",
+        "turkishExplanation": "Hemen bir profesyonel gibi çalmak istediğim için bunu sinir bozucu buldum."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 19800,
+        "endMs": 25500,
+        "text": "Only after several weeks did I notice how much my playing had improved.",
+        "englishExplanation": "It took weeks before the speaker could recognise the progress in playing.",
+        "turkishExplanation": "Ancak birkaç hafta sonra çalışımın ne kadar geliştiğini fark ettim."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 25500,
+        "endMs": 29500,
+        "text": "Now I look forward to practising those passages.",
+        "englishExplanation": "The speaker now eagerly anticipates practising those sections.",
+        "turkishExplanation": "Artık o bölümleri çalışmayı dört gözle bekliyorum."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "metronome",
+        "gloss": "metronom"
+      },
+      {
+        "lemma": "steady",
+        "gloss": "sabit"
+      },
+      {
+        "lemma": "beat",
+        "gloss": "ritim"
+      },
+      {
+        "lemma": "look forward to",
+        "gloss": "dört gözle beklemek"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "Only after several weeks did I notice",
+        "englishExplanation": "A restrictive time expression at the start requires inversion for emphasis.",
+        "turkishExplanation": "Sınırlayıcı zaman ifadesi cümlenin başına geldiğinde vurgu için devrik yapı kullanılır.",
+        "exampleEn": "Only after the lesson did I understand.",
+        "exampleTr": "Ancak dersten sonra anladım."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "Why does the speaker say “Only after several weeks did I notice” the improvement?",
+      "options": [
+        {
+          "text": "The teacher abandoned the metronome after several lessons.",
+          "isCorrect": false
+        },
+        {
+          "text": "The benefits of slow practice became evident gradually.",
+          "isCorrect": true
+        },
+        {
+          "text": "The speaker deliberately ignored every sign of improvement.",
+          "isCorrect": false
+        },
+        {
+          "text": "The difficult pieces were replaced by completely unfamiliar ones.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

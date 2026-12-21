@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.431Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-fitness-learning-to-take-a-rest-day.mp4"
+  },
+  "draft": {
+    "contentId": "b2-fitness-learning-to-take-a-rest-day",
+    "muxAssetId": "local-b2-fitness-learning-to-take-a-rest-day",
+    "sourceFile": "b2-fitness-learning-to-take-a-rest-day.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "fitness",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6233,
+        "text": "After a difficult training session, Leo felt too tired to concentrate at work.",
+        "englishExplanation": "Leo was so exhausted after exercising that focusing on his job became difficult.",
+        "turkishExplanation": "Zorlu bir antrenmandan sonra Leo işine odaklanamayacak kadar yorgun hissetti."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6233,
+        "endMs": 12833,
+        "text": "His coach suggested taking a day off, but he insisted on going back to the gym.",
+        "englishExplanation": "His trainer recommended a break, but Leo was determined to exercise again.",
+        "turkishExplanation": "Antrenörü bir gün ara vermesini önerdi, ama Leo spor salonuna dönmekte ısrar etti."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12833,
+        "endMs": 18567,
+        "text": "He should have listened to his body instead of trying to follow the plan perfectly.",
+        "englishExplanation": "He ought to have respected his physical limits rather than rigidly sticking to the schedule.",
+        "turkishExplanation": "Planı kusursuzca uygulamaya çalışmak yerine bedenini dinlemeliydi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18567,
+        "endMs": 23333,
+        "text": "Now he makes time for lighter days as well as harder sessions.",
+        "englishExplanation": "He now includes gentler exercise alongside more demanding training.",
+        "turkishExplanation": "Artık daha yoğun antrenmanların yanı sıra daha hafif günlere de zaman ayırıyor."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 23333,
+        "endMs": 29500,
+        "text": "He has realised that being flexible can help him enjoy exercise much more.",
+        "englishExplanation": "He has learned that adjusting his routine makes exercise more enjoyable.",
+        "turkishExplanation": "Esnek olmanın egzersizden çok daha fazla keyif almasına yardımcı olabileceğini fark etti."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "concentrate",
+        "gloss": "odaklanmak"
+      },
+      {
+        "lemma": "insist on",
+        "gloss": "ısrar etmek"
+      },
+      {
+        "lemma": "flexible",
+        "gloss": "esnek"
+      },
+      {
+        "lemma": "training",
+        "gloss": "antrenman"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "should have listened",
+        "englishExplanation": "Should have with a past participle criticises a past choice.",
+        "turkishExplanation": "Should have ve üçüncü hâl geçmişteki yanlış bir tercihi eleştirmek için kullanılır.",
+        "exampleEn": "He should have taken a break.",
+        "exampleTr": "Bir mola vermeliydi."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What would “listening to his body” have involved for Leo in this situation?",
+      "options": [
+        {
+          "text": "Following the training plan regardless of physical fatigue.",
+          "isCorrect": false
+        },
+        {
+          "text": "Increasing the intensity to improve his concentration.",
+          "isCorrect": false
+        },
+        {
+          "text": "Ignoring his regular exercise routine and working longer.",
+          "isCorrect": false
+        },
+        {
+          "text": "Adjusting the training schedule when he felt exhausted.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

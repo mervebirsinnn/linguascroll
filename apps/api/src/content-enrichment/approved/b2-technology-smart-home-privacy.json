@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.756Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-technology-smart-home-privacy.mp4"
+  },
+  "draft": {
+    "contentId": "b2-technology-smart-home-privacy",
+    "muxAssetId": "local-b2-technology-smart-home-privacy",
+    "sourceFile": "b2-technology-smart-home-privacy.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "technology",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7833,
+        "text": "If every appliance in your home were connected to the internet, everyday life might become easier.",
+        "englishExplanation": "Connecting all household devices to the web could make ordinary tasks simpler.",
+        "turkishExplanation": "Evinizdeki her cihaz internete bağlı olsa, günlük yaşam daha kolay hale gelebilirdi."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7833,
+        "endMs": 16367,
+        "text": "You could switch off the lights without getting out of bed, and your heating could adjust itself while you were at work.",
+        "englishExplanation": "Remote control could turn off lights and make the heating self-regulating.",
+        "turkishExplanation": "Yataktan kalkmadan ışıkları kapatabilir, siz işteyken ısıtma sisteminiz kendi kendini ayarlayabilirdi."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 16367,
+        "endMs": 21567,
+        "text": "However, you would also need to think about who could access your data.",
+        "englishExplanation": "The convenience also raises questions about data access permissions.",
+        "turkishExplanation": "Ancak verilerinize kimlerin erişebileceğini de düşünmeniz gerekirdi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21567,
+        "endMs": 29500,
+        "text": "If I installed a smart camera, I would make sure that only my family could view the recordings.",
+        "englishExplanation": "If using a connected camera, the speaker would restrict its footage to family members.",
+        "turkishExplanation": "Akıllı bir kamera kuracak olsaydım, kayıtları yalnızca ailemin görebilmesini sağlardım."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "appliance",
+        "gloss": "cihaz"
+      },
+      {
+        "lemma": "switch off",
+        "gloss": "kapatmak"
+      },
+      {
+        "lemma": "access",
+        "gloss": "erişmek"
+      },
+      {
+        "lemma": "recordings",
+        "gloss": "kayıtlar"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "If I installed",
+        "englishExplanation": "The second conditional describes a hypothetical choice and its likely result.",
+        "turkishExplanation": "Second conditional varsayımsal bir tercihi ve olası sonucunu anlatır.",
+        "exampleEn": "If I bought a smart lock, I would change the password.",
+        "exampleTr": "Akıllı kilit alsaydım şifreyi değiştirirdim."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why does the speaker mention who could access your data?",
+      "options": [
+        {
+          "text": "Household devices are unable to store any information at all.",
+          "isCorrect": false
+        },
+        {
+          "text": "The internet usually prevents devices from exchanging information.",
+          "isCorrect": false
+        },
+        {
+          "text": "Smart technology is designed primarily to keep homes warmer.",
+          "isCorrect": false
+        },
+        {
+          "text": "Connected appliances create privacy concerns alongside their convenience.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}
