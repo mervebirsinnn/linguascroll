@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:50.043Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-fitness-measuring-performance.mp4"
+  },
+  "draft": {
+    "contentId": "c2-fitness-measuring-performance",
+    "muxAssetId": "local-c2-fitness-measuring-performance",
+    "sourceFile": "c2-fitness-measuring-performance.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "fitness",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 8033,
+        "text": "So preoccupied had a runner become with the statistics on her watch that she scarcely noticed the landscape around her.",
+        "englishExplanation": "The runner was so absorbed in her watch data that she barely saw her surroundings.",
+        "turkishExplanation": "Koşucu saatindeki istatistiklerle öylesine meşgul olmuştu ki çevresindeki manzarayı neredeyse hiç fark etmiyordu."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 8033,
+        "endMs": 13800,
+        "text": "Whenever her pace fell below the target, she interpreted it as evidence of failure.",
+        "englishExplanation": "She regarded any speed lower than her goal as proof that she had failed.",
+        "turkishExplanation": "Temposu hedefin altına düştüğünde bunu başarısızlığın kanıtı olarak yorumluyordu."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13800,
+        "endMs": 20633,
+        "text": "Not until she left the watch at home did she rediscover how enjoyable a relaxed run could be.",
+        "englishExplanation": "She remembered the pleasure of running without pressure only after leaving the watch behind.",
+        "turkishExplanation": "Saatini evde bırakana kadar rahat bir koşunun ne kadar keyifli olabileceğini yeniden keşfedemedi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 20633,
+        "endMs": 29500,
+        "text": "Useful as performance data can be, it is worth remembering that measurements represent only certain aspects of an experience.",
+        "englishExplanation": "Although metrics help, they capture just part of what someone experiences.",
+        "turkishExplanation": "Performans verileri ne kadar yararlı olsa da ölçümlerin bir deneyimin yalnızca belirli yönlerini temsil ettiğini unutmamak gerekir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "preoccupied",
+        "gloss": "meşgul"
+      },
+      {
+        "lemma": "scarcely",
+        "gloss": "neredeyse hiç"
+      },
+      {
+        "lemma": "pace",
+        "gloss": "tempo"
+      },
+      {
+        "lemma": "measurement",
+        "gloss": "ölçüm"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Not until she left the watch at home did she rediscover",
+        "englishExplanation": "A fronted not until clause triggers inversion in the following main clause.",
+        "turkishExplanation": "Başa alınan not until yapısı ana cümlede yardımcı fiil ile öznenin yer değiştirmesine yol açar.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "What limitation of performance data does the speaker highlight?",
+      "options": [
+        {
+          "text": "It always provides inaccurate information.",
+          "isCorrect": false
+        },
+        {
+          "text": "It prevents a runner from improving physically.",
+          "isCorrect": false
+        },
+        {
+          "text": "It represents just some aspects of an experience.",
+          "isCorrect": true
+        },
+        {
+          "text": "It is useless for comparing running speeds.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

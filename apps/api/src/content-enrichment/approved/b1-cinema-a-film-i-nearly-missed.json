@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:35:03.762Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-cinema-a-film-i-nearly-missed.mp4"
+  },
+  "draft": {
+    "contentId": "b1-cinema-a-film-i-nearly-missed",
+    "muxAssetId": "local-b1-cinema-a-film-i-nearly-missed",
+    "sourceFile": "b1-cinema-a-film-i-nearly-missed.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "cinema",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5433,
+        "text": "My cousin invited me to see a film that I had never heard of.",
+        "englishExplanation": "A cousin suggested seeing a movie that was unfamiliar to me.",
+        "turkishExplanation": "Kuzenim beni adını daha önce hiç duymadığım bir filmi izlemeye davet etti."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5433,
+        "endMs": 10767,
+        "text": "I thought it might be boring, because I usually watch comedies.",
+        "englishExplanation": "I expected the film to be dull because comedy is my usual choice.",
+        "turkishExplanation": "Genellikle komedi izlediğim için filmin sıkıcı olabileceğini düşündüm."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10767,
+        "endMs": 17900,
+        "text": "The story was about a young woman who travels across the country to find her family.",
+        "englishExplanation": "The film follows a young woman on a long journey to reunite with her family.",
+        "turkishExplanation": "Hikâye, ailesini bulmak için ülkeyi baştan başa dolaşan genç bir kadın hakkındaydı."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 17900,
+        "endMs": 24933,
+        "text": "While we were watching it, I began to recognise feelings that I knew from my own life.",
+        "englishExplanation": "As the movie played, I noticed emotions similar to my own experiences.",
+        "turkishExplanation": "Filmi izlerken kendi hayatımdan tanıdığım duyguları fark etmeye başladım."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 24933,
+        "endMs": 29500,
+        "text": "Afterwards, we talked about the ending all the way home.",
+        "englishExplanation": "We discussed how the film finished throughout our journey home.",
+        "turkishExplanation": "Sonrasında eve dönene kadar filmin sonu hakkında konuştuk."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "cousin",
+        "gloss": "kuzen"
+      },
+      {
+        "lemma": "boring",
+        "gloss": "sıkıcı"
+      },
+      {
+        "lemma": "recognise",
+        "gloss": "tanımak"
+      },
+      {
+        "lemma": "ending",
+        "gloss": "son"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "had never heard of",
+        "englishExplanation": "The past perfect refers to an earlier past experience.",
+        "turkishExplanation": "Past perfect, geçmişteki bir olaydan daha önceki deneyimi anlatır.",
+        "exampleEn": "I had never heard of that author.",
+        "exampleTr": "O yazarın adını daha önce hiç duymamıştım."
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "all the way home",
+        "englishExplanation": "Throughout the journey back home.",
+        "turkishExplanation": "Eve dönüş yolunun tamamında.",
+        "exampleEn": "We laughed all the way home.",
+        "exampleTr": "Eve dönene kadar güldük."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "Why did the speaker begin to connect with the film while watching it?",
+      "options": [
+        {
+          "text": "The feelings resembled personal experiences.",
+          "isCorrect": true
+        },
+        {
+          "text": "The story followed a favourite comedian.",
+          "isCorrect": false
+        },
+        {
+          "text": "The main character was a relative.",
+          "isCorrect": false
+        },
+        {
+          "text": "The film ended unexpectedly.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

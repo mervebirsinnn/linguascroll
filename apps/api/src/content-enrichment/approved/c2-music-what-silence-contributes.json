@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:50.252Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-music-what-silence-contributes.mp4"
+  },
+  "draft": {
+    "contentId": "c2-music-what-silence-contributes",
+    "muxAssetId": "local-c2-music-what-silence-contributes",
+    "sourceFile": "c2-music-what-silence-contributes.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "music",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 9067,
+        "text": "Were every musical phrase immediately followed by another, a listener might have little opportunity to absorb what had just been heard.",
+        "englishExplanation": "If musical phrases followed without a pause, listeners would have little time to process what they heard.",
+        "turkishExplanation": "Her müzik cümlesinin hemen ardından bir başkası gelseydi, dinleyici az önce duyduklarını özümsemek için pek az fırsat bulabilirdi."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 9067,
+        "endMs": 15900,
+        "text": "A carefully placed silence, brief though it may be, can alter the significance of the notes surrounding it.",
+        "englishExplanation": "Even a short and precisely timed pause can change the meaning of the adjoining notes.",
+        "turkishExplanation": "Dikkatle yerleştirilmiş bir sessizlik, ne kadar kısa olursa olsun, çevresindeki notaların anlamını değiştirebilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15900,
+        "endMs": 24700,
+        "text": "So deliberately do some performers shape these pauses that the apparent absence of sound becomes part of the interpretation.",
+        "englishExplanation": "Performers plan the pauses so intentionally that silence itself contributes to their reading of the music.",
+        "turkishExplanation": "Bazı icracılar bu duraklamaları öylesine bilinçli biçimde şekillendirir ki sesin görünürdeki yokluğu yorumun bir parçası hâline gelir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 24700,
+        "endMs": 29500,
+        "text": "What matters is how the space relates to the musical idea as a whole.",
+        "englishExplanation": "The important thing is how the pause connects to the overall musical idea.",
+        "turkishExplanation": "Önemli olan, aralığın bir bütün olarak müzikal düşünceyle nasıl ilişki kurduğudur."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "absorb",
+        "gloss": "özümsemek"
+      },
+      {
+        "lemma": "significance",
+        "gloss": "anlam"
+      },
+      {
+        "lemma": "deliberately",
+        "gloss": "bilinçli olarak"
+      },
+      {
+        "lemma": "interpretation",
+        "gloss": "yorum"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "brief though it may be",
+        "englishExplanation": "Adjective + though introduces a concessive clause.",
+        "turkishExplanation": "Sıfatın though önüne getirilmesi, karşıtlık bildiren bir yan cümle oluşturur.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why does the apparent absence of sound become part of the interpretation?",
+      "options": [
+        {
+          "text": "Performers use pauses with a deliberate musical purpose.",
+          "isCorrect": true
+        },
+        {
+          "text": "Performers need time to remember the next note.",
+          "isCorrect": false
+        },
+        {
+          "text": "Pauses remove all meaning from the surrounding notes.",
+          "isCorrect": false
+        },
+        {
+          "text": "Silence allows listeners to ignore the musical idea.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

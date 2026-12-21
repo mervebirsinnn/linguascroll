@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:09.581Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-education-planning-a-group-project.mp4"
+  },
+  "draft": {
+    "contentId": "b1-education-planning-a-group-project",
+    "muxAssetId": "local-b1-education-planning-a-group-project",
+    "sourceFile": "b1-education-planning-a-group-project.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "education",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4733,
+        "text": "Our teacher has asked us to prepare a presentation together.",
+        "englishExplanation": "The teacher wants the students to create one joint presentation.",
+        "turkishExplanation": "Öğretmenimiz bizden birlikte bir sunum hazırlamamızı istedi."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4733,
+        "endMs": 10967,
+        "text": "We have already chosen our topic, but we have not decided who will speak first yet.",
+        "englishExplanation": "The subject is settled, but the order of speakers is still uncertain.",
+        "turkishExplanation": "Konumuzu çoktan seçtik ama önce kimin konuşacağına henüz karar vermedik."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 10967,
+        "endMs": 18333,
+        "text": "Maya is better at making slides than I am, so she is going to design the presentation.",
+        "englishExplanation": "Maya will handle the slides because she has more skill at creating them.",
+        "turkishExplanation": "Maya slayt hazırlamakta benden daha iyi, bu yüzden sunumu o tasarlayacak."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18333,
+        "endMs": 22167,
+        "text": "I will find pictures and write the introduction.",
+        "englishExplanation": "My tasks are selecting images and composing the opening section.",
+        "turkishExplanation": "Ben resimleri bulup giriş bölümünü yazacağım."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22167,
+        "endMs": 29500,
+        "text": "If everyone finishes their part before Thursday, we will have enough time to practise together.",
+        "englishExplanation": "Finishing individual tasks in time will allow the group to rehearse.",
+        "turkishExplanation": "Herkes kendi bölümünü perşembeden önce bitirirse birlikte prova yapmak için yeterli zamanımız olacak."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "presentation",
+        "gloss": "sunum"
+      },
+      {
+        "lemma": "topic",
+        "gloss": "konu"
+      },
+      {
+        "lemma": "introduction",
+        "gloss": "giriş"
+      },
+      {
+        "lemma": "practise",
+        "gloss": "pratik yapmak"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "have not decided",
+        "englishExplanation": "Present perfect with not and yet expresses an unfinished decision.",
+        "turkishExplanation": "Present perfect, henüz tamamlanmamış bir kararı anlatır.",
+        "exampleEn": "We have not booked the tickets yet.",
+        "exampleTr": "Biletleri henüz ayırtmadık."
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "grammar",
+        "expression": "If everyone finishes",
+        "englishExplanation": "First conditional uses present simple in the if-clause and will in the result clause.",
+        "turkishExplanation": "First conditional, gerçekleşmesi mümkün bir koşul için kullanılır.",
+        "exampleEn": "If we leave now, we will arrive early.",
+        "exampleTr": "Şimdi çıkarsak erken varacağız."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why is Maya going to design the presentation?",
+      "options": [
+        {
+          "text": "She has already chosen the introduction.",
+          "isCorrect": false
+        },
+        {
+          "text": "She is more skilled at making slides.",
+          "isCorrect": true
+        },
+        {
+          "text": "She is the first person to speak.",
+          "isCorrect": false
+        },
+        {
+          "text": "She has found all the pictures.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

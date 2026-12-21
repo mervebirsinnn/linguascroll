@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:50.499Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-technology-human-judgement-in-automation.mp4"
+  },
+  "draft": {
+    "contentId": "c2-technology-human-judgement-in-automation",
+    "muxAssetId": "local-c2-technology-human-judgement-in-automation",
+    "sourceFile": "c2-technology-human-judgement-in-automation.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "technology",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7467,
+        "text": "Were automated decisions to become entirely opaque, people affected by them would struggle to challenge the outcome.",
+        "englishExplanation": "If automated decisions became impossible to understand, affected people would have difficulty contesting them.",
+        "turkishExplanation": "Otomatik kararlar tamamen anlaşılmaz hâle gelseydi, bunlardan etkilenen kişiler sonuçlara itiraz etmekte zorlanırdı."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7467,
+        "endMs": 14200,
+        "text": "Even a system that performs well on average may make an unreasonable decision in a particular case.",
+        "englishExplanation": "Good average results do not guarantee that every individual decision will be reasonable.",
+        "turkishExplanation": "Genel olarak iyi çalışan bir sistem bile belirli bir durumda mantıksız bir karar verebilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 14200,
+        "endMs": 20133,
+        "text": "Only when someone can explain how the result was reached can an appeal be properly considered.",
+        "englishExplanation": "A challenge to a decision can be assessed properly only when the way the result was produced is understood.",
+        "turkishExplanation": "Bir itiraz ancak birileri sonuca nasıl ulaşıldığını açıklayabildiğinde gereğince değerlendirilebilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 20133,
+        "endMs": 26967,
+        "text": "However sophisticated the software may be, those who rely on it should be able to question its conclusions.",
+        "englishExplanation": "No matter how advanced a program is, its users should be able to challenge its findings.",
+        "turkishExplanation": "Yazılım ne kadar gelişmiş olursa olsun, ona güvenenler vardığı sonuçları sorgulayabilmelidir."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 26967,
+        "endMs": 29500,
+        "text": "Accountability remains essential.",
+        "englishExplanation": "Responsibility for decisions must remain in place.",
+        "turkishExplanation": "Hesap verebilirlik vazgeçilmez olmaya devam eder."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "opaque",
+        "gloss": "anlaşılmaz"
+      },
+      {
+        "lemma": "challenge",
+        "gloss": "itiraz etmek"
+      },
+      {
+        "lemma": "appeal",
+        "gloss": "itiraz"
+      },
+      {
+        "lemma": "accountability",
+        "gloss": "hesap verebilirlik"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "Only when someone can explain",
+        "englishExplanation": "The fronted only when clause triggers inversion in the main clause.",
+        "turkishExplanation": "Başa alınan only when yan cümlesi ana cümlede devrik yapı gerektirir.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why may an appeal require someone to explain how the result was reached?",
+      "options": [
+        {
+          "text": "An explanation guarantees the outcome will be reversed.",
+          "isCorrect": false
+        },
+        {
+          "text": "An explanation eliminates the need for individual decisions.",
+          "isCorrect": false
+        },
+        {
+          "text": "An explanation enables the decision to be properly assessed.",
+          "isCorrect": true
+        },
+        {
+          "text": "An explanation makes software more complex automatically.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

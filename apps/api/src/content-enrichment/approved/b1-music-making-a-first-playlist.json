@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:09.974Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-music-making-a-first-playlist.mp4"
+  },
+  "draft": {
+    "contentId": "b1-music-making-a-first-playlist",
+    "muxAssetId": "local-b1-music-making-a-first-playlist",
+    "sourceFile": "b1-music-making-a-first-playlist.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "music",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7600,
+        "text": "When my friend asked me to make a playlist for a party, I did not know which songs to choose.",
+        "englishExplanation": "My friend wanted music for an event, but initially I was unsure about the selection.",
+        "turkishExplanation": "Arkadaşım benden bir parti için çalma listesi hazırlamamı istediğinde hangi şarkıları seçeceğimi bilmiyordum."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7600,
+        "endMs": 12967,
+        "text": "She told me to include some music that everyone could dance to.",
+        "englishExplanation": "She wanted tunes suitable for dancing and enjoyable by the group.",
+        "turkishExplanation": "Herkesin dans edebileceği bazı müzikleri listeye eklememi söyledi."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12967,
+        "endMs": 18367,
+        "text": "I asked her whether she preferred modern songs or older ones.",
+        "englishExplanation": "I asked her about her preference between recent and older music.",
+        "turkishExplanation": "Ona modern şarkıları mı yoksa eski şarkıları mı tercih ettiğini sordum."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18367,
+        "endMs": 21933,
+        "text": "In the end, we chose a mixture of both.",
+        "englishExplanation": "Our final choice included songs from both groups.",
+        "turkishExplanation": "Sonunda iki türü de içeren bir karışım seçtik."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 21933,
+        "endMs": 29500,
+        "text": "By the time the guests arrived, the playlist was ready, and everyone seemed to enjoy it.",
+        "englishExplanation": "The music list was complete before people reached the party, and they appeared to like it.",
+        "turkishExplanation": "Misafirler geldiğinde çalma listesi hazırdı ve herkes bundan keyif almış gibiydi."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "playlist",
+        "gloss": "çalma listesi"
+      },
+      {
+        "lemma": "preferred",
+        "gloss": "tercih etmek"
+      },
+      {
+        "lemma": "mixture",
+        "gloss": "karışım"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "whether she preferred",
+        "englishExplanation": "Whether introduces an indirect question with two possible choices.",
+        "turkishExplanation": "Whether, iki olasılığı olan dolaylı bir soruyu başlatır.",
+        "exampleEn": "I asked whether he preferred tea or coffee.",
+        "exampleTr": "Çayı mı kahveyi mi tercih ettiğini sordum."
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "By the time",
+        "englishExplanation": "This expression sets a time limit or reference point for an event.",
+        "turkishExplanation": "By the time, bir olayın gerçekleştiği zamanı referans alır.",
+        "exampleEn": "By the time I arrived, dinner was ready.",
+        "exampleTr": "Ben vardığımda akşam yemeği hazırdı."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What music choice did the speaker ask her friend about?",
+      "options": [
+        {
+          "text": "Whether the guests could dance together.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether she favoured modern or older songs.",
+          "isCorrect": true
+        },
+        {
+          "text": "Whether the party should start early.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether to include only classical music.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

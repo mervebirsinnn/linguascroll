@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:09.768Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-fitness-training-for-a-first-race.mp4"
+  },
+  "draft": {
+    "contentId": "b1-fitness-training-for-a-first-race",
+    "muxAssetId": "local-b1-fitness-training-for-a-first-race",
+    "sourceFile": "b1-fitness-training-for-a-first-race.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "fitness",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4300,
+        "text": "I have been running three times a week for the last month.",
+        "englishExplanation": "Regular running has been my habit for the past four weeks.",
+        "turkishExplanation": "Son bir aydır haftada üç kez koşuyorum."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4300,
+        "endMs": 9767,
+        "text": "At first I could not run for more than five minutes without stopping.",
+        "englishExplanation": "Initially my runs ended after five minutes because I needed a break.",
+        "turkishExplanation": "İlk başlarda durmadan beş dakikadan fazla koşamıyordum."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 9767,
+        "endMs": 13900,
+        "text": "Now I can finish a short route around the park.",
+        "englishExplanation": "I am now able to complete a small circuit near the park.",
+        "turkishExplanation": "Artık parkın etrafında kısa bir parkuru tamamlayabiliyorum."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 13900,
+        "endMs": 20367,
+        "text": "I am still getting used to waking up early, especially on cold mornings.",
+        "englishExplanation": "Early mornings are gradually becoming familiar, although cold weather makes it difficult.",
+        "turkishExplanation": "Özellikle soğuk sabahlarda erken kalkmaya hâlâ alışmaya çalışıyorum."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 20367,
+        "endMs": 24167,
+        "text": "My friend has offered to run with me on Sunday.",
+        "englishExplanation": "My friend volunteered to join my run on Sunday.",
+        "turkishExplanation": "Arkadaşım pazar günü benimle koşmayı teklif etti."
+      },
+      {
+        "ordinal": 6,
+        "startMs": 24167,
+        "endMs": 29500,
+        "text": "Having someone beside me makes the training feel much easier.",
+        "englishExplanation": "Having a companion makes practice seem less demanding.",
+        "turkishExplanation": "Yanımda birinin olması antrenmanı çok daha kolay hissettiriyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "route",
+        "gloss": "güzergâh"
+      },
+      {
+        "lemma": "training",
+        "gloss": "antrenman"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "have been running",
+        "englishExplanation": "Present perfect continuous describes a repeated activity continuing to the present.",
+        "turkishExplanation": "Present perfect continuous, geçmişten bugüne süren bir eylemi anlatır.",
+        "exampleEn": "I have been studying for a month.",
+        "exampleTr": "Bir aydır ders çalışıyorum."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "getting used to",
+        "englishExplanation": "To get used to means gradually becoming familiar with something.",
+        "turkishExplanation": "Get used to, bir şeye alışmak anlamına gelir.",
+        "exampleEn": "I am getting used to my new job.",
+        "exampleTr": "Yeni işime alışıyorum."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "What is the runner still getting used to?",
+      "options": [
+        {
+          "text": "Completing the first five-minute run.",
+          "isCorrect": false
+        },
+        {
+          "text": "Choosing a shorter route in the park.",
+          "isCorrect": false
+        },
+        {
+          "text": "Making a plan for a Sunday race.",
+          "isCorrect": false
+        },
+        {
+          "text": "Getting out of bed early on cold days.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

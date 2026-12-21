@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.618Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-cinema-stories-told-out-of-order.mp4"
+  },
+  "draft": {
+    "contentId": "c1-cinema-stories-told-out-of-order",
+    "muxAssetId": "local-c1-cinema-stories-told-out-of-order",
+    "sourceFile": "c1-cinema-stories-told-out-of-order.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "cinema",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4900,
+        "text": "Some filmmakers begin with an event whose causes are revealed much later.",
+        "englishExplanation": "In some films, an incident is presented before viewers learn its causes.",
+        "turkishExplanation": "Bazı film yapımcıları, nedenleri çok daha sonra ortaya çıkan bir olayla başlar."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4900,
+        "endMs": 13400,
+        "text": "By withholding information that would normally be given at the beginning, they invite the audience to develop its own explanations.",
+        "englishExplanation": "Delaying key information encourages viewers to form their own interpretations.",
+        "turkishExplanation": "Normalde başlangıçta verilecek bilgileri saklayarak izleyicileri kendi açıklamalarını geliştirmeye teşvik ederler."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13400,
+        "endMs": 20500,
+        "text": "A scene that initially seems insignificant may acquire new meaning once the earlier events have been shown.",
+        "englishExplanation": "A previously unimportant scene may take on new significance when prior events are revealed.",
+        "turkishExplanation": "İlk başta önemsiz görünen bir sahne, daha önceki olaylar gösterildiğinde yeni bir anlam kazanabilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 20500,
+        "endMs": 29500,
+        "text": "The technique works particularly well when the viewer can revisit what has already been seen without losing sight of the characters' motivations.",
+        "englishExplanation": "The approach works if viewers can reassess past scenes and still understand why characters act.",
+        "turkishExplanation": "Bu teknik, izleyici karakterlerin motivasyonlarını gözden kaçırmadan daha önce gördüklerini yeniden değerlendirebildiğinde özellikle iyi işler."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "withholding",
+        "gloss": "saklamak"
+      },
+      {
+        "lemma": "initially",
+        "gloss": "ilk başta"
+      },
+      {
+        "lemma": "insignificant",
+        "gloss": "önemsiz"
+      },
+      {
+        "lemma": "acquire",
+        "gloss": "kazanmak"
+      },
+      {
+        "lemma": "revisit",
+        "gloss": "yeniden değerlendirmek"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "whose causes",
+        "englishExplanation": "A relative possessive clause links an event to its causes.",
+        "turkishExplanation": "Whose, olay ile o olayın nedenleri arasında sahiplik ilişkisi kuran ilgi zamiridir.",
+        "exampleEn": "We met a writer whose books are popular.",
+        "exampleTr": "Kitapları popüler olan bir yazarla tanıştık."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "losing sight of",
+        "englishExplanation": "Failing to keep something important in mind.",
+        "turkishExplanation": "Önemli bir şeyi gözden kaçırmak.",
+        "exampleEn": "Do not lose sight of your original goal.",
+        "exampleTr": "Asıl hedefini gözden kaçırma."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why might an initially insignificant scene acquire new meaning?",
+      "options": [
+        {
+          "text": "Because viewers have forgotten the main characters",
+          "isCorrect": false
+        },
+        {
+          "text": "Because earlier events have since been revealed",
+          "isCorrect": true
+        },
+        {
+          "text": "Because the filmmaker changes the scene’s soundtrack",
+          "isCorrect": false
+        },
+        {
+          "text": "Because the audience learns about the actors",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

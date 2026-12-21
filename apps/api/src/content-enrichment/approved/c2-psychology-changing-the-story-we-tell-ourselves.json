@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:50.361Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c2-psychology-changing-the-story-we-tell-ourselves.mp4"
+  },
+  "draft": {
+    "contentId": "c2-psychology-changing-the-story-we-tell-ourselves",
+    "muxAssetId": "local-c2-psychology-changing-the-story-we-tell-ourselves",
+    "sourceFile": "c2-psychology-changing-the-story-we-tell-ourselves.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "psychology",
+    "category": "general",
+    "cefrLevel": "C2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6900,
+        "text": "A person who has struggled with a task may come to regard the struggle as proof of a permanent limitation.",
+        "englishExplanation": "Someone who found a task difficult may begin to see that difficulty as proof of an enduring inability.",
+        "turkishExplanation": "Bir görevde zorlanmış olan kişi, bu zorluğu kalıcı bir sınırlılığın kanıtı olarak görmeye başlayabilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6900,
+        "endMs": 15000,
+        "text": "Yet were they to interpret the experience as information about what they still needed to learn, their next attempt might feel different.",
+        "englishExplanation": "Reinterpreting the difficulty as information about what to learn may change how the next try feels.",
+        "turkishExplanation": "Oysa bu deneyimi, hâlâ öğrenmeleri gerekenler hakkında bilgi olarak yorumlasalardı, bir sonraki denemeleri daha farklı hissettirebilirdi."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15000,
+        "endMs": 21533,
+        "text": "However firmly a particular belief has taken root, it need not determine every future choice.",
+        "englishExplanation": "A deeply established belief does not necessarily have to govern everyone's later decisions.",
+        "turkishExplanation": "Belirli bir inanç ne kadar sağlam kök salmış olursa olsun, gelecekteki her seçimi belirlemesi gerekmez."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21533,
+        "endMs": 29500,
+        "text": "What deserves examination is the inference drawn from the experience and the extent to which it remains justified.",
+        "englishExplanation": "We should examine the conclusion drawn from the experience and ask how far it is still warranted.",
+        "turkishExplanation": "İncelenmesi gereken şey, deneyimden çıkarılan sonuç ve bu sonucun ne ölçüde hâlâ haklı bir temele dayandığıdır."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "limitation",
+        "gloss": "sınırlılık"
+      },
+      {
+        "lemma": "interpret",
+        "gloss": "yorumlamak"
+      },
+      {
+        "lemma": "take root",
+        "gloss": "kök salmak"
+      },
+      {
+        "lemma": "inference",
+        "gloss": "çıkarım"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "phrase",
+        "expression": "taken root",
+        "englishExplanation": "Become firmly established, as a belief or habit.",
+        "turkishExplanation": "Bir inanç veya alışkanlığın sağlam biçimde yerleşmesi.",
+        "exampleEn": null,
+        "exampleTr": null
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "What deserves examination when a person draws an inference from difficulty?",
+      "options": [
+        {
+          "text": "Whether the task can be avoided permanently.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether the person always succeeds on the first attempt.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether future choices should be identical to past ones.",
+          "isCorrect": false
+        },
+        {
+          "text": "Whether the inference remains justified by the experience.",
+          "isCorrect": true
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

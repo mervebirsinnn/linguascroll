@@ -61,6 +61,9 @@ const PAGE_SIZE = 12;
  * yorum VE feed-cursor.ts'teki sabit BİRLİKTE elle güncellenmeli.
  */
 const MAX_SESSION_VIDEOS = 27;
+// Kesintisiz ana akışta plan sınırı da dört videoluk quiz grubunun sonuna
+// denk gelmeli. Aksi halde 27'lik planın son üç videosu sonraki quiz'i geciktirir.
+const MAX_CONTINUOUS_MAIN_FEED_VIDEOS = MAX_SESSION_VIDEOS - (MAX_SESSION_VIDEOS % VIDEOS_PER_QUIZ);
 /** `watchedAsOf`: oturumun başladığı an (ms). Cursor'da taşınır; her parti izleme geçmişini bu ana sabitlenmiş
  * okur, böylece oturum içinde izlenen bir video sonraki partinin sırasını kaydırıp tekrar/atlama üretmez. */
 type ContinuousContext = { continuous?: boolean; preferences?: FeedPreferences; scopedCount?: number; watchedAsOf?: number };
@@ -146,7 +149,8 @@ export class FeedService {
     // Oturum başı anlık görüntü: bu an cursor'a yazılır, sonraki partiler aynı geçmişle aynı sırayı yeniden üretir.
     const watchedAsOf = Date.now();
     const personalizedVideos = await this.personalizationService.getPersonalizedVideos(userId, candidates, scope, preference, sessionSeed, new Date(watchedAsOf));
-    const boundedVideos = personalizedVideos.slice(0, MAX_SESSION_VIDEOS);
+    const maxVideos = continuous && allowance.unlimited && scope === "all" ? MAX_CONTINUOUS_MAIN_FEED_VIDEOS : MAX_SESSION_VIDEOS;
+    const boundedVideos = personalizedVideos.slice(0, maxVideos);
 
     const plan = await this.composePlan(boundedVideos);
     return this.buildPage(userId, platform, plan, 0, scope, sessionSeed, { continuous, preferences: preference, scopedCount: scope === "all" ? undefined : boundedVideos.length, watchedAsOf });
@@ -175,7 +179,8 @@ export class FeedService {
     const offset = Math.max(0, ranked.findIndex((v) => v.id === lastVideo) + 1);
     const rotated = [...ranked.slice(offset), ...ranked.slice(0, offset)];
     const unseen = rotated.filter((v) => !recent.has(v.id));
-    const selected = (unseen.length ? unseen : rotated).slice(0, remaining > 0 ? Math.min(MAX_SESSION_VIDEOS, remaining) : MAX_SESSION_VIDEOS);
+    const maxVideos = scope === "all" ? MAX_CONTINUOUS_MAIN_FEED_VIDEOS : MAX_SESSION_VIDEOS;
+    const selected = (unseen.length ? unseen : rotated).slice(0, remaining > 0 ? Math.min(maxVideos, remaining) : maxVideos);
     return {plan: await this.composePlan(selected), scopedCount: scopedCount + (remaining > 0 ? selected.length : 0)};
   }
 

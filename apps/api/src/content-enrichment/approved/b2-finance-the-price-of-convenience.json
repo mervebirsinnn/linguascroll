@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.361Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-finance-the-price-of-convenience.mp4"
+  },
+  "draft": {
+    "contentId": "b2-finance-the-price-of-convenience",
+    "muxAssetId": "local-b2-finance-the-price-of-convenience",
+    "sourceFile": "b2-finance-the-price-of-convenience.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "finance",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 4200,
+        "text": "I wish I had checked my monthly subscriptions sooner.",
+        "englishExplanation": "The speaker regrets reviewing recurring payments so late.",
+        "turkishExplanation": "Keşke aylık aboneliklerimi daha erken kontrol etseydim."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 4200,
+        "endMs": 15067,
+        "text": "By the time I noticed how much money was leaving my account, I had been paying for two services that I rarely used for almost a year.",
+        "englishExplanation": "The speaker discovered that rarely used services had cost money for nearly twelve months.",
+        "turkishExplanation": "Hesabımdan ne kadar para çıktığını fark ettiğimde, neredeyse bir yıldır nadiren kullandığım iki hizmete ödeme yapıyordum."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15067,
+        "endMs": 21000,
+        "text": "If I had cancelled them earlier, I could have saved enough for a weekend trip.",
+        "englishExplanation": "Cancelling sooner would have freed enough money for a short trip.",
+        "turkishExplanation": "Onları daha önce iptal etseydim, bir hafta sonu gezisine yetecek kadar para biriktirebilirdim."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21000,
+        "endMs": 29500,
+        "text": "Now I review my bank statement every month and cancel anything that no longer seems worth the cost.",
+        "englishExplanation": "The speaker now checks monthly transactions and stops paying for services with insufficient value.",
+        "turkishExplanation": "Artık her ay banka ekstremi inceliyor ve maliyetine artık değmediğini düşündüğüm her şeyi iptal ediyorum."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "subscription",
+        "gloss": "abonelik"
+      },
+      {
+        "lemma": "cancel",
+        "gloss": "iptal etmek"
+      },
+      {
+        "lemma": "bank statement",
+        "gloss": "banka ekstresi"
+      },
+      {
+        "lemma": "worth",
+        "gloss": "değer"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "had been paying",
+        "englishExplanation": "Past perfect continuous highlights a continuing action before a past event.",
+        "turkishExplanation": "Past perfect continuous geçmişteki başka bir olaydan önce devam eden eylemi vurgular.",
+        "exampleEn": "I had been waiting for an hour when she arrived.",
+        "exampleTr": "O geldiğinde bir saattir bekliyordum."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 2,
+      "question": "What does the phrase “by the time I noticed” reveal about the payments?",
+      "options": [
+        {
+          "text": "The services had started charging only after the speaker noticed them.",
+          "isCorrect": false
+        },
+        {
+          "text": "The speaker had already cancelled all services before the charges began.",
+          "isCorrect": false
+        },
+        {
+          "text": "The payments had been continuing before the speaker recognised the problem.",
+          "isCorrect": true
+        },
+        {
+          "text": "The renewed subscriptions were a deliberate decision to save money.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

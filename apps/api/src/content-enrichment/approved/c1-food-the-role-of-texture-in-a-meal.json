@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.734Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-food-the-role-of-texture-in-a-meal.mp4"
+  },
+  "draft": {
+    "contentId": "c1-food-the-role-of-texture-in-a-meal",
+    "muxAssetId": "local-c1-food-the-role-of-texture-in-a-meal",
+    "sourceFile": "c1-food-the-role-of-texture-in-a-meal.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "food",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5767,
+        "text": "A dish can be made more interesting by combining ingredients whose textures contrast.",
+        "englishExplanation": "Contrasting textures can increase the appeal of a dish.",
+        "turkishExplanation": "Bir yemek, dokuları farklılık gösteren malzemeler bir araya getirilerek daha ilgi çekici hâle getirilebilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5767,
+        "endMs": 12467,
+        "text": "A soft filling wrapped in a crisp pastry, for example, may produce a more varied sensation with each bite.",
+        "englishExplanation": "Mixing softness and crispness provides a different experience in every mouthful.",
+        "turkishExplanation": "Örneğin, çıtır bir hamura sarılmış yumuşak bir iç harç, her lokmada daha çeşitli bir his yaratabilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12467,
+        "endMs": 20500,
+        "text": "Having chosen the principal ingredients, a cook can decide whether anything needs to be roasted, blended, or served raw.",
+        "englishExplanation": "After selecting the main ingredients, the cook chooses suitable preparation methods.",
+        "turkishExplanation": "Ana malzemeleri seçtikten sonra aşçı, herhangi bir malzemenin fırınlanması, karıştırılması ya da çiğ servis edilmesi gerekip gerekmediğine karar verebilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 20500,
+        "endMs": 29500,
+        "text": "What matters is how the elements work together, since a single overwhelming texture can make even a carefully flavoured dish feel monotonous.",
+        "englishExplanation": "Harmonious textures are important because one dominant texture can make a tasty dish boring.",
+        "turkishExplanation": "Önemli olan unsurların birlikte nasıl uyum sağladığıdır; çünkü tek bir baskın doku, özenle tatlandırılmış bir yemeği bile tekdüze hissettirebilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "textures",
+        "gloss": "dokular"
+      },
+      {
+        "lemma": "filling",
+        "gloss": "iç harç"
+      },
+      {
+        "lemma": "crisp",
+        "gloss": "çıtır"
+      },
+      {
+        "lemma": "sensation",
+        "gloss": "his"
+      },
+      {
+        "lemma": "principal",
+        "gloss": "ana"
+      },
+      {
+        "lemma": "monotonous",
+        "gloss": "tekdüze"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "whose textures contrast",
+        "englishExplanation": "A possessive relative clause describes a feature of the ingredients.",
+        "turkishExplanation": "Whose, malzemelerin özelliğini belirten sahiplik ilgi cümlesi kurar.",
+        "exampleEn": "Choose vegetables whose colours contrast.",
+        "exampleTr": "Renkleri farklılık gösteren sebzeleri seç."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "What matters is",
+        "englishExplanation": "A wh-cleft construction emphasises the factor that is important.",
+        "turkishExplanation": "What ... is yapısı önemli unsuru vurgular.",
+        "exampleEn": "What matters is how it tastes.",
+        "exampleTr": "Önemli olan tadının nasıl olduğudur."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "Why can an overwhelming texture make a carefully flavoured dish monotonous?",
+      "options": [
+        {
+          "text": "It makes the dish require different ingredients",
+          "isCorrect": false
+        },
+        {
+          "text": "It disrupts the balance between the elements",
+          "isCorrect": true
+        },
+        {
+          "text": "It makes the dish taste excessively spicy",
+          "isCorrect": false
+        },
+        {
+          "text": "It reduces the available cooking methods",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

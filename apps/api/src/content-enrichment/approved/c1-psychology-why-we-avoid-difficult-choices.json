@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.677Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-psychology-why-we-avoid-difficult-choices.mp4"
+  },
+  "draft": {
+    "contentId": "c1-psychology-why-we-avoid-difficult-choices",
+    "muxAssetId": "local-c1-psychology-why-we-avoid-difficult-choices",
+    "sourceFile": "c1-psychology-why-we-avoid-difficult-choices.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "psychology",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 6533,
+        "text": "The longer we put off a difficult decision, the more complicated it may seem to become.",
+        "englishExplanation": "Delaying a challenging choice can make it feel increasingly complex.",
+        "turkishExplanation": "Zor bir kararı ne kadar ertelersek o karar o kadar karmaşık görünmeye başlayabilir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 6533,
+        "endMs": 12700,
+        "text": "What we are often avoiding is the uncomfortable feeling associated with choosing.",
+        "englishExplanation": "People frequently try to escape the discomfort of making choices.",
+        "turkishExplanation": "Çoğu zaman kaçındığımız şey, seçim yapmakla ilişkili rahatsız edici duygudur."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12700,
+        "endMs": 21867,
+        "text": "Having accepted that no option will be entirely perfect, we may find it easier to compare the available alternatives.",
+        "englishExplanation": "Accepting imperfection can simplify the comparison of possible choices.",
+        "turkishExplanation": "Hiçbir seçeneğin tamamen kusursuz olmayacağını kabul ettikten sonra mevcut alternatifleri karşılaştırmayı daha kolay bulabiliriz."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 21867,
+        "endMs": 29500,
+        "text": "This does not guarantee that the decision will turn out well, but it can make it more manageable to reach one.",
+        "englishExplanation": "It cannot ensure a satisfactory outcome but can ease the process of choosing.",
+        "turkishExplanation": "Bu, kararın iyi sonuçlanacağını garanti etmez ama bir karara varmayı daha kolay yönetilebilir hâle getirebilir."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "put off",
+        "gloss": "ertelemek"
+      },
+      {
+        "lemma": "complicated",
+        "gloss": "karmaşık"
+      },
+      {
+        "lemma": "uncomfortable",
+        "gloss": "rahatsız edici"
+      },
+      {
+        "lemma": "entirely",
+        "gloss": "tamamen"
+      },
+      {
+        "lemma": "manageable",
+        "gloss": "yönetilebilir"
+      },
+      {
+        "lemma": "turn out",
+        "gloss": "sonuçlanmak"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "phrase",
+        "expression": "put off",
+        "englishExplanation": "To postpone something until a later time.",
+        "turkishExplanation": "Bir şeyi daha sonraki bir zamana ertelemek.",
+        "exampleEn": "Do not put off the decision.",
+        "exampleTr": "Kararı erteleme."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "turn out well",
+        "englishExplanation": "To end with a satisfactory result.",
+        "turkishExplanation": "İyi sonuçlanmak.",
+        "exampleEn": "Everything turned out well.",
+        "exampleTr": "Her şey iyi sonuçlandı."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "What change may make it easier to compare available alternatives?",
+      "options": [
+        {
+          "text": "Waiting until more options become available",
+          "isCorrect": false
+        },
+        {
+          "text": "Selecting the option with the simplest explanation",
+          "isCorrect": false
+        },
+        {
+          "text": "Accepting that no option will be completely perfect",
+          "isCorrect": true
+        },
+        {
+          "text": "Ignoring the uncomfortable feelings behind the choice",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

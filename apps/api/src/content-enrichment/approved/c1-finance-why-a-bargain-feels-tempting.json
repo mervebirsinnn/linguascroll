@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.435Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-finance-why-a-bargain-feels-tempting.mp4"
+  },
+  "draft": {
+    "contentId": "c1-finance-why-a-bargain-feels-tempting",
+    "muxAssetId": "local-c1-finance-why-a-bargain-feels-tempting",
+    "sourceFile": "c1-finance-why-a-bargain-feels-tempting.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "finance",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7933,
+        "text": "People are often tempted by products marked as reduced, even when they had no intention of buying them.",
+        "englishExplanation": "A discount can induce people to consider unplanned purchases.",
+        "turkishExplanation": "İnsanlar satın alma niyetleri olmasa bile, fiyatı düşürülmüş olarak işaretlenen ürünleri çoğu zaman cazip bulur."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7933,
+        "endMs": 14667,
+        "text": "The more prominently the original price is displayed, the more attractive the offer may appear.",
+        "englishExplanation": "Making the initial price highly visible increases the apparent appeal.",
+        "turkishExplanation": "İlk fiyat ne kadar belirgin gösterilirse teklif o kadar cazip görünebilir."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 14667,
+        "endMs": 24033,
+        "text": "Having seen a large discount, a shopper might concentrate on how much they could save instead of asking whether they need the item.",
+        "englishExplanation": "Seeing a high discount can shift the shopper’s focus from need to savings.",
+        "turkishExplanation": "Büyük bir indirim gördükten sonra alışveriş yapan kişi ürüne ihtiyacı olup olmadığını sormak yerine ne kadar tasarruf edebileceğine yoğunlaşabilir."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 24033,
+        "endMs": 29500,
+        "text": "It is worth considering the purchase carefully before reaching for a wallet.",
+        "englishExplanation": "It is sensible to assess a purchase before taking out money.",
+        "turkishExplanation": "Cüzdana uzanmadan önce satın almayı dikkatle değerlendirmeye değer."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "tempted",
+        "gloss": "cezbedilmiş"
+      },
+      {
+        "lemma": "intention",
+        "gloss": "niyet"
+      },
+      {
+        "lemma": "prominently",
+        "gloss": "belirgin biçimde"
+      },
+      {
+        "lemma": "discount",
+        "gloss": "indirim"
+      },
+      {
+        "lemma": "purchase",
+        "gloss": "satın alma"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "grammar",
+        "expression": "The more prominently",
+        "englishExplanation": "A comparative clause introduces a proportionate change in the second clause.",
+        "turkishExplanation": "The more..., the more... yapısı iki değişken arasındaki orantıyı gösterir.",
+        "exampleEn": "The more you practise, the more confident you become.",
+        "exampleTr": "Ne kadar çok pratik yaparsan kendine o kadar çok güvenirsin."
+      },
+      {
+        "segmentOrdinal": 3,
+        "type": "phrase",
+        "expression": "instead of",
+        "englishExplanation": "Introduces what is replaced by another action.",
+        "turkishExplanation": "Bir eylemin yerine başka bir eylemin yapıldığını belirtir.",
+        "exampleEn": "Walk instead of driving.",
+        "exampleTr": "Araba kullanmak yerine yürü."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "Why might a large discount affect a shopper’s judgement?",
+      "options": [
+        {
+          "text": "It makes them focus on whether a product will last",
+          "isCorrect": false
+        },
+        {
+          "text": "It makes them focus on the quality of an item",
+          "isCorrect": false
+        },
+        {
+          "text": "It makes them focus on the savings instead of need",
+          "isCorrect": true
+        },
+        {
+          "text": "It makes them focus on comparing other shops",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

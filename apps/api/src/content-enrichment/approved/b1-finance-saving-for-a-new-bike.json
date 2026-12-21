@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:09.655Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-finance-saving-for-a-new-bike.mp4"
+  },
+  "draft": {
+    "contentId": "b1-finance-saving-for-a-new-bike",
+    "muxAssetId": "local-b1-finance-saving-for-a-new-bike",
+    "sourceFile": "b1-finance-saving-for-a-new-bike.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "finance",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5167,
+        "text": "I used to spend most of my pocket money on snacks and games.",
+        "englishExplanation": "In the past I spent nearly all my allowance on small treats and entertainment.",
+        "turkishExplanation": "Eskiden harçlığımın büyük kısmını atıştırmalıklara ve oyunlara harcardım."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5167,
+        "endMs": 11133,
+        "text": "Now I put a little money aside every week because I want to buy a bicycle.",
+        "englishExplanation": "I save part of my money each week to pay for a bike.",
+        "turkishExplanation": "Şimdi bisiklet almak istediğim için her hafta biraz para bir kenara koyuyorum."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 11133,
+        "endMs": 18233,
+        "text": "Last month I nearly spent my savings on a pair of shoes, but I changed my mind.",
+        "englishExplanation": "I almost bought shoes with my savings, then I made a different decision.",
+        "turkishExplanation": "Geçen ay birikimimi neredeyse bir çift ayakkabıya harcıyordum ama fikrimi değiştirdim."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18233,
+        "endMs": 24100,
+        "text": "Saving has become easier since I started writing down my expenses.",
+        "englishExplanation": "Tracking what I spend has made it simpler to save money.",
+        "turkishExplanation": "Giderlerimi not etmeye başladığımdan beri para biriktirmek daha kolay hâle geldi."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 24100,
+        "endMs": 29500,
+        "text": "I feel pleased whenever the amount in my savings jar grows.",
+        "englishExplanation": "I am happy when I see more money accumulating in my jar.",
+        "turkishExplanation": "Birikim kavanozumdaki miktar arttıkça mutlu oluyorum."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "pocket money",
+        "gloss": "harçlık"
+      },
+      {
+        "lemma": "savings",
+        "gloss": "birikim"
+      },
+      {
+        "lemma": "expenses",
+        "gloss": "gider"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "used to spend",
+        "englishExplanation": "Used to describes a past habit that has changed.",
+        "turkishExplanation": "Used to, geçmişteki ve artık değişmiş bir alışkanlığı anlatır.",
+        "exampleEn": "I used to walk to school.",
+        "exampleTr": "Eskiden okula yürüyerek giderdim."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "writing down",
+        "englishExplanation": "To write down means to record something in writing.",
+        "turkishExplanation": "Write down, bir şeyi not etmek anlamına gelir.",
+        "exampleEn": "Write down your expenses.",
+        "exampleTr": "Giderlerini not et."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 4,
+      "question": "What made saving easier for the speaker?",
+      "options": [
+        {
+          "text": "Buying a second pair of shoes.",
+          "isCorrect": false
+        },
+        {
+          "text": "Spending more on snacks and games.",
+          "isCorrect": false
+        },
+        {
+          "text": "Keeping a written record of expenses.",
+          "isCorrect": true
+        },
+        {
+          "text": "Putting all money into a bike shop.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

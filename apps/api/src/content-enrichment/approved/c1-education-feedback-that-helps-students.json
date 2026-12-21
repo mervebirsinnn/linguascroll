@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.802Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-education-feedback-that-helps-students.mp4"
+  },
+  "draft": {
+    "contentId": "c1-education-feedback-that-helps-students",
+    "muxAssetId": "local-c1-education-feedback-that-helps-students",
+    "sourceFile": "c1-education-feedback-that-helps-students.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "education",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 8467,
+        "text": "What distinguishes useful feedback from a simple mark is the information it provides about how a piece of work can be improved.",
+        "englishExplanation": "Useful feedback offers guidance for improving work, unlike a grade alone.",
+        "turkishExplanation": "Yararlı geri bildirimi basit bir nottan ayıran şey, bir çalışmanın nasıl geliştirilebileceği hakkında sağladığı bilgidir."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 8467,
+        "endMs": 15800,
+        "text": "Having been shown where their reasoning was incomplete, students can examine their own decisions more carefully.",
+        "englishExplanation": "When weaknesses in their thinking are pointed out, learners can review their choices.",
+        "turkishExplanation": "Muhakemelerinin nerede eksik kaldığı kendilerine gösterildikten sonra öğrenciler kendi kararlarını daha dikkatle inceleyebilirler."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15800,
+        "endMs": 23467,
+        "text": "The teacher need not identify every mistake, provided that the comments direct attention to the central issue.",
+        "englishExplanation": "Feedback does not need to list every error if it focuses on the most important problem.",
+        "turkishExplanation": "Yorumların dikkati temel soruna yönlendirmesi koşuluyla öğretmenin her hatayı belirlemesi gerekmez."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 23467,
+        "endMs": 29500,
+        "text": "The more clearly the next step is understood, the easier it becomes to act on the advice.",
+        "englishExplanation": "Clear guidance about the next action makes it simpler to follow recommendations.",
+        "turkishExplanation": "Bir sonraki adım ne kadar açık anlaşılırsa tavsiyeyi uygulamak o kadar kolaylaşır."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "useful feedback",
+        "gloss": "yararlı geri bildirim"
+      },
+      {
+        "lemma": "reasoning",
+        "gloss": "muhakeme"
+      },
+      {
+        "lemma": "incomplete",
+        "gloss": "eksik"
+      },
+      {
+        "lemma": "examine",
+        "gloss": "incelemek"
+      },
+      {
+        "lemma": "central issue",
+        "gloss": "temel sorun"
+      },
+      {
+        "lemma": "act on",
+        "gloss": "uygulamak"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "provided that",
+        "englishExplanation": "Introduces a condition that must be satisfied.",
+        "turkishExplanation": "Bir koşulun karşılanması gerektiğini belirtir.",
+        "exampleEn": "You can revise the work, provided that you explain your changes.",
+        "exampleTr": "Değişikliklerini açıklaman koşuluyla çalışmayı gözden geçirebilirsin."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "grammar",
+        "expression": "The more clearly the next step is understood",
+        "englishExplanation": "A proportional comparative structure connects clarity with ease of action.",
+        "turkishExplanation": "Orantılı karşılaştırma yapısı, açıklık arttıkça uygulamanın kolaylaştığını belirtir.",
+        "exampleEn": "The more clearly you explain it, the easier it becomes to follow.",
+        "exampleTr": "Ne kadar açık anlatırsan takip etmek o kadar kolaylaşır."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "When can a teacher avoid identifying every mistake?",
+      "options": [
+        {
+          "text": "When the student has received a high mark",
+          "isCorrect": false
+        },
+        {
+          "text": "When comments draw attention to the central issue",
+          "isCorrect": true
+        },
+        {
+          "text": "When all errors are minor grammatical mistakes",
+          "isCorrect": false
+        },
+        {
+          "text": "When other students provide individual comments",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

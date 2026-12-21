@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T23:14:10.270Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b2-education-discovering-what-went-wrong.mp4"
+  },
+  "draft": {
+    "contentId": "b2-education-discovering-what-went-wrong",
+    "muxAssetId": "local-b2-education-discovering-what-went-wrong",
+    "sourceFile": "b2-education-discovering-what-went-wrong.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "education",
+    "category": "general",
+    "cefrLevel": "B2",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 7867,
+        "text": "After receiving a disappointing exam result, Daniel asked his teacher what he could have done differently.",
+        "englishExplanation": "Daniel wanted to know how he might have improved after a poor exam outcome.",
+        "turkishExplanation": "Hayal kırıklığı yaratan bir sınav sonucu aldıktan sonra Daniel öğretmenine neyi farklı yapabileceğini sordu."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 7867,
+        "endMs": 15367,
+        "text": "She explained that he had spent too much time memorising definitions and too little time applying them.",
+        "englishExplanation": "His teacher identified an imbalance between learning definitions by heart and using them.",
+        "turkishExplanation": "Öğretmeni, tanımları ezberlemeye çok fazla, uygulamaya ise çok az zaman ayırdığını açıkladı."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 15367,
+        "endMs": 20333,
+        "text": "He wished he had tried more practice questions before the exam.",
+        "englishExplanation": "He regretted not doing more exercises ahead of the test.",
+        "turkishExplanation": "Sınavdan önce daha fazla alıştırma sorusu çözmüş olmayı diledi."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 20333,
+        "endMs": 29500,
+        "text": "Now, whenever he learns a new concept, he attempts to explain it in his own words before checking whether he has understood it.",
+        "englishExplanation": "Daniel now tests understanding by attempting to describe each new idea independently.",
+        "turkishExplanation": "Artık ne zaman yeni bir kavram öğrense, onu anlayıp anlamadığını kontrol etmeden önce kendi sözcükleriyle açıklamaya çalışıyor."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "definition",
+        "gloss": "tanım"
+      },
+      {
+        "lemma": "memorise",
+        "gloss": "ezberlemek"
+      },
+      {
+        "lemma": "apply",
+        "gloss": "uygulamak"
+      },
+      {
+        "lemma": "concept",
+        "gloss": "kavram"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 3,
+        "type": "grammar",
+        "expression": "wished he had tried",
+        "englishExplanation": "Wish with past perfect expresses regret about a past action.",
+        "turkishExplanation": "Wish ve past perfect geçmişte bir eylemin gerçekleşmemesinden duyulan pişmanlığı belirtir.",
+        "exampleEn": "She wished she had prepared earlier.",
+        "exampleTr": "Daha erken hazırlanmış olmayı diledi."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 2,
+      "question": "According to the teacher, why did memorising definitions fail to prepare Daniel adequately?",
+      "options": [
+        {
+          "text": "He selected questions that were beyond his expected level.",
+          "isCorrect": false
+        },
+        {
+          "text": "He devoted insufficient time to using the material in practice.",
+          "isCorrect": true
+        },
+        {
+          "text": "He read explanations that contradicted his teacher’s lessons.",
+          "isCorrect": false
+        },
+        {
+          "text": "He concentrated on concepts outside the examination syllabus.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

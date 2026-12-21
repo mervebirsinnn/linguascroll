@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:34:27.493Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "c1-fitness-team-sport-under-pressure.mp4"
+  },
+  "draft": {
+    "contentId": "c1-fitness-team-sport-under-pressure",
+    "muxAssetId": "local-c1-fitness-team-sport-under-pressure",
+    "sourceFile": "c1-fitness-team-sport-under-pressure.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "fitness",
+    "category": "general",
+    "cefrLevel": "C1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 5500,
+        "text": "Rarely does a team play its best when every member is worried about making mistakes.",
+        "englishExplanation": "Fear of failure prevents a team from performing at its highest level.",
+        "turkishExplanation": "Her oyuncu hata yapmaktan endişe ettiğinde bir takım nadiren en iyi oyununu oynar."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 5500,
+        "endMs": 12833,
+        "text": "In one amateur basketball club, the coach encouraged players to discuss what had gone wrong after each match.",
+        "englishExplanation": "The coach helped players review their mistakes after every game.",
+        "turkishExplanation": "Bir amatör basketbol kulübünde antrenör, oyuncuları her maçtan sonra neyin yanlış gittiğini tartışmaya teşvik etti."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 12833,
+        "endMs": 18700,
+        "text": "Instead of blaming one another, they identified decisions that could have been made differently.",
+        "englishExplanation": "They examined choices they could have altered instead of assigning fault.",
+        "turkishExplanation": "Birbirlerini suçlamak yerine farklı şekilde alınabilecek kararları belirlediler."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 18700,
+        "endMs": 22967,
+        "text": "What improved was their willingness to communicate under pressure.",
+        "englishExplanation": "They became better at talking to each other in stressful situations.",
+        "turkishExplanation": "Gelişen şey, baskı altında iletişim kurma isteklilikleriydi."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 22967,
+        "endMs": 29500,
+        "text": "As the season progressed, they began supporting whichever teammate was in the best position to help.",
+        "englishExplanation": "Over time, they learned to support the player best placed to assist.",
+        "turkishExplanation": "Sezon ilerledikçe yardım etmek için en uygun konumda bulunan takım arkadaşını desteklemeye başladılar."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "rarely",
+        "gloss": "nadiren"
+      },
+      {
+        "lemma": "amateur",
+        "gloss": "amatör"
+      },
+      {
+        "lemma": "encouraged",
+        "gloss": "teşvik etti"
+      },
+      {
+        "lemma": "blaming",
+        "gloss": "suçlamak"
+      },
+      {
+        "lemma": "willingness",
+        "gloss": "isteklilik"
+      },
+      {
+        "lemma": "under pressure",
+        "gloss": "baskı altında"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 1,
+        "type": "grammar",
+        "expression": "Rarely does a team play",
+        "englishExplanation": "An initial negative-frequency adverb requires inversion of auxiliary and subject.",
+        "turkishExplanation": "Olumsuz sıklık zarfı başa geldiğinde yardımcı fiil özneden önce gelir.",
+        "exampleEn": "Rarely do we see such teamwork.",
+        "exampleTr": "Böyle bir takım çalışmasını nadiren görürüz."
+      },
+      {
+        "segmentOrdinal": 4,
+        "type": "phrase",
+        "expression": "under pressure",
+        "englishExplanation": "In a situation involving stress or strong demands.",
+        "turkishExplanation": "Stresli veya yoğun beklentilerin bulunduğu durumda.",
+        "exampleEn": "She stayed calm under pressure.",
+        "exampleTr": "Baskı altında sakin kaldı."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 3,
+      "question": "How did the players respond to their mistakes after the coach’s advice?",
+      "options": [
+        {
+          "text": "They assigned responsibility to individual teammates",
+          "isCorrect": false
+        },
+        {
+          "text": "They identified decisions they could have taken differently",
+          "isCorrect": true
+        },
+        {
+          "text": "They avoided revisiting difficult moments from matches",
+          "isCorrect": false
+        },
+        {
+          "text": "They concentrated on technical skills in isolation",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}

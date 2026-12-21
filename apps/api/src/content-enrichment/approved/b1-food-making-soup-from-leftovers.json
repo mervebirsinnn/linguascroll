@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "approval": {
+    "approvedAt": "2026-12-21T18:35:04.041Z",
+    "qualityStatusAtApproval": "pass",
+    "acknowledgedIssueCodes": [],
+    "note": null
+  },
+  "media": {
+    "localFileName": "b1-food-making-soup-from-leftovers.mp4"
+  },
+  "draft": {
+    "contentId": "b1-food-making-soup-from-leftovers",
+    "muxAssetId": "local-b1-food-making-soup-from-leftovers",
+    "sourceFile": "b1-food-making-soup-from-leftovers.mp4",
+    "storageKey": null,
+    "durationMs": 29500,
+    "topic": "food",
+    "category": "general",
+    "cefrLevel": "B1",
+    "segments": [
+      {
+        "ordinal": 1,
+        "startMs": 0,
+        "endMs": 8100,
+        "text": "Yesterday I found some carrots and a few potatoes in the fridge, but I did not have much else.",
+        "englishExplanation": "There were only a few vegetables available at home the previous day.",
+        "turkishExplanation": "Dün buzdolabında birkaç havuç ve patates buldum ama başka pek bir şey yoktu."
+      },
+      {
+        "ordinal": 2,
+        "startMs": 8100,
+        "endMs": 13933,
+        "text": "Instead of ordering dinner, I decided to make a vegetable soup.",
+        "englishExplanation": "Rather than getting a meal delivered, I chose to cook soup.",
+        "turkishExplanation": "Akşam yemeği sipariş etmek yerine sebze çorbası yapmaya karar verdim."
+      },
+      {
+        "ordinal": 3,
+        "startMs": 13933,
+        "endMs": 19300,
+        "text": "I added a little oil and enough water to cover the vegetables.",
+        "englishExplanation": "I used a small amount of oil and poured in water until all the vegetables were covered.",
+        "turkishExplanation": "Biraz yağ ve sebzelerin üzerini örtecek kadar su ekledim."
+      },
+      {
+        "ordinal": 4,
+        "startMs": 19300,
+        "endMs": 23067,
+        "text": "While the soup was cooking, I made some toast.",
+        "englishExplanation": "As the soup heated, I prepared toasted bread.",
+        "turkishExplanation": "Çorba pişerken biraz kızarmış ekmek yaptım."
+      },
+      {
+        "ordinal": 5,
+        "startMs": 23067,
+        "endMs": 29500,
+        "text": "There was enough soup left for lunch the following day, so I put it in a container.",
+        "englishExplanation": "The remaining soup was enough for tomorrow’s lunch, so I stored it in a food box.",
+        "turkishExplanation": "Ertesi gün öğle yemeğine yetecek kadar çorba kalmıştı, ben de onu bir saklama kabına koydum."
+      }
+    ],
+    "vocabulary": [
+      {
+        "lemma": "fridge",
+        "gloss": "buzdolabı"
+      },
+      {
+        "lemma": "vegetable soup",
+        "gloss": "sebze çorbası"
+      },
+      {
+        "lemma": "container",
+        "gloss": "saklama kabı"
+      }
+    ],
+    "learningPoints": [
+      {
+        "segmentOrdinal": 2,
+        "type": "phrase",
+        "expression": "Instead of ordering",
+        "englishExplanation": "Instead of followed by an -ing form introduces the action that is replaced.",
+        "turkishExplanation": "Instead of, yerine başka bir eylem yapılan işi anlatır ve ardından -ing biçimi gelir.",
+        "exampleEn": "Instead of driving, we walked.",
+        "exampleTr": "Arabaya binmek yerine yürüdük."
+      },
+      {
+        "segmentOrdinal": 5,
+        "type": "phrase",
+        "expression": "the following day",
+        "englishExplanation": "The day after the day being discussed.",
+        "turkishExplanation": "Sözü edilen günden sonraki gün.",
+        "exampleEn": "We met the following day.",
+        "exampleTr": "Ertesi gün buluştuk."
+      }
+    ],
+    "quiz": {
+      "segmentOrdinal": 5,
+      "question": "Why did the speaker put the remaining soup in a container?",
+      "options": [
+        {
+          "text": "There was enough for the next day’s lunch.",
+          "isCorrect": true
+        },
+        {
+          "text": "The vegetables were still waiting to cook.",
+          "isCorrect": false
+        },
+        {
+          "text": "The soup needed more water and oil.",
+          "isCorrect": false
+        },
+        {
+          "text": "The speaker planned to order dinner.",
+          "isCorrect": false
+        }
+      ]
+    },
+    "quality": {
+      "status": "pass",
+      "issues": []
+    }
+  }
+}
