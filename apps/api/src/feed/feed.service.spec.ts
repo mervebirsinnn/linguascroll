@@ -64,7 +64,7 @@ function makeQuiz(n: number): FeedQuiz {
 }
 
 /**
- * MAX_SESSION_VIDEOS=27'yi TAM dolduran ve MAX_SESSION_FEED_ITEMS=33'e TAM oturan
+ * MAX_SESSION_VIDEOS=27'yi dolduran ve normal quiz sıklığıyla 33 öğe üreten
  * bir senaryo (Chunk 14, 4:1 cadence — eskiden 2:1/40 idi): 30 video (ilk 27'si
  * kullanılacak, son 3'ü bound testi için fazladan). 6 quiz — HER 4'lü video
  * grubunun (v1-v4)/(v5-v8)/... EN YENİ (4.) videosundan kaynaklanıyor (grubun
@@ -600,6 +600,27 @@ describe("FeedService.getFeed — transcript segment enrichment (Chunk 10)", () 
  * placement bug'ı YOK. Bu testler regression'a karşı bunu SABİTLİYOR.
  */
 describe("FeedService.getFeed — quiz placement invariant (video → segment → quiz → feed plan)", () => {
+  it("27 gramer videosu ve üç anlık quiz içeren planın tüm sayfalarını döndürür", async () => {
+    const immediateIds = [
+      "e09db6a8-b9a1-47d7-badd-f697908b0946",
+      "7d0c600f-193a-44fb-a6c1-f585892d0953",
+      "fbe0c975-288b-4c51-a9c8-f860299e352a",
+    ];
+    const videos = makeFullSessionVideos().slice(0, 27).map((video, index) => ({
+      ...video, category: "cabincrew" as const, id: immediateIds[index] ?? video.id,
+    }));
+    const quizzesByVideoId = new Map(videos.map((video, index) => [video.id, [makeQuiz(index + 1)]]));
+    const service = makeFeedService({ videos, quizzesByVideoId });
+    const items: FeedItem[] = [];
+    let cursor: string | undefined;
+    do {
+      const page = await service.getFeed(TEST_USER_ID, cursor, undefined, "cabincrew");
+      items.push(...page.items);
+      cursor = page.nextCursor ?? undefined;
+    } while (cursor);
+    expect(items.filter(item => item.type === "video")).toHaveLength(27);
+    expect(items.filter(item => item.type === "quiz")).toHaveLength(9);
+  });
   type FlatItem = { type: "video" | "quiz"; id: string };
 
   async function collectFullSession(service: FeedService, userId: string): Promise<FlatItem[]> {
