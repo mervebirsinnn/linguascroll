@@ -52,9 +52,8 @@ const PAGE_SIZE = 12;
  * şimdi değil.
  *
  * MAX_SESSION_FEED_ITEMS (feed-cursor.ts) ile KARIŞTIRILMAMALI: o, cursor'ın
- * kendi başına uyguladığı ayrı bir invariant. Bugün 27 video + 4:1 quiz cadence
- * (Chunk 14 — eskiden 2:1, bkz. VIDEOS_PER_QUIZ yorumu) teorik olarak EN FAZLA
- * 27 + floor(27/4) = 33 item'a denk düşüyor (assertFitsSessionBound bunu
+ * kendi başına uyguladığı ayrı bir invariant. Üç anlık quiz ve kalan 24
+ * videonun altı grup quizi toplamda 36 öğeye denk düşüyor (assertFitsSessionBound bunu
  * runtime'da doğruluyor) ama bu iki sabit BİLİNÇLİ OLARAK ayrı tutuluyor
  * (Chunk 8 review kararı) — feed-cursor.ts'teki MAX_SESSION_FEED_ITEMS bu üst
  * sınırı YANSITMALI, otomatik türetilmiyor. Cadence her değiştiğinde bu iki
@@ -388,7 +387,7 @@ function toFeedPlanItemRef(item: ComposedItem): FeedPlanItemRef {
 }
 
 /**
- * MAX_SESSION_VIDEOS + 2:1 quiz cadence'in matematiksel olarak
+ * Videolar ile anlık ve grup quizlerinin toplamının
  * MAX_SESSION_FEED_ITEMS'ı aşmadığını runtime'da doğrular. İki sabit bilinçli
  * olarak ayrı dosyalarda/ayrı invariant olarak tutulduğu için (Chunk 8 kararı),
  * biri ileride değişirse diğerinin sessizce ihlal edilmesini önlüyor.

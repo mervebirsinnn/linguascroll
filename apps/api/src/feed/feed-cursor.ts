@@ -44,14 +44,10 @@ export const LEGACY_FEED_CURSOR_VERSION = 2;
  * devasa bir plan dizisi (ve dolayısıyla devasa bir batch-resolve sorgusu)
  * enjekte etmesini önlemek (Chunk 8 review düzeltmesi #1).
  *
- * Chunk 14: FeedService'teki MAX_SESSION_VIDEOS=27 + VIDEOS_PER_QUIZ=4 (4:1
- * cadence, eskiden 2:1) ile üretilebilecek GERÇEK teorik maksimum plan uzunluğu
- * 27 + floor(27/4) = 33 — eski 40 (2:1 cadence'in üst sınırı) artık bunu
- * yansıtmıyordu. Keyfi bir "güvenlik payı" EKLENMEDİ: 33, cadence
- * değiştirilmediği sürece interleaveFeed'in üretebileceği MUTLAK üst sınır
- * (assertFitsSessionBound bunu her session'da runtime'da doğrular).
+ * Üç gramer videosu kendi quizini hemen gösterir. Kalan 24 video en çok
+ * altı grup quizi getirir: en dolu plan 27 + 3 + 6 = 36 öğe taşır.
  */
-export const MAX_SESSION_FEED_ITEMS = 33;
+export const MAX_SESSION_FEED_ITEMS = 36;
 
 const feedPlanItemRefSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("video"), id: z.string().uuid() }),
