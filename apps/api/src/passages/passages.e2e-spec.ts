@@ -293,6 +293,72 @@ describe("GET /passages ve POST /passages/questions/:id/answer (e2e, gerçek Pos
     });
   });
 
+  describe("DELETE /passages/answers", () => {
+    it("sıfırlama sınırı sunucu saatinden alınır; kimlik zorunlu ve yanıt önbelleğe alınmaz", async () => {
+      await request(app.getHttpServer()).get("/passages/answers/reset-cutoff").expect(401);
+      const { authorization } = await createAuthenticatedUser(db);
+      const start = Date.now();
+      const res = await request(app.getHttpServer()).get("/passages/answers/reset-cutoff").set("Authorization", authorization).expect("Cache-Control", "no-store").expect(200);
+      expect(res.body.before).toBeGreaterThanOrEqual(start);
+      expect(res.body.before).toBeLessThanOrEqual(Date.now());
+    });
+
+    it("kimlik doğrulaması ve geçerli geçmiş zaman sınırı zorunludur", async () => {
+      const cutoff = String(Date.now() - 60_000);
+      await request(app.getHttpServer()).delete("/passages/answers").query({ before: cutoff }).expect(401);
+      const { authorization, userId } = await createAuthenticatedUser(db);
+      const fixture = await createPassageFixture(db, { slug: "reset-validation" });
+      const q = fixture.questions[0]!;
+      await db.insert(passageAnswersTable).values({ userId, questionId: q.questionId, optionId: q.correctOptionId, isCorrect: true, answeredAt: new Date(1000) });
+
+      for (const query of [{}, { before: "" }, { before: "0" }, { before: "-1" }, { before: "1.2" }, { before: "1e5" }, { before: "foo" }, { before: "9007199254740992" }, { before: String(Date.now() + 600_000) }, { before: [cutoff, cutoff] }]) {
+        await request(app.getHttpServer()).delete("/passages/answers").set("Authorization", authorization).query(query).expect(400);
+      }
+      expect(await db.select().from(passageAnswersTable)).toHaveLength(1);
+    });
+
+    it("yalnız kendi zaman sınırına kadarki cevapları siler; tekrar isteği yeni cevaplara ve kayıtlı kelimelere dokunmaz", async () => {
+      const a = await createAuthenticatedUser(db);
+      const b = await createAuthenticatedUser(db);
+      const fixture = await createPassageFixture(db, { slug: "reset" });
+      const [q1, q2, q3] = fixture.questions;
+      const cutoff = Date.now() - 60_000;
+      const old = new Date(cutoff - 1000);
+      const later = new Date(cutoff + 1000);
+      await db.insert(passageAnswersTable).values([
+        { userId: a.userId, questionId: q1!.questionId, optionId: q1!.correctOptionId, isCorrect: true, answeredAt: old },
+        { userId: a.userId, questionId: q2!.questionId, optionId: q2!.correctOptionId, isCorrect: true, answeredAt: new Date(cutoff) },
+        { userId: a.userId, questionId: q3!.questionId, optionId: q3!.correctOptionId, isCorrect: true, answeredAt: later },
+        { userId: b.userId, questionId: q1!.questionId, optionId: q1!.correctOptionId, isCorrect: true, answeredAt: old },
+      ]);
+      await db.insert(userSavedWordsTable).values({ userId: a.userId, wordId: fixture.wordId });
+
+      const reset = () => request(app.getHttpServer()).delete("/passages/answers").set("Authorization", a.authorization).query({ before: String(cutoff) });
+      await reset().expect(204);
+
+      const page = passagePageSchema.parse((await getPassages(a.authorization).expect(200)).body).items[0]!;
+      if (page.access !== "open") throw new Error("açık metin bekleniyordu");
+      expect(page.questions[0]!.result).toBeNull();
+      expect(page.questions[1]!.result).toBeNull();
+      expect(page.questions[2]!.result).not.toBeNull();
+      expect(page.paragraphs[0]!.some((run) => run.word?.saved)).toBe(true);
+
+      const forB = passagePageSchema.parse((await getPassages(b.authorization).expect(200)).body).items[0]!;
+      if (forB.access !== "open") throw new Error("açık metin bekleniyordu");
+      expect(forB.questions[0]!.result).not.toBeNull();
+
+      await answer(a.authorization, q1!.questionId, { optionId: q1!.wrongOptionId }).expect(200);
+      await reset().expect(204);
+      const remaining = await db.select().from(passageAnswersTable);
+      expect(remaining).toHaveLength(3);
+      expect(remaining).toEqual(expect.arrayContaining([
+        expect.objectContaining({ userId: a.userId, questionId: q1!.questionId, optionId: q1!.wrongOptionId }),
+        expect.objectContaining({ userId: a.userId, questionId: q3!.questionId }),
+        expect.objectContaining({ userId: b.userId, questionId: q1!.questionId }),
+      ]));
+    });
+  });
+
   describe("geçiş (span) kimliği ve cümlesi", () => {
     it("aynı kelimenin iki geçişi run'larda AYRI spanId ve KENDİ cümlesiyle gelir; id'ler DB span id'leridir", async () => {
       const { authorization } = await createAuthenticatedUser(db);

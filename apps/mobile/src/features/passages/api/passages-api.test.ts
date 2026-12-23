@@ -1,7 +1,7 @@
-import { answerPassageQuestion, fetchPassages, PassagesApiError, savePassageWord } from "./passages-api";
+import { answerPassageQuestion, fetchPassageAnswerResetCutoff, fetchPassages, PassagesApiError, resetPassageAnswers, savePassageWord } from "./passages-api";
 
-const mockAuthHeaders = jest.fn(() => Promise.resolve({ Authorization: "Bearer test-id-token" }));
-jest.mock("../../identity/auth-headers", () => ({ authHeaders: () => mockAuthHeaders() }));
+const mockAuthHeaders = jest.fn((_uid?: string) => Promise.resolve({ Authorization: "Bearer test-id-token" }));
+jest.mock("../../identity/auth-headers", () => ({ authHeaders: (uid?: string) => mockAuthHeaders(uid) }));
 
 const uuid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 
@@ -16,6 +16,29 @@ describe("passages api", () => {
     global.fetch = spy as unknown as typeof fetch;
     return spy;
   }
+
+  it("reset için kullanıcıya bağlı token ve sabit kesim zamanı gönderir, 204'te JSON okumaz", async () => {
+    const spy = jest.fn().mockResolvedValue({ ok: true, status: 204 });
+    global.fetch = spy as unknown as typeof fetch;
+    await expect(resetPassageAnswers("firebase-a", 1700000000000)).resolves.toBeUndefined();
+    expect(mockAuthHeaders).toHaveBeenLastCalledWith("firebase-a");
+    expect(spy.mock.calls[0][0]).toContain("/passages/answers?before=1700000000000");
+    expect(spy.mock.calls[0][1]).toMatchObject({ method: "DELETE", headers: { Authorization: "Bearer test-id-token" } });
+  });
+
+  it("sunucu kesim zamanını beklenen hesabın token'ıyla alır", async () => {
+    const spy = mockFetch({ ok: true, json: { before: 1700000000000 } });
+    await expect(fetchPassageAnswerResetCutoff("firebase-a")).resolves.toBe(1700000000000);
+    expect(mockAuthHeaders).toHaveBeenLastCalledWith("firebase-a");
+    expect(spy.mock.calls[0][0]).toContain("/passages/answers/reset-cutoff");
+  });
+
+  it("token beklenen hesaba ait değilse reset isteğini göndermez", async () => {
+    const spy = mockFetch({ ok: true, status: 204 });
+    mockAuthHeaders.mockRejectedValueOnce(new Error("account changed"));
+    await expect(resetPassageAnswers("firebase-a", 1700000000000)).rejects.toThrow("account changed");
+    expect(spy).not.toHaveBeenCalled();
+  });
 
   it("fetchPassages: seviye query'de, cursor yoksa eklenmez, kimlik yalnız Authorization header'ında (userId yok)", async () => {
     const spy = mockFetch({ ok: true, json: { items: [], nextCursor: null } });

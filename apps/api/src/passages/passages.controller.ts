@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Query, UseGuards } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Delete, Get, Header, HttpCode, Param, ParseUUIDPipe, Post, Query, UseGuards } from "@nestjs/common";
 import {
   answerPassageQuestionRequestSchema,
   passagesQuerySchema,
@@ -21,6 +21,24 @@ export class PassagesController {
   @Get()
   list(@Query() query: unknown, @AuthUserId() userId: string, @RequestPlatform() platform: ClientPlatform | null): Promise<PassagePage> {
     return this.passagesService.listPassages(userId, this.parseQuery(query), platform);
+  }
+
+  // Sıfırlama için istemci saatine güvenilmez; istemci bu sunucu zamanını saklayıp tekrar denemelerinde aynen kullanır.
+  @Get("answers/reset-cutoff")
+  @Header("Cache-Control", "no-store")
+  resetCutoff(): { before: number } {
+    return { before: Date.now() };
+  }
+
+  // Sabit zaman sınırı, ağda gecikmiş bir sıfırlama isteğinin yeni oturumda verilen cevapları silmesini önler.
+  @Delete("answers")
+  @HttpCode(204)
+  resetAnswers(@Query("before") before: unknown, @AuthUserId() userId: string): Promise<void> {
+    const cutoff = typeof before === "string" && before.length > 0 && !/\D/.test(before) ? Number(before) : NaN;
+    if (!Number.isSafeInteger(cutoff) || cutoff <= 0 || cutoff > Date.now()) {
+      throw new BadRequestException("before geçmiş bir epoch milisaniye değeri olmalıdır");
+    }
+    return this.passagesService.resetAnswers(userId, new Date(cutoff));
   }
 
   // POST ama kaynak YARATMIYOR, bir cevabı kaydedip değerlendiriyor: 200 (quizzes answer ile aynı karar). questionId path

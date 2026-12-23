@@ -67,7 +67,7 @@ import * as Sentry from "@sentry/react-native";
 import { FirebaseError } from "firebase/app";
 import { linkWithCredential, OAuthProvider, reauthenticateWithCredential, signInWithCredential } from "@firebase/auth";
 import { fetchWithTimeout } from "../../shared/fetch-with-timeout";
-import { linkAppleAccount, reauthenticateForDeletion } from "./auth-gateway";
+import { getIdToken, linkAppleAccount, reauthenticateForDeletion } from "./auth-gateway";
 
 const RAW_NONCE = "ab".repeat(32);
 const appleSignIn = jest.mocked(AppleAuthentication.signInAsync);
@@ -90,6 +90,13 @@ beforeEach(() => {
   mockUser.uid = "guest-uid";
   mockUser.isAnonymous = true;
   mockUser.providerData = [];
+});
+
+it("hesaba bağlı token yalnız beklenen Firebase kullanıcısı için üretilir", async () => {
+  await expect(getIdToken("guest-uid")).resolves.toBe("firebase-id-token");
+  mockUser.getIdToken.mockClear();
+  await expect(getIdToken("other-user")).rejects.toThrow();
+  expect(mockUser.getIdToken).not.toHaveBeenCalled();
 });
 
 describe("linkAppleAccount", () => {

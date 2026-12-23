@@ -12,6 +12,7 @@ import {
 import { API_BASE_URL } from "../../../shared/api-base-url";
 import { fetchWithTimeout } from "../../../shared/fetch-with-timeout";
 import { authHeaders } from "../../identity/auth-headers";
+import { z } from "zod";
 
 /**
  * Okuma pratiği (Okuma / Paragraf Pratiği) için ince fetch sarmalayıcıları — yalnız HTTP + wire doğrulaması; durum
@@ -31,10 +32,32 @@ export class PassagesApiError extends Error {
   }
 }
 
-async function request(url: string, init: RequestInit, failureMessage: string): Promise<unknown> {
+/** Cihaz saati sunucudan ileri/geri olabilir; silme sınırı sunucunun saatine sabitlenir. */
+export async function fetchPassageAnswerResetCutoff(firebaseUid: string): Promise<number> {
+  const json = await request(`${API_BASE_URL}/passages/answers/reset-cutoff`, {}, "Sıfırlama zamanı alınamadı", firebaseUid);
+  return z.object({ before: z.number().int().positive().safe() }).parse(json).before;
+}
+
+/** DELETE başarıda 204 döner. Kuyrukta beklerken hesap değiştiyse yeni hesabın token'ı kullanılmaz. */
+export async function resetPassageAnswers(firebaseUid: string, before: number): Promise<void> {
+  const params = new URLSearchParams({ before: String(before) });
   let response: Response;
   try {
-    response = await fetchWithTimeout(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), ...(await authHeaders()) } });
+    response = await fetchWithTimeout(`${API_BASE_URL}/passages/answers?${params.toString()}`, {
+      method: "DELETE",
+      headers: await authHeaders(firebaseUid),
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw new PassagesApiError("Cevaplar sıfırlanamadı", undefined, true);
+    throw error;
+  }
+  if (!response.ok) throw new PassagesApiError("Cevaplar sıfırlanamadı", response.status);
+}
+
+async function request(url: string, init: RequestInit, failureMessage: string, firebaseUid?: string): Promise<unknown> {
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(url, { ...init, headers: { ...(init.headers as Record<string, string> | undefined), ...(await authHeaders(firebaseUid)) } });
   } catch (error) {
     // authHeaders() oturum yoksa kendi hatasını fırlatır: olduğu gibi geçer. Yalnız ağ/timeout (abort) çevrilir.
     if (error instanceof Error && error.name === "AbortError") throw new PassagesApiError(failureMessage, undefined, true);
