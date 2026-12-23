@@ -14,6 +14,8 @@ Use this as a routing map, then query the local symbol index and open only the r
 
 ## API and service routing
 
+2026-12-24 — Reading answers reset on re-entry after at least ten minutes away from Reading. The app stores explicit departures per account. Level switches and shorter absences preserve answers. Authenticated GET `/passages/answers/reset-cutoff` issues a server timestamp. The app persists that cutoff before DELETE `/passages/answers?before=<epoch-ms>` and reuses it on retries. Deploy the API before distributing the mobile build.
+
 | HTTP path | Controller / service |
 | --- | --- |
 | `GET /health` | `app.controller.ts` |

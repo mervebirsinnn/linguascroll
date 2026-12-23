@@ -8,7 +8,7 @@ import { isAppleSignInAvailable } from './src/features/identity/auth-gateway';
 import { SignInScreen } from './src/features/identity/SignInScreen';
 import { useAuth } from './src/features/identity/use-auth';
 import { MemoryFlow } from './src/features/memory/components/MemoryFlow';
-import { PassagesFlow } from './src/features/passages/components/PassagesFlow';
+import { PassagesEntry } from './src/features/passages/components/PassagesEntry';
 import { initialPassageLevel } from './src/features/passages/passages-state';
 import { CABINCREW_ENABLED, gatedEntry, PASSAGES_ENABLED, shouldRenderPassages } from './src/shared/feature-flags';
 import { OnboardingFlow } from './src/features/onboarding/OnboardingFlow';
@@ -163,11 +163,12 @@ function App() {
           onChangeLevel={onboarding.updateLevel}
         />
       )}
-      {identity.status === 'success' && onboarding.status === 'success' && onboarding.state.completed && shouldRenderPassages(PASSAGES_ENABLED, mode) && (
+      {identity.status === 'success' && signedIn !== null && onboarding.status === 'success' && onboarding.state.completed && shouldRenderPassages(PASSAGES_ENABLED, mode) && (
         // Okuma pratiği: Memory ile aynı conditional-render deseni (navigasyon kütüphanesi yok). key=userId → hesap değişince tüm durum sıfırlanır.
-        <PassagesFlow
-          key={identity.userId}
+        <PassagesEntry
+          key={`${identity.userId}:${signedIn.session.uid}`}
           userId={identity.userId}
+          firebaseUid={signedIn.session.uid}
           account={account}
           initialLevel={initialPassageLevel(onboarding.state.preferences.level)}
           onBack={() => setMode('feed')}

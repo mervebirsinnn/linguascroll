@@ -19,6 +19,6 @@ export function clientPlatformHeader(os: string): Pick<UserRequestHeaders, "X-Cl
   return os === "ios" || os === "android" ? { [CLIENT_PLATFORM_HEADER]: os } : {};
 }
 
-export async function authHeaders(): Promise<UserRequestHeaders> {
-  return { Authorization: `Bearer ${await getIdToken()}`, ...clientPlatformHeader(Platform.OS) };
+export async function authHeaders(expectedUid?: string): Promise<UserRequestHeaders> {
+  return { Authorization: `Bearer ${await getIdToken(expectedUid)}`, ...clientPlatformHeader(Platform.OS) };
 }

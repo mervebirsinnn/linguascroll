@@ -1,5 +1,5 @@
 import { Inject, Injectable } from "@nestjs/common";
-import { and, eq } from "drizzle-orm";
+import { and, eq, lte } from "drizzle-orm";
 import { DRIZZLE_DB, type Database } from "../database/database.module";
 import { passageAnswersTable } from "./passage-answers.schema";
 import { passageOptionsTable } from "./passages.schema";
@@ -29,6 +29,11 @@ export type RecordPassageAnswerResult =
 @Injectable()
 export class PassageAnswersRepository {
   constructor(@Inject(DRIZZLE_DB) private readonly db: Database) {}
+
+  async deleteBefore(userId: string, before: Date): Promise<void> {
+    // Aynı sınırla tekrar gelen DELETE idempotent'tir; daha sonra verilmiş cevaplar etkilenmez.
+    await this.db.delete(passageAnswersTable).where(and(eq(passageAnswersTable.userId, userId), lte(passageAnswersTable.answeredAt, before)));
+  }
 
   async record(params: { userId: string; questionId: string; optionId: string }): Promise<RecordPassageAnswerResult> {
     const { userId, questionId, optionId } = params;

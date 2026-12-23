@@ -4,6 +4,7 @@ import type { PassageAnswersRepository } from "./passage-answers-repository";
 import { encodePassageCursor } from "./passage-cursor";
 import type { PassageRow, PassagesRepository } from "./passages-repository";
 import { PASSAGES_PAGE_SIZE, PassagesService } from "./passages.service";
+import { PassagesController } from "./passages.controller";
 
 const USER = "00000000-0000-4000-8000-0000000000a1";
 const uuid = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
@@ -38,6 +39,7 @@ function makeService(options: { rows?: PassageRow[]; fullAccess?: boolean } = {}
     hasFullAccess: 0,
     hasFullAccessArgs: [] as unknown[][],
     record: 0,
+    deleteBefore: [] as Array<[string, Date]>,
   };
   const passagesRepository = {
     findActivePage: async (...args: unknown[]) => {
@@ -59,9 +61,41 @@ function makeService(options: { rows?: PassageRow[]; fullAccess?: boolean } = {}
       return options.fullAccess ?? false;
     },
   } as unknown as SubscriptionsService;
-  const answers = { record: async () => (calls.record += 1, { status: "invalid-option" }) } as unknown as PassageAnswersRepository;
+  const answers = {
+    record: async () => (calls.record += 1, { status: "invalid-option" }),
+    deleteBefore: async (userId: string, before: Date) => { calls.deleteBefore.push([userId, before]); },
+  } as unknown as PassageAnswersRepository;
   return { service: new PassagesService(passagesRepository, answers, subscriptions), calls };
 }
+
+describe("PassagesController.resetAnswers", () => {
+  it("sıfırlama sınırını sunucu saatinden alır ve herhangi bir kayıt silmez", () => {
+    const { service, calls } = makeService();
+    const start = Date.now();
+    const { before } = new PassagesController(service).resetCutoff();
+    expect(before).toBeGreaterThanOrEqual(start);
+    expect(before).toBeLessThanOrEqual(Date.now());
+    expect(calls.deleteBefore).toHaveLength(0);
+  });
+
+  it("geçerli sınırı doğrulanmış kullanıcıyla repository'ye iletir; erişim kararı sorgulanmaz", async () => {
+    const { service, calls } = makeService();
+    const cutoff = Date.now() - 60_000;
+    await new PassagesController(service).resetAnswers(String(cutoff), USER);
+
+    expect(calls.deleteBefore).toEqual([[USER, new Date(cutoff)]]);
+    expect(calls.hasFullAccess).toBe(0);
+  });
+
+  it("eksik, bozuk veya gelecekteki sınırları hiçbir kayıt silmeden reddeder", () => {
+    const { service, calls } = makeService();
+    const controller = new PassagesController(service);
+    for (const before of [undefined, "", "-1", "0", "1.0", "1e3", "1000\n", "NaN", "9007199254740992", String(Date.now() + 600_000), ["1000", "2000"], { before: "1000" }]) {
+      expect(() => controller.resetAnswers(before, USER)).toThrow(BadRequestException);
+    }
+    expect(calls.deleteBefore).toHaveLength(0);
+  });
+});
 
 describe("PassagesService.listPassages", () => {
   it("boş katalog: boş sayfa ve nextCursor null", async () => {

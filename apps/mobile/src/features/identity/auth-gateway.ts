@@ -303,9 +303,9 @@ export async function signOutOfAuth(): Promise<void> {
 }
 
 /** Backend istekleri için güncel Firebase ID token'ı (gerekirse SDK yeniler). */
-export async function getIdToken(): Promise<string> {
+export async function getIdToken(expectedUid?: string): Promise<string> {
   const user = getFirebaseAuth().currentUser;
-  if (!user) throw new NotSignedInError();
+  if (!user || (expectedUid !== undefined && user.uid !== expectedUid)) throw new NotSignedInError();
   return user.getIdToken();
 }
 

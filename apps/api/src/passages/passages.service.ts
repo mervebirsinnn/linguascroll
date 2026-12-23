@@ -95,6 +95,11 @@ export class PassagesService {
     return buildAnswerResult(options, recorded.answer.optionId, recorded.answer.isCorrect);
   }
 
+  async resetAnswers(userId: string, before: Date): Promise<void> {
+    // Kullanıcı, aboneliği değişmiş olsa da kendi eski çalışma sonuçlarını sıfırlayabilir; kayıtlı kelimelerine dokunulmaz.
+    await this.passageAnswersRepository.deleteBefore(userId, before);
+  }
+
   private parseCursor(query: PassagesQuery) {
     if (query.cursor === undefined) return null;
     try {
