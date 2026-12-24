@@ -12,6 +12,7 @@ const mockPurchases = {
   isAnonymous: jest.fn(),
   getOfferings: jest.fn(),
   purchasePackage: jest.fn(),
+  purchaseSubscriptionOption: jest.fn(),
   restorePurchases: jest.fn(),
   invalidateCustomerInfoCache: jest.fn(),
   getCustomerInfo: jest.fn(),
@@ -54,7 +55,7 @@ function loadGateway(): Gateway {
 const ANNUAL = {
   identifier: "$rc_annual",
   packageType: "ANNUAL",
-  product: { price: 600, priceString: "₺600", introPrice: { price: 0, periodUnit: "DAY", periodNumberOfUnits: 7 } },
+  product: { price: 600, priceString: "₺600", defaultOption: { storeProductId: "premium:annual", freePhase: { billingPeriod: { value: 1, unit: "WEEK" } } } },
 };
 
 function offeringsWith(...packages: unknown[]) {
@@ -159,7 +160,7 @@ describe("fetchPaywallPackages", () => {
     await initializePurchases("user-1");
 
     mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(ANNUAL));
-    expect(await fetchPaywallPackages()).toMatchObject([{ id: "$rc_annual", kind: "annual", trialLabel: "7 gün ücretsiz" }]);
+    expect(await fetchPaywallPackages()).toMatchObject([{ kind: "annual", trialLabel: "7 gün ücretsiz" }]);
 
     mockPurchases.getOfferings.mockResolvedValueOnce({ current: null });
     expect(await fetchPaywallPackages()).toEqual([]);
@@ -171,45 +172,51 @@ describe("purchasePackageById", () => {
     const gateway = loadGateway();
     await gateway.initializePurchases("user-1");
     mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(ANNUAL));
-    await gateway.fetchPaywallPackages();
-    return gateway;
+    const [plan] = await gateway.fetchPaywallPackages();
+    return { ...gateway, plan };
   }
 
   it("aktif entitlement dönerse 'purchased'", async () => {
-    const { purchasePackageById } = await setup();
-    mockPurchases.purchasePackage.mockResolvedValueOnce({ customerInfo: ACTIVE });
-    expect(await purchasePackageById("$rc_annual")).toBe("purchased");
+    const { purchasePackageById, plan } = await setup();
+    mockPurchases.purchaseSubscriptionOption.mockResolvedValueOnce({ customerInfo: ACTIVE });
+    expect(await purchasePackageById(plan!.id)).toBe("purchased");
   });
 
   it("kullanıcı iptal ederse 'cancelled' (hata fırlatılmaz)", async () => {
-    const { purchasePackageById } = await setup();
-    mockPurchases.purchasePackage.mockRejectedValueOnce({ code: "1", userCancelled: true });
-    expect(await purchasePackageById("$rc_annual")).toBe("cancelled");
+    const { purchasePackageById, plan } = await setup();
+    mockPurchases.purchaseSubscriptionOption.mockRejectedValueOnce({ code: "1", userCancelled: true });
+    expect(await purchasePackageById(plan!.id)).toBe("cancelled");
   });
 
   it("ödeme onay bekliyorsa 'pending'", async () => {
-    const { purchasePackageById } = await setup();
-    mockPurchases.purchasePackage.mockRejectedValueOnce({ code: "20" });
-    expect(await purchasePackageById("$rc_annual")).toBe("pending");
+    const { purchasePackageById, plan } = await setup();
+    mockPurchases.purchaseSubscriptionOption.mockRejectedValueOnce({ code: "20" });
+    expect(await purchasePackageById(plan!.id)).toBe("pending");
   });
 
   it("gerçek bir SDK hatasını yutmaz, fırlatır", async () => {
-    const { purchasePackageById } = await setup();
+    const { purchasePackageById, plan } = await setup();
     const sdkError = { code: "10", message: "network" };
-    mockPurchases.purchasePackage.mockRejectedValueOnce(sdkError);
-    await expect(purchasePackageById("$rc_annual")).rejects.toBe(sdkError);
+    mockPurchases.purchaseSubscriptionOption.mockRejectedValueOnce(sdkError);
+    await expect(purchasePackageById(plan!.id)).rejects.toBe(sdkError);
   });
 
   it("mağaza tamamlandıysa erişimi backend doğrular; tekrar satın almaya yönlendirilmez", async () => {
-    const { purchasePackageById } = await setup();
-    mockPurchases.purchasePackage.mockResolvedValueOnce({ customerInfo: INACTIVE });
-    await expect(purchasePackageById("$rc_annual")).resolves.toBe("purchased");
+    const { purchasePackageById, plan } = await setup();
+    mockPurchases.purchaseSubscriptionOption.mockResolvedValueOnce({ customerInfo: INACTIVE });
+    await expect(purchasePackageById(plan!.id)).resolves.toBe("purchased");
   });
 
-  it("bilinmeyen paket id'si SDK'ya hiç gitmeden hata verir", async () => {
-    const { purchasePackageById } = await setup();
-    await expect(purchasePackageById("yok")).rejects.toThrow();
-    expect(mockPurchases.purchasePackage).not.toHaveBeenCalled();
+  it("deneme yenilemede kalkarsa eski seçimle tam fiyatlı abonelik başlatmaz", async () => {
+    const { purchasePackageById, fetchPaywallPackages, plan } = await setup();
+    mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith({
+      ...ANNUAL, product: { ...ANNUAL.product, defaultOption: { freePhase: null } },
+    }));
+    const [newPlan] = await fetchPaywallPackages();
+    expect(newPlan?.trialPeriod).toBeNull();
+    expect(plan?.trialPeriod).toBe("7 gün");
+    await expect(purchasePackageById(plan!.id)).resolves.toBe("offer-changed");
+    expect(mockPurchases.purchaseSubscriptionOption).not.toHaveBeenCalled();
   });
 });
 
@@ -235,23 +242,44 @@ it("Android'de uygun defaultOption denemesi esas alınır; eski introPrice kulla
   expect(await gateway.fetchPaywallPackages("one")).toMatchObject([{ priceString: "₺700", trialLabel: null }]);
 });
 
+it("Play'de aynı planın uygun yedi günlük teklifini gösterir ve o teklifi satın alır", async () => {
+  const gateway = loadGateway();
+  await gateway.initializePurchases("one");
+  const trial = { ...ANNUAL.product.defaultOption, id: "annual:trial-7-days", tags: [] };
+  const product = {
+    ...ANNUAL.product,
+    defaultOption: { storeProductId: "premium:annual", freePhase: null },
+    subscriptionOptions: [
+      { ...trial, storeProductId: "premium:monthly" },
+      { ...trial, tags: ["rc-ignore-offer"] },
+      trial,
+    ],
+  };
+  mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith({ ...ANNUAL, product }));
+  const [plan] = await gateway.fetchPaywallPackages("one");
+  expect(plan).toMatchObject({ trialPeriod: "7 gün" });
+  await gateway.purchasePackageById(plan!.id, "one");
+  expect(mockPurchases.purchaseSubscriptionOption).toHaveBeenCalledWith(trial);
+  expect(mockPurchases.purchasePackage).not.toHaveBeenCalled();
+});
+
 it("hesap değiştiğinde eski hesabın satın alması SDK'ya gönderilmez", async () => {
   const gateway = loadGateway();
   await gateway.initializePurchases("one");
   mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(ANNUAL));
-  await gateway.fetchPaywallPackages("one");
+  const [plan] = await gateway.fetchPaywallPackages("one");
   await gateway.initializePurchases("two");
-  await expect(gateway.purchasePackageById("$rc_annual", "one")).rejects.toThrow("hesabı değişti");
-  expect(mockPurchases.purchasePackage).not.toHaveBeenCalled();
+  await expect(gateway.purchasePackageById(plan!.id, "one")).rejects.toThrow("hesabı değişti");
+  expect(mockPurchases.purchaseSubscriptionOption).not.toHaveBeenCalled();
 });
 
 it("zaten sahip olunan üründe yeni satın alma yerine kurtarma sonucu döner", async () => {
   const gateway = loadGateway();
   await gateway.initializePurchases("one");
   mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(ANNUAL));
-  await gateway.fetchPaywallPackages("one");
-  mockPurchases.purchasePackage.mockRejectedValueOnce({ code: "6" });
-  await expect(gateway.purchasePackageById("$rc_annual", "one")).resolves.toBe("already-owned");
+  const [plan] = await gateway.fetchPaywallPackages("one");
+  mockPurchases.purchaseSubscriptionOption.mockRejectedValueOnce({ code: "6" });
+  await expect(gateway.purchasePackageById(plan!.id, "one")).resolves.toBe("already-owned");
 });
 it("mevcut aboneliği güncel müşteri bilgisinden kontrol eder; yanlış hesabı sorgulamaz", async () => {
   const gateway = loadGateway(); await gateway.initializePurchases("one");
@@ -298,14 +326,15 @@ describe("iOS (App Store)", () => {
     mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(iosPackage("$rc_annual", "ANNUAL", 600, FREE_WEEK), iosPackage("$rc_monthly", "MONTHLY", 100, null)));
     mockPurchases.checkTrialOrIntroductoryPriceEligibility.mockResolvedValueOnce({ looplish_annual: eligibility(2) });
 
-    expect(await gateway.fetchPaywallPackages("user-1")).toMatchObject([
-      { id: "$rc_annual", priceString: "₺600", trialLabel: "7 gün ücretsiz", trialPeriod: "7 gün", introductoryPriceLabel: null, savingsPercent: 50 },
-      { id: "$rc_monthly", priceString: "₺100", trialLabel: null },
+    const plans = await gateway.fetchPaywallPackages("user-1");
+    expect(plans).toMatchObject([
+      { priceString: "₺600", trialLabel: "7 gün ücretsiz", trialPeriod: "7 gün", introductoryPriceLabel: null, savingsPercent: 50 },
+      { priceString: "₺100", trialLabel: null },
     ]);
     // Uygunluk yalnız tanıtım teklifi olan ürün için sorulur.
     expect(mockPurchases.checkTrialOrIntroductoryPriceEligibility).toHaveBeenCalledWith(["looplish_annual"]);
     mockPurchases.purchasePackage.mockResolvedValueOnce({ customerInfo: ACTIVE });
-    await expect(gateway.purchasePackageById("$rc_monthly", "user-1")).resolves.toBe("purchased");
+    await expect(gateway.purchasePackageById(plans[1]!.id, "user-1")).resolves.toBe("purchased");
   });
 
   it("çok dönemli ücretsiz deneme süresi birim × dönem sayısıdır", async () => {
@@ -326,7 +355,7 @@ describe("iOS (App Store)", () => {
     await gateway.initializePurchases("user-1");
     mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(iosPackage("$rc_annual", "ANNUAL", 600, FREE_WEEK)));
     arrange();
-    expect(await gateway.fetchPaywallPackages("user-1")).toMatchObject([{ id: "$rc_annual", priceString: "₺600", trialLabel: null, trialPeriod: null, introductoryPriceLabel: null }]);
+    expect(await gateway.fetchPaywallPackages("user-1")).toMatchObject([{ priceString: "₺600", trialLabel: null, trialPeriod: null, introductoryPriceLabel: null }]);
   });
 
   it("uygun ücretli tanıtım fiyatı ücretsiz deneme sayılmaz; Android'deki gibi tanıtım fiyatı metni olur", async () => {
@@ -341,7 +370,7 @@ describe("iOS (App Store)", () => {
     const gateway = loadGateway();
     await gateway.initializePurchases("user-1");
     mockPurchases.getOfferings.mockResolvedValueOnce(offeringsWith(iosPackage("$rc_monthly", "MONTHLY", 100, null)));
-    expect(await gateway.fetchPaywallPackages("user-1")).toMatchObject([{ id: "$rc_monthly", trialLabel: null }]);
+    expect(await gateway.fetchPaywallPackages("user-1")).toMatchObject([{ trialLabel: null }]);
     expect(mockPurchases.checkTrialOrIntroductoryPriceEligibility).not.toHaveBeenCalled();
   });
 });

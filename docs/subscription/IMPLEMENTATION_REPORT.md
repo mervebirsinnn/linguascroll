@@ -7,9 +7,16 @@ Tarih: 29 Ekim 2026. Paket: `app.looplish.mobile`.
 - Uygulama Firebase anonim oturumuyla başlar. Oynatma erişimi verilen **10 farklı video toplam ücretsizdir**; günlük sıfırlanmaz. Aynı videoyu yeniden açmak hak tüketmez. Quiz'ler sayılmaz. Ön yükleme hak tüketmez.
 - 11. farklı videoda Premium gerekir. Kesin sınır API'deki transaction ve kullanıcı satırı kilidiyle korunur; feed kesmesi yalnızca görüntüleme içindir.
 - Satın almadan önce Google hesabı bağlanır. Yeni Google hesabına bağlanırken Firebase UID korunur. Google hesabı zaten varsa o hesabın hakları kullanılır; misafir verileri o hesaba birleştirilmez.
-- Fiyat, ödeme dönemi ve varsa uygun deneme/tanıtım teklifi Google Play/RevenueCat'ten alınır. Sabit veya herkese vaat edilen 7 günlük deneme yoktur. Android'de kullanıcının uygun `defaultOption` teklifi esas alınır. Deneme istemiyorsanız Play tekliflerini kaldırın.
+- İlk 10 video için abonelik gerekmez. Sonraki videoda kullanıcı, seçtiği plana ve mağaza hesabına uygun teklif varsa 7 günlük ücretsiz denemeyi başlatabilir. Deneme mağazadaki abonelik onayıyla başlar. Kullanıcı zamanında iptal etmezse mağaza deneme sonunda seçilen planın yerel fiyatını tahsil eder.
 - Satın alma ve geri yükleme ancak backend RevenueCat doğrulamasıyla erişim açar. Ağ hatası “abonelik yok” diye gösterilmez. Bekleyen ödeme ikinci satın alma başlatmaz; SDK güncellemesi, uygulamaya dönüş veya “Tekrar dene” backend kontrolü yapar.
 - Hesabım kalan hakkı, Premium durumunu, bitiş/yenileme tarihini, iptal veya ödeme sorunu bilgisini gösterir. İptal Google Play ekranında kullanıcı tarafından tamamlanır. İptal edilen abonelik ücretli dönemin sonuna kadar açık kalır.
+
+## Yedi günlük denemeyi mağazalarda etkinleştirme
+
+1. App Store Connect’te sunulan her otomatik yenilenen aboneliğin **Subscription Prices → Introductory Offers** bölümünde hedef bölgeleri ve başlangıç tarihini seçin. **Free Trial → 1 Week** teklifini kaydedin. Apple uygunluğu abonelik grubu başına belirler. [Apple kurulum kılavuzu](https://developer.apple.com/help/app-store-connect/manage-subscriptions/set-up-introductory-offers-for-auto-renewable-subscriptions/)
+2. Play Console’da **Monetize with Play → Products → Subscriptions** altında sunulan her otomatik yenilenen temel plana `trial-7-days` kimliğiyle teklif ekleyin. **New customer acquisition** altında uygulamada daha önce aboneliği olmamış kullanıcıları seçin. Tek faz olarak **Free trial → 7 days** tanımlayın, hedef bölgeleri seçip teklifi etkinleştirin. [Google Play kurulum kılavuzu](https://support.google.com/googleplay/android-developer/answer/140504?hl=en)
+3. RevenueCat’in etkin offering’indeki her paketin ilgili mağaza ürününe, Play tarafında doğru temel plana ve iki platformda da API’nin doğruladığı `premium` entitlement’ına bağlı olduğunu kontrol edin.
+4. Apple sandbox ve Play license tester hesaplarıyla ilk 10 farklı videoyu açın. Sonraki videoda plan seçin ve uygulamadaki deneme süresi, sonraki fiyat ve dönemi mağaza onay ekranıyla karşılaştırın. Onaydan sonra RevenueCat’te deneme dönemini ve uygulamada 11. videonun açıldığını doğrulayın. Ayrı test hesaplarıyla yenilemeyi, iptali ve erişim süresinin bitişini kontrol edin. Denemeyi daha önce kullanmış hesapta aynı teklifin tekrar vaat edilmediğini doğrulayın.
 
 ## Ek iyileştirmeler
 

@@ -46,6 +46,11 @@ function PaywallContent({ height, width, userId, account, onUnlocked, onReplayFr
   const viewport = useWindowDimensions();
   const needsAccount = account.isAnonymous;
   const compact = height < 740;
+  const selected = state.status === "ready" ? selectedOf(state.packages, state.selectedId) : null;
+  const quotaTitle = selected?.trialPeriod ? `Premium’u ${selected.trialPeriod} ücretsiz dene` : "Sıradaki videoya geç";
+  const quotaSubtitle = selected?.trialPeriod
+    ? `Deneme boyunca tüm videoları ve quiz’leri keşfet. Ardından ${selected.introductoryPriceLabel ? selected.introductoryPriceLabel + ", sonra " : ""}${selected.priceString} / ${selected.periodLabel}.`
+    : "İlk 10 ücretsiz videoyu tekrar izleyebilirsin. Yeni videolar ve quiz’ler için planını seç.";
 
   return (
     <>
@@ -55,8 +60,8 @@ function PaywallContent({ height, width, userId, account, onUnlocked, onReplayFr
         <Text style={styles.wordmark}>Looplish <Text style={styles.premiumLabel}>PREMIUM</Text></Text>
       </View>
       {reason === "grammar" && <View style={styles.grammarBadge}><Text style={styles.grammarBadgeIcon}>✦</Text><Text style={styles.grammarBadgeText}>GRAMER PRATİĞİ · PREMIUM</Text></View>}
-      <Text accessibilityRole="header" style={[styles.title, compact && !scrollable && styles.titleCompact]}>{reason === "grammar" ? "Grameri izleme.\nPratikle öğren." : "Biraz merak.\nSınırsız öğrenme."}</Text>
-      <Text style={styles.subtitle}>{reason === "grammar" ? "Gramer Pratiği abonelikle açılır. Kısa videolar ve sorularla öğrendiklerini hemen kullan." : reason === "quota" ? "Bu akıştaki 10 ücretsiz videoyu tekrar izleyebilirsin. Daha fazlası için Premium’a geç." : "Tüm videolar ve quiz’lerle öğrenmeye devam et."}</Text>
+      <Text accessibilityRole="header" style={[styles.title, compact && !scrollable && styles.titleCompact]}>{reason === "grammar" ? "Grameri izleme.\nPratikle öğren." : reason === "quota" ? quotaTitle : "Biraz merak.\nSınırsız öğrenme."}</Text>
+      <Text style={styles.subtitle}>{reason === "grammar" ? "Gramer Pratiği abonelikle açılır. Kısa videolar ve sorularla öğrendiklerini hemen kullan." : reason === "quota" ? quotaSubtitle : "Tüm videolar ve quiz’lerle öğrenmeye devam et."}</Text>
 
       {reason === "quota" && onReplayFreeVideos && <Pressable accessibilityRole="button" onPress={onReplayFreeVideos} style={{ minHeight: 44, justifyContent: "center" }}><Text style={styles.restoreText}>Ücretsiz videoları tekrar izle</Text></Pressable>}
       {!scrollable && <Pressable onPress={() => setExpanded(true)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center" }}><Text style={styles.restoreText}>Planlar ve tüm koşullar</Text></Pressable>}

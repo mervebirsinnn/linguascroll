@@ -24,7 +24,7 @@ import { buildPaywallPackages, type PaywallPackage, type RawPackage } from "./pa
  * kuralı bozulmasın, model/UI hangi mağazada çalıştığını bilmesin.
  */
 
-export type PurchaseOutcome = "purchased" | "cancelled" | "pending" | "already-owned";
+export type PurchaseOutcome = "purchased" | "cancelled" | "pending" | "already-owned" | "offer-changed";
 
 let configured = false;
 let identityQueue: Promise<unknown> = Promise.resolve();
@@ -34,7 +34,10 @@ function serializeIdentity<T>(operation: () => Promise<T>): Promise<T> {
   identityQueue = next.catch(() => {});
   return next;
 }
-let packageCache = new Map<string, PurchasesPackage>();
+type PlayOption = NonNullable<PurchasesPackage["product"]["defaultOption"]>;
+type Checkout = { pkg: PurchasesPackage; option: PlayOption | null };
+let packageCache = new Map<string, Checkout>();
+let checkoutGeneration = 0;
 
 export function hasActiveEntitlement(customerInfo: { entitlements: { active: Record<string, unknown> } }): boolean {
   return customerInfo.entitlements.active[REVENUECAT_ENTITLEMENT_ID ?? "premium"] !== undefined;
@@ -112,12 +115,26 @@ export function fetchPaywallPackages(expectedUserId?: string): Promise<PaywallPa
   // 2026-11-20 — iOS yayını: `defaultOption` yalnız Google Play'de dolu (iOS'ta null) — Android filtresi
   // iOS'ta TÜM paketleri eliyordu (boş paywall). Bu yüzden mağazaya göre iki ayrı çeviri yolu var;
   // ön ödemeli/taksitli teklif kavramı Google Play'e özgü, iOS'ta filtre yok.
-  const available = Platform.OS === "ios" ? packages : packages.filter((pkg) => {
-    const option = pkg.product.defaultOption;
-    return option !== null && !option?.isPrepaid && !option?.installmentsInfo;
-  });
-  packageCache = new Map(available.map((p) => [p.identifier, p]));
-  return buildPaywallPackages(Platform.OS === "ios" ? await toAppStorePackages(available) : available.map(toGooglePlayPackage));
+  const checkout = new Map<string, Checkout>();
+  // Aynı mağaza paketinin fiyatı veya denemesi değişebilir. Eski ekrandaki
+  // seçimin yeni koşullarla satın alınmaması için her listeye ayrı kimlik verilir.
+  const generation = ++checkoutGeneration;
+  const checkoutId = (identifier: string) => `${generation}:${identifier}`;
+  let raw: RawPackage[];
+  if (Platform.OS === "ios") {
+    raw = await toAppStorePackages(packages);
+    for (const pkg of packages) checkout.set(checkoutId(pkg.identifier), { pkg, option: null });
+  } else {
+    raw = [];
+    for (const pkg of packages) {
+      const option = selectPlayOption(pkg);
+      if (!option) continue;
+      checkout.set(checkoutId(pkg.identifier), { pkg, option });
+      raw.push(toGooglePlayPackage(pkg, option));
+    }
+  }
+  packageCache = checkout;
+  return buildPaywallPackages(raw).map((pkg) => ({ ...pkg, id: checkoutId(pkg.id) }));
   });
 }
 
@@ -126,10 +143,23 @@ function introductoryLabel(cycles: number, units: number, unit: string, price: s
   return `İlk ${cycles} dönem, her ${units} ${unit === "MONTH" ? "ay" : unit === "WEEK" ? "hafta" : unit === "YEAR" ? "yıl" : "gün"} için ${price}`;
 }
 
-// Android'de uygun teklif defaultOption'dır; introPrice tek başına eski denemeyi gösterebilir.
-function toGooglePlayPackage(pkg: PurchasesPackage): RawPackage {
-  const option = pkg.product.defaultOption;
-  if (option === undefined) return pkg;
+// Play uygun teklifleri hesap bazında döndürür. Yalnız bu akışa ait teklifi
+// önceliklendiririz; geliştiricinin başka kampanyalara ayırdığı teklifleri seçmeyiz.
+function selectPlayOption(pkg: PurchasesPackage): PlayOption | null {
+  const fallback = pkg.product.defaultOption;
+  if (!fallback || fallback.isPrepaid || fallback.installmentsInfo) return null;
+  return pkg.product.subscriptionOptions?.find((option) => {
+    const free = option.freePhase;
+    if (!free || option.storeProductId !== fallback.storeProductId ||
+        option.id.split(":")[1] !== "trial-7-days" || option.tags.includes("rc-ignore-offer") ||
+        option.isPrepaid || option.installmentsInfo || option.introPhase) return false;
+    const units = free.billingPeriod.value * (free.billingCycleCount ?? 1);
+    return (free.billingPeriod.unit === "DAY" && units === 7) ||
+      (free.billingPeriod.unit === "WEEK" && units === 1);
+  }) ?? fallback;
+}
+
+function toGooglePlayPackage(pkg: PurchasesPackage, option: PlayOption): RawPackage {
   const free = option?.freePhase;
   const full = option?.fullPricePhase;
   const intro = option?.introPhase;
@@ -175,12 +205,13 @@ function errorCodeOf(error: unknown): string | undefined {
 export function purchasePackageById(id: string, expectedUserId?: string): Promise<PurchaseOutcome> {
   return serializeIdentity(async () => {
   if (expectedUserId && expectedUserId !== currentUserId) throw new Error("Satın alma hesabı değişti.");
-  const pkg = packageCache.get(id);
-  if (!pkg) {
-    throw new Error(`Bilinmeyen paket: ${id}`);
+  const checkout = packageCache.get(id);
+  if (!checkout) {
+    return "offer-changed";
   }
   try {
-    await Purchases.purchasePackage(pkg);
+    if (checkout.option) await Purchases.purchaseSubscriptionOption(checkout.option);
+    else await Purchases.purchasePackage(checkout.pkg);
     // Mağaza işlemi tamamlandıysa yeniden satın almaya yönlendirmeyiz; erişimi backend doğrular.
     return "purchased";
   } catch (error) {

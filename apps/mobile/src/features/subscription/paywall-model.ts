@@ -123,9 +123,11 @@ export function buildPaywallPackages(raw: readonly RawPackage[]): PaywallPackage
   return packages.sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
 }
 
-/** Varsayılan seçili paket: en çok satmak istediğimiz (yıllık) varsa o, yoksa ilki. */
+/** Uygun denemeyi ilk ekranda göster; eşdeğer planlarda mevcut yıllık önceliğini koru. */
 export function pickDefaultPackageId(packages: readonly PaywallPackage[]): string | null {
-  return (packages.find((p) => p.kind === "annual") ?? packages[0])?.id ?? null;
+  const trialPlans = packages.filter((pkg) => pkg.trialPeriod === "7 gün");
+  const choices = trialPlans.length ? trialPlans : packages;
+  return (choices.find((p) => p.kind === "annual") ?? choices[0])?.id ?? null;
 }
 
 export function ctaLabel(pkg: PaywallPackage): string {

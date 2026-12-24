@@ -85,6 +85,10 @@ describe("varsayılan paket, CTA ve yasal metin", () => {
   it("yıllık varsa varsayılan o, yoksa ilk paket", () => {
     expect(pickDefaultPackageId([monthly!, annual!])).toBe("$rc_annual");
     expect(pickDefaultPackageId([monthly!])).toBe("$rc_monthly");
+    expect(pickDefaultPackageId([
+      { ...annual!, trialPeriod: null, trialLabel: null },
+      { ...monthly!, trialPeriod: "7 gün", trialLabel: "7 gün ücretsiz" },
+    ])).toBe("$rc_monthly");
     expect(pickDefaultPackageId([])).toBeNull();
   });
 

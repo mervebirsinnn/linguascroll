@@ -116,6 +116,8 @@ describe("PaywallFeedItem", () => {
 
     expect(await screen.findByText("7 gün ücretsiz dene")).toBeTruthy();
     expect(screen.getByText("%50 tasarruf")).toBeTruthy();
+    expect(screen.getByText("Premium’u 7 gün ücretsiz dene")).toBeTruthy();
+    expect(screen.getByText(/Deneme boyunca.*Ardından ₺600 \/ yıl/)).toBeTruthy();
     expect(screen.getByText(/^İlk 7 gün ücretsiz\. 7 gün içinde iptal edersen hiçbir ücret ödemezsin\. İptal etmezsen deneme bitince ₺600 \/ yıl/)).toBeTruthy();
     expect(screen.getByText("Satın alımları geri yükle")).toBeTruthy();
   });
@@ -166,6 +168,7 @@ describe("PaywallFeedItem", () => {
     await render(<PaywallFeedItem height={800} width={400} userId={USER_ID} account={LINKED} onUnlocked={jest.fn()} />);
 
     await fireEvent.press(await screen.findByText("Aylık"));
+    expect(screen.queryByText("Premium’u 7 gün ücretsiz dene")).toBeNull();
     await fireEvent.press(await screen.findByText("Abone ol"));
 
     await waitFor(() => expect(mockPurchase).toHaveBeenCalledWith("monthly", USER_ID));

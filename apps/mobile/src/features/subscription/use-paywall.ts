@@ -118,7 +118,8 @@ export function usePaywall(userId: string, onUnlocked: () => void, canPurchase =
       } else {
         const outcome = await purchasePackageById(selectedId, userId);
         if (generation.current !== request) return;
-        if (outcome === "purchased") await verify(request);
+        if (outcome === "offer-changed") setReloadKey((n) => n + 1);
+        else if (outcome === "purchased") await verify(request);
         else if (outcome === "already-owned") {
           // Kullanıcı satın almayı başlattı: aynı Play hesabındaki kaydı geri yükleyip
           // backend'den doğrularız. Restore behavior başka hesaba transferi belirler.
