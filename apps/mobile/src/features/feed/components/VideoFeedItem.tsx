@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppState, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
+import { AppState, Platform, Pressable, ScrollView, StyleSheet, Text, View, type GestureResponderEvent } from "react-native";
 import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import type {
@@ -85,6 +85,12 @@ function VideoFeedSession({
   // timeUpdate aralığı); play/pause kararı isActive'e bağlı olduğu için
   // aşağıdaki useEffect'te veriliyor.
   const player = useVideoPlayer(video.playbackUrl, (playerInstance) => {
+    // Akışta komşu videolar da önceden yüklenir. Android'de her oynatıcı için
+    // ileri tampon hedefi 10 sn. Expo, ilk oynatma ve yeniden başlama için
+    // aynı eşiği kullanır. Zayıf ağda tekrar takılmayı önlemek için 2 sn bekle.
+    if (Platform.OS === "android") {
+      playerInstance.bufferOptions = { preferredForwardBufferDuration: 10, minBufferForPlayback: 2 };
+    }
     playerInstance.loop = true;
     playerInstance.timeUpdateEventInterval =
       SUBTITLE_TIME_UPDATE_INTERVAL_SECONDS;
